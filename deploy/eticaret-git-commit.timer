@@ -2,7 +2,7 @@
 Description=Eticaret daily GitHub commit at 23:00 Istanbul
 
 [Timer]
-OnCalendar=Europe/Istanbul *-*-* 23:00:00
+OnCalendar=*-*-* 23:00:00 Europe/Istanbul
 Persistent=true
 Unit=eticaret-git-commit.service
 
