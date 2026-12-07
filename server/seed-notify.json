@@ -1,0 +1,29 @@
+{
+  "adminEmail": "",
+  "adminPhone": "",
+  "events": {
+    "order": { "inbox": true, "email": true, "sms": false, "customerEmail": false, "customerSms": false, "adminOnly": false },
+    "customer": { "inbox": true, "email": true, "sms": false, "adminOnly": false },
+    "stock": { "inbox": true, "email": true, "sms": true, "adminOnly": true },
+    "payfail": { "inbox": true, "email": true, "sms": true, "adminOnly": true },
+    "refund": { "inbox": true, "email": true, "sms": false, "adminOnly": true }
+  },
+  "email": {
+    "enabled": false,
+    "host": "",
+    "port": 587,
+    "secure": false,
+    "user": "",
+    "pass": "",
+    "from": "",
+    "fromName": ""
+  },
+  "sms": {
+    "enabled": false,
+    "provider": "netgsm",
+    "user": "",
+    "pass": "",
+    "header": "",
+    "webhook": ""
+  }
+}

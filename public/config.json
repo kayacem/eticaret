@@ -1,0 +1,18 @@
+{
+  "theme": "sage-earth",
+  "brand": {
+    "name": "BIO INTENSE",
+    "tagline": "Doğal yağlar",
+    "email": "info@biointense.com.tr",
+    "whatsapp": "905070069211",
+    "promoBar": "499 ₺ üzeri kargo bedava · PURE20 kodu ile %20"
+  },
+  "campaign": {
+    "enabled": true,
+    "kicker": "Cildin için iyi.\nGezegen için iyi.",
+    "title": "Site genelinde\n%25’e varan",
+    "cta": "Teklifleri gör",
+    "href": "/magaza",
+    "image": "/images/masaj-gorsel.jpg"
+  }
+}

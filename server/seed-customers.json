@@ -1,0 +1,71 @@
+{
+  "customers": [
+    {
+      "id": "5321112233",
+      "firstName": "Ayşe",
+      "lastName": "Kaya",
+      "name": "Ayşe Kaya",
+      "email": "ayse@example.com",
+      "phone": "5321112233",
+      "vip": true,
+      "active": true,
+      "segment": "duzenli",
+      "addresses": [
+        {
+          "id": "adr-1",
+          "label": "Ev",
+          "line": "Atatürk Cd. No:12 D:5",
+          "city": "Nilüfer / Bursa",
+          "zip": "16110"
+        }
+      ],
+      "notes": [
+        {
+          "at": "2026-12-01T10:00:00+03:00",
+          "text": "Kapıya bırakılmasını tercih ediyor. VIP aday.",
+          "by": "Yönetici"
+        }
+      ]
+    },
+    {
+      "id": "5332223344",
+      "firstName": "Mehmet",
+      "lastName": "Demir",
+      "name": "Mehmet Demir",
+      "email": "mehmet@example.com",
+      "phone": "5332223344",
+      "vip": false,
+      "active": true,
+      "segment": "kurumsal",
+      "addresses": [
+        {
+          "id": "adr-1",
+          "label": "Ofis",
+          "line": "İzmir Yolu 48/3",
+          "city": "Osmangazi / Bursa",
+          "zip": "16050"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "5354445566",
+      "firstName": "Elif",
+      "lastName": "Yıldız",
+      "name": "Elif Yıldız",
+      "email": "elif@example.com",
+      "phone": "5354445566",
+      "vip": true,
+      "active": true,
+      "segment": "duzenli",
+      "addresses": [],
+      "notes": [
+        {
+          "at": "2026-11-20T14:00:00+03:00",
+          "text": "Lavanta ve gül tekrar sipariş ediyor.",
+          "by": "Yönetici"
+        }
+      ]
+    }
+  ]
+}

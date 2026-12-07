@@ -1,0 +1,1928 @@
+{
+  "categories": [
+    {
+      "id": "ucucu",
+      "title": "Uçucu yağlar",
+      "image": "/images/lavanta-yagi.jpeg",
+      "description": "Aromaterapi",
+      "parentId": "",
+      "menu": true,
+      "sort": 1,
+      "seoUrl": "ucucu-yaglar",
+      "seoDesc": "Saf uçucu yağlar"
+    },
+    {
+      "id": "sabit",
+      "title": "Sabit yağlar",
+      "image": "/images/argan-yagi.jpeg",
+      "description": "Soğuk sıkım",
+      "parentId": "",
+      "menu": true,
+      "sort": 2,
+      "seoUrl": "sabit-yaglar",
+      "seoDesc": "Soğuk sıkım sabit yağlar"
+    },
+    {
+      "id": "cilt",
+      "title": "Cilt bakımı",
+      "image": "/images/gul-yagi.jpeg",
+      "description": "Yüz ve vücut",
+      "parentId": "",
+      "menu": true,
+      "sort": 3,
+      "seoUrl": "cilt-bakimi",
+      "seoDesc": "Cilt bakımı yağları"
+    },
+    {
+      "id": "sac",
+      "title": "Saç bakımı",
+      "image": "/images/sac-bakim-yagi.jpeg",
+      "description": "Besleyici",
+      "parentId": "",
+      "menu": true,
+      "sort": 4,
+      "seoUrl": "sac-bakimi",
+      "seoDesc": "Saç bakımı yağları"
+    },
+    {
+      "id": "masaj",
+      "title": "Masaj",
+      "image": "/images/masaj-yagi.jpeg",
+      "description": "Rahatlama",
+      "parentId": "",
+      "menu": true,
+      "sort": 5,
+      "seoUrl": "masaj",
+      "seoDesc": "Masaj yağları"
+    },
+    {
+      "id": "karisim",
+      "title": "Karışımlar",
+      "image": "/images/selulit-karsiti-yagi.jpeg",
+      "description": "Hazır bakım",
+      "parentId": "",
+      "menu": true,
+      "sort": 6,
+      "seoUrl": "karisimlar",
+      "seoDesc": "Bakım karışımları"
+    }
+  ],
+  "products": [
+    {
+      "slug": "jojoba-yagi",
+      "name": "Jojoba Yağı",
+      "latin": "Simmondsia chinensis",
+      "description": "Cildin kendi sebumuna en yakın sabit yağ. Gözenek tıkamaz, nemi dengeler.",
+      "content": "%100 saf Simmondsia Chinensis (jojoba) çekirdeği yağı. Paraben, sülfat ve sentetik koku içermez.",
+      "images": [
+        "/images/jojoba-yagi.jpg"
+      ],
+      "video": "",
+      "categoryId": "sabit",
+      "subcategoryId": "",
+      "price": 389,
+      "salePrice": 0,
+      "sku": "BIO-JOJOBAYAGI",
+      "barcode": "",
+      "stock": 4,
+      "low": 8,
+      "volume": "50 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "50 ml",
+              "price": 389,
+              "sku": "",
+              "stock": 4
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Sabit yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "50 ml"
+        }
+      ],
+      "benefits": [
+        "Kuru cildi nemlendirir, yağlı ciltte parlamayı dengeler.",
+        "Komedojenik değildir; gözenek tıkamaz.",
+        "E vitamini ile ince çizgi görünümüne destek olur.",
+        "Saç teline parlaklık verir, saç derisini besler."
+      ],
+      "method": "Soğuk sıkım. Isıl işlem uygulanmaz.",
+      "use": [
+        "Temiz cilde 2–3 damla gece serumu veya makyaj bazı olarak.",
+        "Duş öncesi saç diplerine ve uçlarına masaj; 30 dk bekleyin.",
+        "Pamukla suya dayanıklı makyaj temizliği.",
+        "Tırnak etlerine akşam 1 damla."
+      ],
+      "warnings": [],
+      "seoTitle": "Jojoba Yağı",
+      "seoDesc": "Cildin kendi sebumuna en yakın sabit yağ. Gözenek tıkamaz, nemi dengeler.",
+      "status": "published",
+      "featured": true,
+      "sort": 1,
+      "kind": "sabit"
+    },
+    {
+      "slug": "vanilya-yagi",
+      "name": "Vanilya Yağı",
+      "latin": "Vanilla planifolia",
+      "description": "Tatlı, sıcak ve balzamik koku. Stresi yumuşatır, odaya spa hissi verir.",
+      "content": "%100 doğal vanilya özü. Katkı maddesi, paraben veya sentetik esans içermez.",
+      "images": [
+        "/images/vanilya-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "ucucu",
+      "subcategoryId": "",
+      "price": 399,
+      "salePrice": 0,
+      "sku": "BIO-VANILYAYAGI",
+      "barcode": "",
+      "stock": 22,
+      "low": 8,
+      "volume": "10 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "10 ml",
+              "price": 399,
+              "sku": "",
+              "stock": 22
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Uçucu yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "10 ml"
+        }
+      ],
+      "benefits": [
+        "Rahatlatıcı kokusuyla kaygıyı yumuşatmaya yardımcı olur.",
+        "Antioksidan karakteriyle cildi serbest radikallere karşı destekler.",
+        "Cildi yumuşatır, saça hafif parlaklık ve koku verir."
+      ],
+      "method": "Vanilya çubuklarından doğal özütleme (maserasyon).",
+      "use": [
+        "Difüzöre 3–4 damla.",
+        "50 ml jojoba veya badem yağına 5–10 damla katarak masaj.",
+        "Küvete birkaç damla — taşıyıcı yağla karıştırarak."
+      ],
+      "warnings": [],
+      "seoTitle": "Vanilya Yağı",
+      "seoDesc": "Tatlı, sıcak ve balzamik koku. Stresi yumuşatır, odaya spa hissi verir.",
+      "status": "published",
+      "featured": true,
+      "sort": 2,
+      "kind": "ucucu"
+    },
+    {
+      "slug": "gul-yagi",
+      "name": "Gül Yağı",
+      "latin": "Rosa damascena",
+      "description": "Cildi canlandırır, parlaklık verir; kokusu sakinleştirir.",
+      "content": "%100 saf, katkısız gül yağı. Sentetik aroma ve koruyucu içermez.",
+      "images": [
+        "/images/gul-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "ucucu",
+      "subcategoryId": "",
+      "price": 549,
+      "salePrice": 0,
+      "sku": "BIO-GULYAGI",
+      "barcode": "",
+      "stock": 11,
+      "low": 8,
+      "volume": "10 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "10 ml",
+              "price": 549,
+              "sku": "",
+              "stock": 11
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Uçucu yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "10 ml"
+        }
+      ],
+      "benefits": [
+        "Nemlendirir, doğal ışıltı kazandırır.",
+        "Antioksidan karakteriyle yaşlanma belirtilerine karşı destek olur.",
+        "Stres ve yorgunluğu yumuşatan aroması vardır."
+      ],
+      "method": "Gül yapraklarının buhar distilasyonu.",
+      "use": [
+        "Temiz cilde birkaç damla — hassas ciltte taşıyıcı yağla.",
+        "Saç uçlarına çok az miktarda.",
+        "Difüzörde aromaterapi."
+      ],
+      "warnings": [],
+      "seoTitle": "Gül Yağı",
+      "seoDesc": "Cildi canlandırır, parlaklık verir; kokusu sakinleştirir.",
+      "status": "published",
+      "featured": true,
+      "sort": 3,
+      "kind": "ucucu"
+    },
+    {
+      "slug": "cay-agaci-yagi",
+      "name": "Çay Ağacı Yağı",
+      "latin": "Melaleuca alternifolia",
+      "description": "Akne eğilimli cilt ve kepek için klasik uçucu yağ. Güçlüdür, seyreltin.",
+      "content": "%100 saf çay ağacı uçucu yağı (Melaleuca Alternifolia Leaf Oil).",
+      "images": [
+        "/images/cay-agaci-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "ucucu",
+      "subcategoryId": "",
+      "price": 349,
+      "salePrice": 0,
+      "sku": "BIO-CAYAGACIYAGI",
+      "barcode": "",
+      "stock": 18,
+      "low": 8,
+      "volume": "10 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "10 ml",
+              "price": 349,
+              "sku": "",
+              "stock": 18
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Uçucu yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "10 ml"
+        }
+      ],
+      "benefits": [
+        "Gözenekleri arındırmaya ve sivilce görünümüne karşı destek olur.",
+        "Böcek ısırığı ve hafif tahrişte yatıştırıcı olarak kullanılır.",
+        "Saç derisini ferahlatır, kepeğe karşı destekler.",
+        "Difüzörde ortamı tazeler."
+      ],
+      "method": "Yaprakların su buharı distilasyonu.",
+      "use": [
+        "Sivilce üzerine kulak çubuğuyla nokta uygulama — geniş alanda taşıyıcı yağla seyreltin.",
+        "Şampuan veya maskeye 1–2 damla.",
+        "Difüzöre 3–4 damla."
+      ],
+      "warnings": [],
+      "seoTitle": "Çay Ağacı Yağı",
+      "seoDesc": "Akne eğilimli cilt ve kepek için klasik uçucu yağ. Güçlüdür, seyreltin.",
+      "status": "published",
+      "featured": true,
+      "sort": 4,
+      "kind": "ucucu"
+    },
+    {
+      "slug": "argan-yagi",
+      "name": "Argan Yağı",
+      "latin": "Argania spinosa",
+      "description": "Fas’ın soğuk sıkım arganı. Cilt, saç ve tırnak için tek şişe bakım.",
+      "content": "%100 saf soğuk sıkım argan yağı. Paraben, silikon ve sentetik parfüm içermez.",
+      "images": [
+        "/images/argan-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "sabit",
+      "subcategoryId": "",
+      "price": 469,
+      "salePrice": 0,
+      "sku": "BIO-ARGANYAGI",
+      "barcode": "",
+      "stock": 9,
+      "low": 8,
+      "volume": "50 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "50 ml",
+              "price": 469,
+              "sku": "",
+              "stock": 9
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Sabit yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "50 ml"
+        }
+      ],
+      "benefits": [
+        "E vitamini, omega-6 ve omega-9 içerir.",
+        "İnce çizgi görünümünü yumuşatmaya yardımcı olur.",
+        "Saç uçlarını besler, elektriklenmeyi azaltır.",
+        "Tırnak ve tırnak etlerini güçlendirir."
+      ],
+      "method": "Argan çekirdeğinin soğuk sıkımı.",
+      "use": [
+        "Gece temiz cilde 2–3 damla, dairesel masaj.",
+        "Duş öncesi saça maske; 30 dk sonra yıkayın.",
+        "Nemli saç uçlarına 1–2 damla serum.",
+        "Duş sonrası vücuda masaj."
+      ],
+      "warnings": [],
+      "seoTitle": "Argan Yağı",
+      "seoDesc": "Fas’ın soğuk sıkım arganı. Cilt, saç ve tırnak için tek şişe bakım.",
+      "status": "published",
+      "featured": true,
+      "sort": 5,
+      "kind": "sabit"
+    },
+    {
+      "slug": "lavanta-yagi",
+      "name": "Lavanta Yağı",
+      "latin": "Lavandula angustifolia",
+      "description": "Uykuya ve sakinliğe eşlik eden klasik lavanta. Cildi de yumuşatır.",
+      "content": "%100 saf lavanta uçucu yağı.",
+      "images": [
+        "/images/lavanta-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "ucucu",
+      "subcategoryId": "",
+      "price": 429,
+      "salePrice": 0,
+      "sku": "BIO-LAVANTAYAGI",
+      "barcode": "",
+      "stock": 5,
+      "low": 8,
+      "volume": "10 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "10 ml",
+              "price": 429,
+              "sku": "",
+              "stock": 5
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Uçucu yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "10 ml"
+        }
+      ],
+      "benefits": [
+        "Rahatlatıcı kokusuyla uykuya geçişi kolaylaştırır.",
+        "Ciltte yatıştırıcı olarak kullanılır.",
+        "Dolap ve oda kokusu olarak ferahlık verir."
+      ],
+      "method": "Çiçek başaklarının buhar distilasyonu.",
+      "use": [
+        "Yastık kenarına 1 damla veya difüzöre 3 damla.",
+        "Jojoba yağıyla karıştırarak masaj."
+      ],
+      "warnings": [],
+      "seoTitle": "Lavanta Yağı",
+      "seoDesc": "Uykuya ve sakinliğe eşlik eden klasik lavanta. Cildi de yumuşatır.",
+      "status": "published",
+      "featured": true,
+      "sort": 6,
+      "kind": "ucucu"
+    },
+    {
+      "slug": "avakado-yagi",
+      "name": "Avokado Yağı",
+      "latin": "Persea americana",
+      "description": "Yoğun, besleyici sabit yağ. Kuru cilt ve yıpranmış saç için.",
+      "content": "%100 saf soğuk sıkım avokado yağı.",
+      "images": [
+        "/images/avakado-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "sabit",
+      "subcategoryId": "",
+      "price": 359,
+      "salePrice": 0,
+      "sku": "BIO-AVAKADOYAGI",
+      "barcode": "",
+      "stock": 18,
+      "low": 8,
+      "volume": "50 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "50 ml",
+              "price": 359,
+              "sku": "",
+              "stock": 18
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Sabit yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "50 ml"
+        }
+      ],
+      "benefits": [
+        "Kuru ve olgun cildi derinlemesine nemlendirir.",
+        "Saç maskesi olarak yumuşaklık ve parlaklık verir.",
+        "Masaj yağı olarak kaygan ve besleyicidir."
+      ],
+      "method": "Avokado etinin soğuk sıkımı.",
+      "use": [
+        "Kuru bölgelere gece bakımı.",
+        "Saça 20–30 dk maske, sonra yıkayın."
+      ],
+      "warnings": [],
+      "seoTitle": "Avokado Yağı",
+      "seoDesc": "Yoğun, besleyici sabit yağ. Kuru cilt ve yıpranmış saç için.",
+      "status": "published",
+      "featured": false,
+      "sort": 7,
+      "kind": "sabit"
+    },
+    {
+      "slug": "karanfil-yagi",
+      "name": "Karanfil Yağı",
+      "latin": "Syzygium aromaticum",
+      "description": "Sıcak, baharatlı koku. Çok güçlüdür; daima seyreltin.",
+      "content": "%100 saf karanfil uçucu yağı.",
+      "images": [
+        "/images/karanfil-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "ucucu",
+      "subcategoryId": "",
+      "price": 379,
+      "salePrice": 0,
+      "sku": "BIO-KARANFILYAGI",
+      "barcode": "",
+      "stock": 18,
+      "low": 8,
+      "volume": "10 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "10 ml",
+              "price": 379,
+              "sku": "",
+              "stock": 18
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Uçucu yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "10 ml"
+        }
+      ],
+      "benefits": [
+        "Ortamı ısıtan, baharatlı bir koku profili sunar.",
+        "Masaj karışımlarında çok düşük oranda kullanılır."
+      ],
+      "method": "Tomurcukların buhar distilasyonu.",
+      "use": [
+        "Taşıyıcı yağda çok düşük oranda (yüzde 0,5’in altında) masaj veya difüzör."
+      ],
+      "warnings": [],
+      "seoTitle": "Karanfil Yağı",
+      "seoDesc": "Sıcak, baharatlı koku. Çok güçlüdür; daima seyreltin.",
+      "status": "published",
+      "featured": false,
+      "sort": 8,
+      "kind": "ucucu"
+    },
+    {
+      "slug": "kusburnu-cekirdegi-yagi",
+      "name": "Kuşburnu Çekirdeği Yağı",
+      "latin": "Rosa canina",
+      "description": "Cilt tonu ve iz görünümü için sevilen soğuk sıkım yağ.",
+      "content": "%100 saf kuşburnu çekirdeği yağı.",
+      "images": [
+        "/images/kusburnu-cekirdegi-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "sabit",
+      "subcategoryId": "",
+      "price": 359,
+      "salePrice": 0,
+      "sku": "BIO-KUSBURNUCEKI",
+      "barcode": "",
+      "stock": 18,
+      "low": 8,
+      "volume": "50 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "50 ml",
+              "price": 359,
+              "sku": "",
+              "stock": 18
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Sabit yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "50 ml"
+        }
+      ],
+      "benefits": [
+        "Cilt yenilenmesine destek olur.",
+        "Leke ve iz görünümünü yumuşatmaya yardımcı olur.",
+        "İnce yapıdadır, gece bakımı için uygundur."
+      ],
+      "method": "Çekirdeklerin soğuk sıkımı.",
+      "use": [
+        "Gece temiz cilde 2–3 damla. Gündüz sonrasında güneş koruyucu kullanın."
+      ],
+      "warnings": [],
+      "seoTitle": "Kuşburnu Çekirdeği Yağı",
+      "seoDesc": "Cilt tonu ve iz görünümü için sevilen soğuk sıkım yağ.",
+      "status": "published",
+      "featured": false,
+      "sort": 9,
+      "kind": "sabit"
+    },
+    {
+      "slug": "masaj-yagi",
+      "name": "Masaj Yağı",
+      "latin": "",
+      "description": "Kaygan, rahatlatıcı bakım yağı. Vücut masajı ve duş sonrası nem için.",
+      "content": "Sabit yağ bazlı masaj karışımı. Paraben ve sentetik koku içermez.",
+      "images": [
+        "/images/masaj-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "karisim",
+      "subcategoryId": "",
+      "price": 329,
+      "salePrice": 0,
+      "sku": "BIO-MASAJYAGI",
+      "barcode": "",
+      "stock": 31,
+      "low": 8,
+      "volume": "100 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "100 ml",
+              "price": 329,
+              "sku": "",
+              "stock": 31
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Karışım"
+        },
+        {
+          "k": "Hacim",
+          "v": "100 ml"
+        }
+      ],
+      "benefits": [
+        "Kasları gevşeten masaj için kaygan bir baz sunar.",
+        "Duş sonrası cildi yumuşatır."
+      ],
+      "method": "Sabit yağların soğuk harmanlanması.",
+      "use": [
+        "Avuçta ısıtıp dairesel masaj. Duş sonrası hafif nemli cilde."
+      ],
+      "warnings": [],
+      "seoTitle": "Masaj Yağı",
+      "seoDesc": "Kaygan, rahatlatıcı bakım yağı. Vücut masajı ve duş sonrası nem için.",
+      "status": "published",
+      "featured": false,
+      "sort": 10,
+      "kind": "karisim"
+    },
+    {
+      "slug": "mavi-anemon-cicegi-yagi",
+      "name": "Mavi Anemon Çiçeği Yağı",
+      "latin": "Anemone",
+      "description": "Nadir çiçek notası. Aromaterapi ve özel bakım karışımları için.",
+      "content": "Mavi anemon çiçeği özü.",
+      "images": [
+        "/images/mavi-anemon-cicegi-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "ucucu",
+      "subcategoryId": "",
+      "price": 379,
+      "salePrice": 0,
+      "sku": "BIO-MAVIANEMONCI",
+      "barcode": "",
+      "stock": 18,
+      "low": 8,
+      "volume": "10 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "10 ml",
+              "price": 379,
+              "sku": "",
+              "stock": 18
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Uçucu yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "10 ml"
+        }
+      ],
+      "benefits": [
+        "Çiçeksi, yumuşak bir koku katmanı ekler.",
+        "Taşıyıcı yağla cilt bakımına dahil edilir."
+      ],
+      "method": "Çiçek özünün doğal ekstraksiyonu.",
+      "use": [
+        "Difüzör veya jojoba içinde düşük oranda."
+      ],
+      "warnings": [],
+      "seoTitle": "Mavi Anemon Çiçeği Yağı",
+      "seoDesc": "Nadir çiçek notası. Aromaterapi ve özel bakım karışımları için.",
+      "status": "published",
+      "featured": false,
+      "sort": 11,
+      "kind": "ucucu"
+    },
+    {
+      "slug": "nane-yagi",
+      "name": "Nane Yağı",
+      "latin": "Mentha piperita",
+      "description": "Serinletici nane. Baş ve omuz masajında, ortam ferahlığında.",
+      "content": "%100 saf nane uçucu yağı.",
+      "images": [
+        "/images/nane-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "ucucu",
+      "subcategoryId": "",
+      "price": 379,
+      "salePrice": 0,
+      "sku": "BIO-NANEYAGI",
+      "barcode": "",
+      "stock": 7,
+      "low": 8,
+      "volume": "10 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "10 ml",
+              "price": 379,
+              "sku": "",
+              "stock": 7
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Uçucu yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "10 ml"
+        }
+      ],
+      "benefits": [
+        "Serinletici koku verir, zihni toparlar.",
+        "Şakak ve ense masajında (seyreltilerek) kullanılır."
+      ],
+      "method": "Yaprakların buhar distilasyonu.",
+      "use": [
+        "Difüzöre 2–3 damla.",
+        "Jojoba ile seyrelterek şakak masajı."
+      ],
+      "warnings": [],
+      "seoTitle": "Nane Yağı",
+      "seoDesc": "Serinletici nane. Baş ve omuz masajında, ortam ferahlığında.",
+      "status": "published",
+      "featured": false,
+      "sort": 12,
+      "kind": "ucucu"
+    },
+    {
+      "slug": "nar-cekirdegi-yagi",
+      "name": "Nar Çekirdeği Yağı",
+      "latin": "Punica granatum",
+      "description": "Antioksidan karakterli sabit yağ. Olgun cilt bakımı için.",
+      "content": "%100 saf nar çekirdeği yağı.",
+      "images": [
+        "/images/nar-cekirdegi-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "sabit",
+      "subcategoryId": "",
+      "price": 359,
+      "salePrice": 0,
+      "sku": "BIO-NARCEKIRDEGI",
+      "barcode": "",
+      "stock": 18,
+      "low": 8,
+      "volume": "50 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "50 ml",
+              "price": 359,
+              "sku": "",
+              "stock": 18
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Sabit yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "50 ml"
+        }
+      ],
+      "benefits": [
+        "Cildi yumuşatır ve ışıltı verir.",
+        "Gece bakımı serumuna eklenebilir."
+      ],
+      "method": "Çekirdeklerin soğuk sıkımı.",
+      "use": [
+        "Temiz cilde 2 damla veya jojoba ile karışım."
+      ],
+      "warnings": [],
+      "seoTitle": "Nar Çekirdeği Yağı",
+      "seoDesc": "Antioksidan karakterli sabit yağ. Olgun cilt bakımı için.",
+      "status": "published",
+      "featured": false,
+      "sort": 13,
+      "kind": "sabit"
+    },
+    {
+      "slug": "okaliptus-yagi",
+      "name": "Okaliptus Yağı",
+      "latin": "Eucalyptus globulus",
+      "description": "Keskin, ferah koku. Oda ve buhar inhalasyonu için.",
+      "content": "%100 saf okaliptus uçucu yağı.",
+      "images": [
+        "/images/okaliptus-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "ucucu",
+      "subcategoryId": "",
+      "price": 379,
+      "salePrice": 0,
+      "sku": "BIO-OKALIPTUSYAG",
+      "barcode": "",
+      "stock": 18,
+      "low": 8,
+      "volume": "10 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "10 ml",
+              "price": 379,
+              "sku": "",
+              "stock": 18
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Uçucu yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "10 ml"
+        }
+      ],
+      "benefits": [
+        "Ortamı açar, nefes alan bir koku bırakır.",
+        "Banyo buharına birkaç damla eklenebilir."
+      ],
+      "method": "Yaprakların buhar distilasyonu.",
+      "use": [
+        "Difüzör veya sıcak su buharına 2–3 damla. Cilde seyreltmeden sürmeyin."
+      ],
+      "warnings": [],
+      "seoTitle": "Okaliptus Yağı",
+      "seoDesc": "Keskin, ferah koku. Oda ve buhar inhalasyonu için.",
+      "status": "published",
+      "featured": false,
+      "sort": 14,
+      "kind": "ucucu"
+    },
+    {
+      "slug": "sac-bakim-yagi",
+      "name": "Saç Bakım Yağı",
+      "latin": "",
+      "description": "Uçları besleyen, kabarmayı azaltan saç bakım karışımı.",
+      "content": "Sabit yağ bazlı saç bakım karışımı.",
+      "images": [
+        "/images/sac-bakim-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "karisim",
+      "subcategoryId": "",
+      "price": 359,
+      "salePrice": 0,
+      "sku": "BIO-SACBAKIMYAGI",
+      "barcode": "",
+      "stock": 14,
+      "low": 8,
+      "volume": "100 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "100 ml",
+              "price": 359,
+              "sku": "",
+              "stock": 14
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Karışım"
+        },
+        {
+          "k": "Hacim",
+          "v": "100 ml"
+        }
+      ],
+      "benefits": [
+        "Kırık uç görünümünü yumuşatır.",
+        "Duş sonrası az miktarda parlaklık verir."
+      ],
+      "method": "Soğuk harman.",
+      "use": [
+        "Duş öncesi 20 dk maske veya nemli uçlara 1–2 damla."
+      ],
+      "warnings": [],
+      "seoTitle": "Saç Bakım Yağı",
+      "seoDesc": "Uçları besleyen, kabarmayı azaltan saç bakım karışımı.",
+      "status": "published",
+      "featured": false,
+      "sort": 15,
+      "kind": "karisim"
+    },
+    {
+      "slug": "selulit-karsiti-yagi",
+      "name": "Selülit Karşıtı Yağ",
+      "latin": "",
+      "description": "Sıkılaştırıcı masaj için harman. Düzenli ovalamayla kullanılır.",
+      "content": "Sabit yağ ve uçucu yağ harmanı.",
+      "images": [
+        "/images/selulit-karsiti-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "karisim",
+      "subcategoryId": "",
+      "price": 329,
+      "salePrice": 0,
+      "sku": "BIO-SELULITKARSI",
+      "barcode": "",
+      "stock": 16,
+      "low": 8,
+      "volume": "100 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "100 ml",
+              "price": 329,
+              "sku": "",
+              "stock": 16
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Karışım"
+        },
+        {
+          "k": "Hacim",
+          "v": "100 ml"
+        }
+      ],
+      "benefits": [
+        "Kalça, basen ve bacak masajını kolaylaştırır.",
+        "Cildi yumuşatır, dolaşımı uyaran bir masaj hissi verir."
+      ],
+      "method": "Soğuk harman.",
+      "use": [
+        "Duş sonrası 5–10 dk yukarı doğru masaj. Günde 1 kez, birkaç hafta düzenli."
+      ],
+      "warnings": [],
+      "seoTitle": "Selülit Karşıtı Yağ",
+      "seoDesc": "Sıkılaştırıcı masaj için harman. Düzenli ovalamayla kullanılır.",
+      "status": "published",
+      "featured": false,
+      "sort": 16,
+      "kind": "karisim"
+    },
+    {
+      "slug": "ada-cayi",
+      "name": "Ada Çayı Yağı",
+      "latin": "Salvia officinalis",
+      "description": "Otumsu, net koku. Aromaterapi karışımlarında dikkatli kullanılır.",
+      "content": "%100 saf ada çayı uçucu yağı.",
+      "images": [
+        "/images/ada-cayi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "ucucu",
+      "subcategoryId": "",
+      "price": 379,
+      "salePrice": 0,
+      "sku": "BIO-ADACAYI",
+      "barcode": "",
+      "stock": 18,
+      "low": 8,
+      "volume": "10 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "10 ml",
+              "price": 379,
+              "sku": "",
+              "stock": 18
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Uçucu yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "10 ml"
+        }
+      ],
+      "benefits": [
+        "Otumsu koku profili.",
+        "Difüzörde düşük damla sayısı yeter."
+      ],
+      "method": "Buhar distilasyonu.",
+      "use": [
+        "Difüzöre 1–2 damla. Hamilelikte kullanmayın."
+      ],
+      "warnings": [],
+      "seoTitle": "Ada Çayı Yağı",
+      "seoDesc": "Otumsu, net koku. Aromaterapi karışımlarında dikkatli kullanılır.",
+      "status": "published",
+      "featured": false,
+      "sort": 17,
+      "kind": "ucucu"
+    },
+    {
+      "slug": "ardic-yagi",
+      "name": "Ardıç Yağı",
+      "latin": "Juniperus communis",
+      "description": "Ormansı, temiz koku. Masaj ve ortam için.",
+      "content": "%100 saf ardıç uçucu yağı.",
+      "images": [
+        "/images/ardic-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "ucucu",
+      "subcategoryId": "",
+      "price": 379,
+      "salePrice": 0,
+      "sku": "BIO-ARDICYAGI",
+      "barcode": "",
+      "stock": 18,
+      "low": 8,
+      "volume": "10 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "10 ml",
+              "price": 379,
+              "sku": "",
+              "stock": 18
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Uçucu yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "10 ml"
+        }
+      ],
+      "benefits": [
+        "Orman notası verir.",
+        "Vücut masajı karışımlarına düşük oranda katılır."
+      ],
+      "method": "Meyve/yaprak distilasyonu.",
+      "use": [
+        "Taşıyıcı yağda düşük oranda masaj veya difüzör."
+      ],
+      "warnings": [],
+      "seoTitle": "Ardıç Yağı",
+      "seoDesc": "Ormansı, temiz koku. Masaj ve ortam için.",
+      "status": "published",
+      "featured": false,
+      "sort": 18,
+      "kind": "ucucu"
+    },
+    {
+      "slug": "biberiye-yagi",
+      "name": "Biberiye Yağı",
+      "latin": "Rosmarinus officinalis",
+      "description": "Saç derisi masajı ve odaklanma kokusu için klasik biberiye.",
+      "content": "%100 saf biberiye uçucu yağı.",
+      "images": [
+        "/images/biberiye-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "ucucu",
+      "subcategoryId": "",
+      "price": 379,
+      "salePrice": 0,
+      "sku": "BIO-BIBERIYEYAGI",
+      "barcode": "",
+      "stock": 3,
+      "low": 8,
+      "volume": "10 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "10 ml",
+              "price": 379,
+              "sku": "",
+              "stock": 3
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Uçucu yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "10 ml"
+        }
+      ],
+      "benefits": [
+        "Saç derisi masajında ferahlık verir.",
+        "Difüzörde zihni toparlayan bir koku bırakır."
+      ],
+      "method": "Buhar distilasyonu.",
+      "use": [
+        "Jojoba ile saç derisine masaj.",
+        "Difüzöre 2–3 damla."
+      ],
+      "warnings": [],
+      "seoTitle": "Biberiye Yağı",
+      "seoDesc": "Saç derisi masajı ve odaklanma kokusu için klasik biberiye.",
+      "status": "published",
+      "featured": false,
+      "sort": 19,
+      "kind": "ucucu"
+    },
+    {
+      "slug": "cam-terebentin-yagi",
+      "name": "Çam Terebentin Yağı",
+      "latin": "Pinus",
+      "description": "Keskin çam notası. Yalnızca seyreltilmiş aromaterapi ve temizlik kokusu.",
+      "content": "Çam terebentin uçucu yağı.",
+      "images": [
+        "/images/cam-terebentin-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "ucucu",
+      "subcategoryId": "",
+      "price": 379,
+      "salePrice": 0,
+      "sku": "BIO-CAMTEREBENTI",
+      "barcode": "",
+      "stock": 18,
+      "low": 8,
+      "volume": "10 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "10 ml",
+              "price": 379,
+              "sku": "",
+              "stock": 18
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Uçucu yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "10 ml"
+        }
+      ],
+      "benefits": [
+        "Orman ferahlığı.",
+        "Oda kokusunda güçlüdür — az damla yeter."
+      ],
+      "method": "Reçine/odun distilasyonu.",
+      "use": [
+        "Difüzörde 1 damla. Cilde seyreltmeden sürmeyin."
+      ],
+      "warnings": [],
+      "seoTitle": "Çam Terebentin Yağı",
+      "seoDesc": "Keskin çam notası. Yalnızca seyreltilmiş aromaterapi ve temizlik kokusu.",
+      "status": "published",
+      "featured": false,
+      "sort": 20,
+      "kind": "ucucu"
+    },
+    {
+      "slug": "corek-otu-yagi",
+      "name": "Çörek Otu Yağı",
+      "latin": "Nigella sativa",
+      "description": "Karakteristik kokulu soğuk sıkım. Cilt ve saç bakımı için.",
+      "content": "%100 saf çörek otu yağı.",
+      "images": [
+        "/images/corek-otu-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "sabit",
+      "subcategoryId": "",
+      "price": 359,
+      "salePrice": 0,
+      "sku": "BIO-COREKOTUYAGI",
+      "barcode": "",
+      "stock": 12,
+      "low": 8,
+      "volume": "50 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "50 ml",
+              "price": 359,
+              "sku": "",
+              "stock": 12
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Sabit yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "50 ml"
+        }
+      ],
+      "benefits": [
+        "Cildi yumuşatır.",
+        "Saç derisi masajına eklenebilir."
+      ],
+      "method": "Tohumların soğuk sıkımı.",
+      "use": [
+        "Gece 2 damla veya taşıyıcı yağla karışım."
+      ],
+      "warnings": [],
+      "seoTitle": "Çörek Otu Yağı",
+      "seoDesc": "Karakteristik kokulu soğuk sıkım. Cilt ve saç bakımı için.",
+      "status": "published",
+      "featured": false,
+      "sort": 21,
+      "kind": "sabit"
+    },
+    {
+      "slug": "hint-yagi",
+      "name": "Hint Yağı",
+      "latin": "Ricinus communis",
+      "description": "Yoğun, yapışkan sabit yağ. Kirpik, kaş ve saç uçları için.",
+      "content": "%100 saf hint yağı (castor).",
+      "images": [
+        "/images/hint-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "sabit",
+      "subcategoryId": "",
+      "price": 359,
+      "salePrice": 0,
+      "sku": "BIO-HINTYAGI",
+      "barcode": "",
+      "stock": 19,
+      "low": 8,
+      "volume": "50 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "50 ml",
+              "price": 359,
+              "sku": "",
+              "stock": 19
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Sabit yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "50 ml"
+        }
+      ],
+      "benefits": [
+        "Kirpik ve kaş bakımında klasik kullanıma sahiptir.",
+        "Kuru saç uçlarını kaplar."
+      ],
+      "method": "Tohumların soğuk sıkımı.",
+      "use": [
+        "Temiz kirpik diplerine gece çok az miktar. Saç uçlarına 1 damla."
+      ],
+      "warnings": [],
+      "seoTitle": "Hint Yağı",
+      "seoDesc": "Yoğun, yapışkan sabit yağ. Kirpik, kaş ve saç uçları için.",
+      "status": "published",
+      "featured": false,
+      "sort": 22,
+      "kind": "sabit"
+    },
+    {
+      "slug": "kayisi-cekirdegi-yagi",
+      "name": "Kayısı Çekirdeği Yağı",
+      "latin": "Prunus armeniaca",
+      "description": "Hafif, çabuk emilen yüz yağı. Hassas cilt için yumuşak baz.",
+      "content": "%100 saf kayısı çekirdeği yağı.",
+      "images": [
+        "/images/kayisi-cekirdegi-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "sabit",
+      "subcategoryId": "",
+      "price": 359,
+      "salePrice": 0,
+      "sku": "BIO-KAYISICEKIRD",
+      "barcode": "",
+      "stock": 18,
+      "low": 8,
+      "volume": "50 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "50 ml",
+              "price": 359,
+              "sku": "",
+              "stock": 18
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Sabit yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "50 ml"
+        }
+      ],
+      "benefits": [
+        "Yüzde yağlı his bırakmadan nemlendirir.",
+        "Masaj ve makyaj altı için uygundur."
+      ],
+      "method": "Soğuk sıkım.",
+      "use": [
+        "Temiz cilde 2–3 damla."
+      ],
+      "warnings": [],
+      "seoTitle": "Kayısı Çekirdeği Yağı",
+      "seoDesc": "Hafif, çabuk emilen yüz yağı. Hassas cilt için yumuşak baz.",
+      "status": "published",
+      "featured": false,
+      "sort": 23,
+      "kind": "sabit"
+    },
+    {
+      "slug": "kekik-yagi",
+      "name": "Kekik Yağı",
+      "latin": "Thymus vulgaris",
+      "description": "Çok güçlü uçucu yağ. Yalnızca yüksek seyreltme ile.",
+      "content": "%100 saf kekik uçucu yağı.",
+      "images": [
+        "/images/kekik-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "ucucu",
+      "subcategoryId": "",
+      "price": 379,
+      "salePrice": 0,
+      "sku": "BIO-KEKIKYAGI",
+      "barcode": "",
+      "stock": 18,
+      "low": 8,
+      "volume": "10 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "10 ml",
+              "price": 379,
+              "sku": "",
+              "stock": 18
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Uçucu yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "10 ml"
+        }
+      ],
+      "benefits": [
+        "Keskin, baharatlı koku.",
+        "Difüzörde 1 damla yeter."
+      ],
+      "method": "Buhar distilasyonu.",
+      "use": [
+        "Asla seyreltmeden cilde sürmeyin. Difüzörde 1 damla."
+      ],
+      "warnings": [],
+      "seoTitle": "Kekik Yağı",
+      "seoDesc": "Çok güçlü uçucu yağ. Yalnızca yüksek seyreltme ile.",
+      "status": "published",
+      "featured": false,
+      "sort": 24,
+      "kind": "ucucu"
+    },
+    {
+      "slug": "keten-tohumu-yagi",
+      "name": "Keten Tohumu Yağı",
+      "latin": "Linum usitatissimum",
+      "description": "Omega-3 açısından zengin soğuk sıkım. Cilt yumuşatıcı.",
+      "content": "%100 saf keten tohumu yağı.",
+      "images": [
+        "/images/keten-tohumu-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "sabit",
+      "subcategoryId": "",
+      "price": 359,
+      "salePrice": 0,
+      "sku": "BIO-KETENTOHUMUY",
+      "barcode": "",
+      "stock": 18,
+      "low": 8,
+      "volume": "50 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "50 ml",
+              "price": 359,
+              "sku": "",
+              "stock": 18
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Sabit yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "50 ml"
+        }
+      ],
+      "benefits": [
+        "Kuru cildi besler.",
+        "Saç maskesine eklenebilir."
+      ],
+      "method": "Soğuk sıkım. Buzdolabında veya serin yerde saklayın.",
+      "use": [
+        "Cilde az miktarda. Hızlı oksitlenir, hava almayan kapakta tutun."
+      ],
+      "warnings": [],
+      "seoTitle": "Keten Tohumu Yağı",
+      "seoDesc": "Omega-3 açısından zengin soğuk sıkım. Cilt yumuşatıcı.",
+      "status": "published",
+      "featured": false,
+      "sort": 25,
+      "kind": "sabit"
+    },
+    {
+      "slug": "limon-yagi",
+      "name": "Limon Yağı",
+      "latin": "Citrus limon",
+      "description": "Ferah narenciye. Fototoksik olabilir — güneşten önce cilde sürmeyin.",
+      "content": "%100 saf limon uçucu yağı.",
+      "images": [
+        "/images/limon-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "ucucu",
+      "subcategoryId": "",
+      "price": 379,
+      "salePrice": 0,
+      "sku": "BIO-LIMONYAGI",
+      "barcode": "",
+      "stock": 2,
+      "low": 8,
+      "volume": "10 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "10 ml",
+              "price": 379,
+              "sku": "",
+              "stock": 2
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Uçucu yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "10 ml"
+        }
+      ],
+      "benefits": [
+        "Ortamı ferahlatır.",
+        "Temizlik kokusu olarak kullanılır."
+      ],
+      "method": "Kabuk soğuk pres.",
+      "use": [
+        "Difüzöre 3 damla. Cilde sürdüyseniz 12 saat güneşten kaçının."
+      ],
+      "warnings": [],
+      "seoTitle": "Limon Yağı",
+      "seoDesc": "Ferah narenciye. Fototoksik olabilir — güneşten önce cilde sürmeyin.",
+      "status": "published",
+      "featured": false,
+      "sort": 26,
+      "kind": "ucucu"
+    },
+    {
+      "slug": "portakal-yagi",
+      "name": "Portakal Yağı",
+      "latin": "Citrus sinensis",
+      "description": "Tatlı portakal kokusu. Mood ve oda ferahlığı için.",
+      "content": "%100 saf tatlı portakal uçucu yağı.",
+      "images": [
+        "/images/portakal-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "ucucu",
+      "subcategoryId": "",
+      "price": 379,
+      "salePrice": 0,
+      "sku": "BIO-PORTAKALYAGI",
+      "barcode": "",
+      "stock": 18,
+      "low": 8,
+      "volume": "10 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "10 ml",
+              "price": 379,
+              "sku": "",
+              "stock": 18
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Uçucu yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "10 ml"
+        }
+      ],
+      "benefits": [
+        "Neşeli narenciye notası.",
+        "Difüzörde tek başına veya vanilya ile."
+      ],
+      "method": "Kabuk soğuk pres.",
+      "use": [
+        "Difüzöre 3–4 damla. Fototoksik olabilir; güneş öncesi cilde sürmeyin."
+      ],
+      "warnings": [],
+      "seoTitle": "Portakal Yağı",
+      "seoDesc": "Tatlı portakal kokusu. Mood ve oda ferahlığı için.",
+      "status": "published",
+      "featured": false,
+      "sort": 27,
+      "kind": "ucucu"
+    },
+    {
+      "slug": "sari-kantaron-yagi",
+      "name": "Sarı Kantaron Yağı",
+      "latin": "Hypericum perforatum",
+      "description": "Kırmızımsı maserasyon yağı. Masaj ve cilt bakımı için.",
+      "content": "Sarı kantaron çiçeğinin sabit yağda maserasyonu.",
+      "images": [
+        "/images/sari-kantaron-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "sabit",
+      "subcategoryId": "",
+      "price": 359,
+      "salePrice": 0,
+      "sku": "BIO-SARIKANTARON",
+      "barcode": "",
+      "stock": 18,
+      "low": 8,
+      "volume": "50 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "50 ml",
+              "price": 359,
+              "sku": "",
+              "stock": 18
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Sabit yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "50 ml"
+        }
+      ],
+      "benefits": [
+        "Masajda yumuşatıcı baz.",
+        "Cildi rahatlatan geleneksel kullanım."
+      ],
+      "method": "Güneşte veya kontrollü maserasyon.",
+      "use": [
+        "Masaj. Güneşe çıkmadan önce bolca sürmeyin — fotosensitif olabilir."
+      ],
+      "warnings": [],
+      "seoTitle": "Sarı Kantaron Yağı",
+      "seoDesc": "Kırmızımsı maserasyon yağı. Masaj ve cilt bakımı için.",
+      "status": "published",
+      "featured": false,
+      "sort": 28,
+      "kind": "sabit"
+    },
+    {
+      "slug": "sarimsak-yagi",
+      "name": "Sarımsak Yağı",
+      "latin": "Allium sativum",
+      "description": "Keskin koku. Saç derisi bakım karışımlarında çok düşük oranda.",
+      "content": "Sarımsak özü / yağı.",
+      "images": [
+        "/images/sarimsak-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "ucucu",
+      "subcategoryId": "",
+      "price": 379,
+      "salePrice": 0,
+      "sku": "BIO-SARIMSAKYAGI",
+      "barcode": "",
+      "stock": 18,
+      "low": 8,
+      "volume": "10 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "10 ml",
+              "price": 379,
+              "sku": "",
+              "stock": 18
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Uçucu yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "10 ml"
+        }
+      ],
+      "benefits": [
+        "Karakteristik koku.",
+        "Saç derisi masajına damla damla eklenir."
+      ],
+      "method": "Doğal özütleme.",
+      "use": [
+        "Jojoba içinde çok düşük oranda. Koku yoğundur."
+      ],
+      "warnings": [],
+      "seoTitle": "Sarımsak Yağı",
+      "seoDesc": "Keskin koku. Saç derisi bakım karışımlarında çok düşük oranda.",
+      "status": "published",
+      "featured": false,
+      "sort": 29,
+      "kind": "ucucu"
+    },
+    {
+      "slug": "susam-yagi",
+      "name": "Susam Yağı",
+      "latin": "Sesamum indicum",
+      "description": "Klasik masaj ve Ayurvedik bakım yağı. Cildi yumuşatır.",
+      "content": "%100 saf susam yağı.",
+      "images": [
+        "/images/susam-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "sabit",
+      "subcategoryId": "",
+      "price": 359,
+      "salePrice": 0,
+      "sku": "BIO-SUSAMYAGI",
+      "barcode": "",
+      "stock": 18,
+      "low": 8,
+      "volume": "50 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "50 ml",
+              "price": 359,
+              "sku": "",
+              "stock": 18
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Sabit yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "50 ml"
+        }
+      ],
+      "benefits": [
+        "Masaj için kaygan baz.",
+        "Duş sonrası vücut nemlendirmesi."
+      ],
+      "method": "Soğuk sıkım.",
+      "use": [
+        "Vücut masajı veya taşıyıcı yağ olarak."
+      ],
+      "warnings": [],
+      "seoTitle": "Susam Yağı",
+      "seoDesc": "Klasik masaj ve Ayurvedik bakım yağı. Cildi yumuşatır.",
+      "status": "published",
+      "featured": false,
+      "sort": 30,
+      "kind": "sabit"
+    },
+    {
+      "slug": "tatli-badem-yagi",
+      "name": "Tatlı Badem Yağı",
+      "latin": "Prunus amygdalus dulcis",
+      "description": "Yumuşak, evrensel taşıyıcı yağ. Bebek cildi hariç çoğu ciltte kullanılır.",
+      "content": "%100 saf tatlı badem yağı. Acı badem değildir.",
+      "images": [
+        "/images/tatli-badem-yagi.jpeg"
+      ],
+      "video": "",
+      "categoryId": "sabit",
+      "subcategoryId": "",
+      "price": 359,
+      "salePrice": 0,
+      "sku": "BIO-TATLIBADEMYA",
+      "barcode": "",
+      "stock": 21,
+      "low": 8,
+      "volume": "50 ml",
+      "variants": [
+        {
+          "name": "Hacim",
+          "options": [
+            {
+              "id": "def",
+              "label": "50 ml",
+              "price": 359,
+              "sku": "",
+              "stock": 21
+            }
+          ]
+        }
+      ],
+      "attrs": [
+        {
+          "k": "Tür",
+          "v": "Sabit yağ"
+        },
+        {
+          "k": "Hacim",
+          "v": "50 ml"
+        }
+      ],
+      "benefits": [
+        "Uçucu yağları seyreltmek için ideal baz.",
+        "Cildi kurutmadan nemlendirir."
+      ],
+      "method": "Soğuk sıkım.",
+      "use": [
+        "Masaj, makyaj temizliği, uçucu yağ taşıyıcısı. Fındık alerjisi olanlar kullanmasın."
+      ],
+      "warnings": [],
+      "seoTitle": "Tatlı Badem Yağı",
+      "seoDesc": "Yumuşak, evrensel taşıyıcı yağ. Bebek cildi hariç çoğu ciltte kullanılır.",
+      "status": "published",
+      "featured": false,
+      "sort": 31,
+      "kind": "sabit"
+    }
+  ]
+}

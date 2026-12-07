@@ -1,0 +1,178 @@
+import { useState, type ReactNode } from "react";
+import { NavLink, Link, useLocation } from "react-router-dom";
+import {
+  LayoutDashboard,
+  Package,
+  Layers,
+  ShoppingBag,
+  Users,
+  Warehouse,
+  TicketPercent,
+  Megaphone,
+  CreditCard,
+  Truck,
+  Store,
+  Building2,
+  Receipt,
+  FileText,
+  Star,
+  PieChart,
+  Search,
+  Bell,
+  Shield,
+  Settings,
+  ChevronDown,
+} from "lucide-react";
+import { useShop } from "../shop/ShopProvider";
+import { roleLabel, useAuth } from "./auth";
+import { NotifyBell } from "./Notify";
+
+const NAV: { to: string; label: string; icon: typeof LayoutDashboard; page: string; end?: boolean; admin?: boolean }[] = [
+  { to: "/ps-admin", label: "Dashboard", icon: LayoutDashboard, page: "home", end: true },
+  { to: "/ps-admin/urunler", label: "Ürünler", icon: Package, page: "products" },
+  { to: "/ps-admin/kategoriler", label: "Kategoriler", icon: Layers, page: "products" },
+  { to: "/ps-admin/siparisler", label: "Siparişler", icon: ShoppingBag, page: "orders" },
+  { to: "/ps-admin/musteriler", label: "Müşteriler", icon: Users, page: "customers" },
+  { to: "/ps-admin/stok", label: "Stok ve Depo", icon: Warehouse, page: "stock" },
+  { to: "/ps-admin/kampanyalar", label: "Kampanyalar", icon: TicketPercent, page: "campaigns" },
+  { to: "/ps-admin/pazarlama", label: "Pazarlama", icon: Megaphone, page: "campaigns" },
+  { to: "/ps-admin/odemeler", label: "Ödemeler", icon: CreditCard, page: "payments" },
+  { to: "/ps-admin/kargo", label: "Kargo", icon: Truck, page: "shipping" },
+  { to: "/ps-admin/trendyol", label: "Trendyol", icon: Store, page: "trendyol" },
+  { to: "/ps-admin/hepsiburada", label: "Hepsiburada", icon: Building2, page: "hepsiburada" },
+  { to: "/ps-admin/e-fatura", label: "E-fatura", icon: Receipt, page: "einvoice" },
+  { to: "/ps-admin/icerik", label: "İçerik Yönetimi", icon: FileText, page: "content" },
+  { to: "/ps-admin/yorumlar", label: "Yorumlar", icon: Star, page: "reviews" },
+  { to: "/ps-admin/raporlar", label: "Raporlar", icon: PieChart, page: "reports" },
+  { to: "/ps-admin/seo", label: "SEO", icon: Search, page: "seo" },
+  { to: "/ps-admin/bildirimler", label: "Bildirimler", icon: Bell, page: "notify" },
+  { to: "/ps-admin/kullanicilar", label: "Kullanıcı ve Yetkiler", icon: Shield, page: "settings", admin: true },
+  { to: "/ps-admin/ayarlar", label: "Ayarlar", icon: Settings, page: "settings" },
+];
+
+const SET_NAV = [
+  { to: "/ps-admin/ayarlar/sistem", label: "Sistem" },
+  { to: "/ps-admin/ayarlar", end: true, label: "Site teması" },
+  { to: "/ps-admin/ayarlar/marka", label: "Marka" },
+  { to: "/ps-admin/ayarlar/kampanya", label: "Kampanya" },
+];
+
+export default function Shell({ onLogout, children }: { onLogout: () => void; children: ReactNode }) {
+  const { brand, shop } = useShop();
+  const { user, can, isAdmin } = useAuth();
+  const loc = useLocation();
+  const inSettings = loc.pathname.startsWith("/ps-admin/ayarlar");
+  const [setOpen, setSetOpen] = useState(false);
+  const [posaBusy, setPosaBusy] = useState(false);
+  const initial = (user?.name || brand.name || "A").trim().charAt(0).toUpperCase();
+
+  async function openPosa() {
+    if (posaBusy) return;
+    setPosaBusy(true);
+    const tab = window.open("about:blank", "_blank");
+    try {
+      const r = await fetch("/api/posa/sso", { method: "POST", credentials: "include" });
+      const d = await r.json();
+      if (d?.ok && d.url) {
+        if (tab) tab.location.replace(d.url);
+        else window.open(d.url, "_blank", "noopener,noreferrer");
+        setPosaBusy(false);
+        return;
+      }
+      tab?.close();
+    } catch {
+      tab?.close();
+    }
+    setPosaBusy(false);
+  }
+
+  return (
+    <>
+      <aside className="ps-side">
+        <Link to="/ps-admin" className="ps-brand" title="Dashboard">
+          {shop.logo ? (
+            <img src={shop.logo} alt="" className="ps-logo-img" />
+          ) : (
+            <span className="ps-logo">{(brand.name || "A").trim().charAt(0).toUpperCase()}</span>
+          )}
+          <span className="ps-brand-text">
+            <span className="ps-brand-kicker">Yönetim paneli</span>
+            <span className="ps-brand-name">{brand.name}</span>
+          </span>
+        </Link>
+        <nav className="ps-nav">
+          {NAV.filter((n) => (n.admin ? isAdmin : can(n.page))).map((n) =>
+            n.to === "/ps-admin/ayarlar" ? (
+              <div key={n.to} className={"ps-nav-group" + (setOpen ? " is-open" : "")}>
+                <button
+                  type="button"
+                  className={"ps-nav-a" + (setOpen ? " is-open" : inSettings ? " is-on" : "")}
+                  onClick={() => setSetOpen((v) => !v)}
+                >
+                  <n.icon size={16} strokeWidth={1.8} />
+                  {n.label}
+                  <ChevronDown className="ps-nav-chev" size={14} strokeWidth={2} />
+                </button>
+                {setOpen && (
+                <div className="ps-nav-sub">
+                  {SET_NAV.map((s) => (
+                    <NavLink
+                      key={s.to + (s.end ? "-end" : "")}
+                      to={s.to}
+                      end={s.end}
+                      className={({ isActive }) => "ps-nav-a" + (isActive ? " is-on" : "")}
+                    >
+                      {s.label}
+                    </NavLink>
+                  ))}
+                </div>
+                )}
+              </div>
+            ) : (
+              <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => "ps-nav-a" + (isActive ? " is-on" : "")}>
+                <n.icon size={16} strokeWidth={1.8} />
+                {n.label}
+              </NavLink>
+            ),
+          )}
+        </nav>
+        <div className="ps-user">
+          <span className="ps-bell-side">
+            <NotifyBell />
+          </span>
+          <span className="ps-avatar">{initial}</span>
+          <span className="ps-user-meta">
+            <Link to="/ps-admin/hesap" className="ps-user-name" title="Hesabım">
+              {user?.name || "Yönetici"}
+            </Link>
+            {user?.role && user.role !== "admin" && <em className="ps-user-role">{roleLabel(user.role)}</em>}
+          </span>
+          <button type="button" className="ps-out" onClick={onLogout}>
+            Çıkış
+          </button>
+        </div>
+      </aside>
+      <div className="ps-main">
+        <div className="ps-rail">
+          <NotifyBell />
+          {isAdmin && (
+            <button type="button" className="ps-posa" title="posa360" aria-label="posa360" onClick={openPosa} disabled={posaBusy}>
+              <svg className="ps-posa-mark" viewBox="0 0 28 28" width="22" height="22" aria-hidden>
+                <rect width="28" height="28" rx="8" fill="currentColor" />
+                <circle cx="14" cy="14" r="7.2" fill="none" stroke="#fff" strokeWidth="1.7" />
+                <path d="M19.4 9a7.4 7.4 0 0 1 0 10" fill="none" stroke="#c8f542" strokeWidth="2" strokeLinecap="round" />
+                <text x="14" y="17.6" textAnchor="middle" fill="#fff" fontSize="9" fontWeight="800" fontFamily="Outfit,system-ui,sans-serif">
+                  P
+                </text>
+              </svg>
+              <span className="ps-posa-word">
+                posa<span>360</span>
+              </span>
+            </button>
+          )}
+        </div>
+        {children}
+      </div>
+    </>
+  );
+}

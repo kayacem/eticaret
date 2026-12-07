@@ -1,0 +1,1799 @@
+{
+  "orders": [
+    {
+      "id": "202634",
+      "createdAt": "2026-12-06T09:20:00+03:00",
+      "customer": {
+        "name": "Ayşe Kaya",
+        "phone": "5321112233",
+        "email": "ayse@example.com"
+      },
+      "address": {
+        "line": "Atatürk Cd. No:12 D:5",
+        "city": "Nilüfer / Bursa",
+        "zip": "16110"
+      },
+      "invoice": {
+        "name": "Ayşe Kaya",
+        "type": "kurumsal",
+        "taxNo": "1234567890",
+        "address": "Atatürk Cd. No:12 D:5, Nilüfer / Bursa"
+      },
+      "items": [
+        {
+          "slug": "gul-yagi",
+          "name": "Gül Yağı",
+          "qty": 1,
+          "price": 549,
+          "image": "/images/gul-yagi.jpeg",
+          "kind": "ucucu"
+        },
+        {
+          "slug": "jojoba-yagi",
+          "name": "Jojoba Yağı",
+          "qty": 1,
+          "price": 389,
+          "image": "/images/jojoba-yagi.jpg",
+          "kind": "sabit"
+        }
+      ],
+      "payment": "Kart",
+      "paid": true,
+      "cargo": {
+        "company": "",
+        "tracking": ""
+      },
+      "notes": [
+        {
+          "at": "2026-12-06T09:20:00+03:00",
+          "text": "Kapıya bırakılsın.",
+          "by": "Ayşe Kaya"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-06T09:20:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "pending"
+        }
+      ],
+      "status": "pending",
+      "total": 938
+    },
+    {
+      "id": "202633",
+      "createdAt": "2026-12-05T18:40:00+03:00",
+      "customer": {
+        "name": "Mehmet Demir",
+        "phone": "5332223344",
+        "email": "mehmet@example.com"
+      },
+      "address": {
+        "line": "İzmir Yolu 48/3",
+        "city": "Osmangazi / Bursa",
+        "zip": "16050"
+      },
+      "invoice": {
+        "name": "Mehmet Demir",
+        "type": "bireysel",
+        "taxNo": "",
+        "address": "İzmir Yolu 48/3, Osmangazi / Bursa"
+      },
+      "items": [
+        {
+          "slug": "lavanta-yagi",
+          "name": "Lavanta Yağı",
+          "qty": 2,
+          "price": 429,
+          "image": "/images/lavanta-yagi.jpeg",
+          "kind": "ucucu"
+        }
+      ],
+      "payment": "Havale",
+      "paid": true,
+      "cargo": {
+        "company": "Aras Kargo",
+        "tracking": ""
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-12-05T18:40:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "packing"
+        },
+        {
+          "at": "2026-12-05T18:40:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "packing",
+          "by": "sistem"
+        }
+      ],
+      "status": "packing",
+      "total": 858
+    },
+    {
+      "id": "202632",
+      "createdAt": "2026-12-05T11:10:00+03:00",
+      "customer": {
+        "name": "Elif Yıldız",
+        "phone": "5354445566",
+        "email": "elif@example.com"
+      },
+      "address": {
+        "line": "Çekirge Cad. No:7",
+        "city": "Osmangazi / Bursa",
+        "zip": "16080"
+      },
+      "invoice": {
+        "name": "Elif Yıldız",
+        "type": "bireysel",
+        "taxNo": "",
+        "address": "Çekirge Cad. No:7, Osmangazi / Bursa"
+      },
+      "items": [
+        {
+          "slug": "masaj-yagi",
+          "name": "Masaj Yağı",
+          "qty": 1,
+          "price": 329,
+          "image": "/images/masaj-yagi.jpeg",
+          "kind": "karisim"
+        },
+        {
+          "slug": "sac-bakim-yagi",
+          "name": "Saç Bakım Yağı",
+          "qty": 1,
+          "price": 359,
+          "image": "/images/sac-bakim-yagi.jpeg",
+          "kind": "karisim"
+        }
+      ],
+      "payment": "Kapıda",
+      "paid": false,
+      "cargo": {
+        "company": "",
+        "tracking": ""
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-12-05T11:10:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "pending"
+        }
+      ],
+      "status": "pending",
+      "total": 688
+    },
+    {
+      "id": "202631",
+      "createdAt": "2026-12-04T16:05:00+03:00",
+      "customer": {
+        "name": "Can Öz",
+        "phone": "5365556677",
+        "email": "can@example.com"
+      },
+      "address": {
+        "line": "FSM Bulvarı 120",
+        "city": "Nilüfer / Bursa",
+        "zip": "16140"
+      },
+      "invoice": {
+        "name": "Can Öz",
+        "type": "bireysel",
+        "taxNo": "",
+        "address": "FSM Bulvarı 120, Nilüfer / Bursa"
+      },
+      "items": [
+        {
+          "slug": "vanilya-yagi",
+          "name": "Vanilya Yağı",
+          "qty": 1,
+          "price": 399,
+          "image": "/images/vanilya-yagi.jpeg",
+          "kind": "ucucu"
+        }
+      ],
+      "payment": "Kart",
+      "paid": true,
+      "cargo": {
+        "company": "PTT Kargo",
+        "tracking": "YK202631TR"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-12-04T16:05:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "shipping"
+        },
+        {
+          "at": "2026-12-04T16:05:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "shipping",
+          "by": "sistem"
+        }
+      ],
+      "status": "shipping",
+      "total": 399
+    },
+    {
+      "id": "202630",
+      "createdAt": "2026-12-04T10:22:00+03:00",
+      "customer": {
+        "name": "Zeynep Arslan",
+        "phone": "5426667788",
+        "email": "zeynep@example.com"
+      },
+      "address": {
+        "line": "Yıldırım Mah. 14. Sk. 9",
+        "city": "Yıldırım / Bursa",
+        "zip": "16320"
+      },
+      "invoice": {
+        "name": "Zeynep Arslan",
+        "type": "bireysel",
+        "taxNo": "",
+        "address": "Yıldırım Mah. 14. Sk. 9, Yıldırım / Bursa"
+      },
+      "items": [
+        {
+          "slug": "cay-agaci-yagi",
+          "name": "Çay Ağacı Yağı",
+          "qty": 2,
+          "price": 349,
+          "image": "/images/cay-agaci-yagi.jpeg",
+          "kind": "ucucu"
+        },
+        {
+          "slug": "biberiye-yagi",
+          "name": "Biberiye Yağı",
+          "qty": 1,
+          "price": 379,
+          "image": "/images/biberiye-yagi.jpeg",
+          "kind": "ucucu"
+        }
+      ],
+      "payment": "PayTR",
+      "paid": true,
+      "cargo": {
+        "company": "Sürat Kargo",
+        "tracking": "YK202630TR"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-12-04T10:22:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "complete"
+        },
+        {
+          "at": "2026-12-04T10:22:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "complete",
+          "by": "sistem"
+        }
+      ],
+      "status": "complete",
+      "total": 1077
+    },
+    {
+      "id": "202629",
+      "createdAt": "2026-12-03T14:50:00+03:00",
+      "customer": {
+        "name": "Burak Şahin",
+        "phone": "5437778899",
+        "email": "burak@example.com"
+      },
+      "address": {
+        "line": "Mudanya Yolu 22",
+        "city": "Mudanya / Bursa",
+        "zip": "16940"
+      },
+      "invoice": {
+        "name": "Burak Şahin",
+        "type": "kurumsal",
+        "taxNo": "1234567895",
+        "address": "Mudanya Yolu 22, Mudanya / Bursa"
+      },
+      "items": [
+        {
+          "slug": "argan-yagi",
+          "name": "Argan Yağı",
+          "qty": 1,
+          "price": 469,
+          "image": "/images/argan-yagi.jpeg",
+          "kind": "sabit"
+        }
+      ],
+      "payment": "Kart",
+      "paid": true,
+      "cargo": {
+        "company": "Yurtiçi Kargo",
+        "tracking": ""
+      },
+      "notes": [
+        {
+          "at": "2026-12-03T14:50:00+03:00",
+          "text": "Müşteri iade talebi iletti.",
+          "by": "sistem"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-03T14:50:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "return"
+        },
+        {
+          "at": "2026-12-03T14:50:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "return",
+          "by": "sistem"
+        }
+      ],
+      "status": "return",
+      "total": 469
+    },
+    {
+      "id": "202628",
+      "createdAt": "2026-12-02T19:00:00+03:00",
+      "customer": {
+        "name": "Deniz Aksoy",
+        "phone": "5448889900",
+        "email": "deniz@example.com"
+      },
+      "address": {
+        "line": "Görükle Kampüs Cad. 3",
+        "city": "Nilüfer / Bursa",
+        "zip": "16285"
+      },
+      "invoice": {
+        "name": "Deniz Aksoy",
+        "type": "bireysel",
+        "taxNo": "",
+        "address": "Görükle Kampüs Cad. 3, Nilüfer / Bursa"
+      },
+      "items": [
+        {
+          "slug": "jojoba-yagi",
+          "name": "Jojoba Yağı",
+          "qty": 3,
+          "price": 389,
+          "image": "/images/jojoba-yagi.jpg",
+          "kind": "sabit"
+        }
+      ],
+      "payment": "Havale",
+      "paid": true,
+      "cargo": {
+        "company": "Aras Kargo",
+        "tracking": "YK202628TR"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-12-02T19:00:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "complete"
+        },
+        {
+          "at": "2026-12-02T19:00:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "complete",
+          "by": "sistem"
+        }
+      ],
+      "status": "complete",
+      "total": 1167
+    },
+    {
+      "id": "202627",
+      "createdAt": "2026-12-01T08:15:00+03:00",
+      "customer": {
+        "name": "Selin Koç",
+        "phone": "5459990011",
+        "email": "selin@example.com"
+      },
+      "address": {
+        "line": "Setbaşı Köprü Sk. 4",
+        "city": "Osmangazi / Bursa",
+        "zip": "16020"
+      },
+      "invoice": {
+        "name": "Selin Koç",
+        "type": "bireysel",
+        "taxNo": "",
+        "address": "Setbaşı Köprü Sk. 4, Osmangazi / Bursa"
+      },
+      "items": [
+        {
+          "slug": "selulit-karsiti-yagi",
+          "name": "Selülit Karşıtı Yağ",
+          "qty": 1,
+          "price": 329,
+          "image": "/images/selulit-karsiti-yagi.jpeg",
+          "kind": "karisim"
+        },
+        {
+          "slug": "nane-yagi",
+          "name": "Nane Yağı",
+          "qty": 1,
+          "price": 379,
+          "image": "/images/nane-yagi.jpeg",
+          "kind": "ucucu"
+        }
+      ],
+      "payment": "Kart",
+      "paid": false,
+      "cargo": {
+        "company": "",
+        "tracking": ""
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-12-01T08:15:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "cancel"
+        },
+        {
+          "at": "2026-12-01T08:15:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "cancel",
+          "by": "sistem"
+        }
+      ],
+      "status": "cancel",
+      "total": 708
+    },
+    {
+      "id": "202626",
+      "createdAt": "2026-11-28T13:40:00+03:00",
+      "customer": {
+        "name": "Emre Çelik",
+        "phone": "5460001122",
+        "email": "emre@example.com"
+      },
+      "address": {
+        "line": "Beşevler Mah. 18",
+        "city": "Nilüfer / Bursa",
+        "zip": "16110"
+      },
+      "invoice": {
+        "name": "Emre Çelik",
+        "type": "bireysel",
+        "taxNo": "",
+        "address": "Beşevler Mah. 18, Nilüfer / Bursa"
+      },
+      "items": [
+        {
+          "slug": "gul-yagi",
+          "name": "Gül Yağı",
+          "qty": 1,
+          "price": 549,
+          "image": "/images/gul-yagi.jpeg",
+          "kind": "ucucu"
+        },
+        {
+          "slug": "lavanta-yagi",
+          "name": "Lavanta Yağı",
+          "qty": 1,
+          "price": 429,
+          "image": "/images/lavanta-yagi.jpeg",
+          "kind": "ucucu"
+        }
+      ],
+      "payment": "Kart",
+      "paid": true,
+      "cargo": {
+        "company": "PTT Kargo",
+        "tracking": "YK202626TR"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-11-28T13:40:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "complete"
+        },
+        {
+          "at": "2026-11-28T13:40:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "complete",
+          "by": "sistem"
+        }
+      ],
+      "status": "complete",
+      "total": 978
+    },
+    {
+      "id": "202625",
+      "createdAt": "2026-11-22T17:05:00+03:00",
+      "customer": {
+        "name": "İrem Aydın",
+        "phone": "5511112233",
+        "email": "irem@example.com"
+      },
+      "address": {
+        "line": "Alaaddinbey Mah. 55",
+        "city": "Nilüfer / Bursa",
+        "zip": "16120"
+      },
+      "invoice": {
+        "name": "İrem Aydın",
+        "type": "bireysel",
+        "taxNo": "",
+        "address": "Alaaddinbey Mah. 55, Nilüfer / Bursa"
+      },
+      "items": [
+        {
+          "slug": "hint-yagi",
+          "name": "Hint Yağı",
+          "qty": 2,
+          "price": 359,
+          "image": "/images/hint-yagi.jpeg",
+          "kind": "sabit"
+        }
+      ],
+      "payment": "PayTR",
+      "paid": true,
+      "cargo": {
+        "company": "Sürat Kargo",
+        "tracking": "YK202625TR"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-11-22T17:05:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "complete"
+        },
+        {
+          "at": "2026-11-22T17:05:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "complete",
+          "by": "sistem"
+        }
+      ],
+      "status": "complete",
+      "total": 718
+    },
+    {
+      "id": "202624",
+      "createdAt": "2026-11-18T09:55:00+03:00",
+      "customer": {
+        "name": "Hakan Uçar",
+        "phone": "5522223344",
+        "email": "hakan@example.com"
+      },
+      "address": {
+        "line": "Demirtaş Paşa 31",
+        "city": "Osmangazi / Bursa",
+        "zip": "16200"
+      },
+      "invoice": {
+        "name": "Hakan Uçar",
+        "type": "kurumsal",
+        "taxNo": "12345678910",
+        "address": "Demirtaş Paşa 31, Osmangazi / Bursa"
+      },
+      "items": [
+        {
+          "slug": "vanilya-yagi",
+          "name": "Vanilya Yağı",
+          "qty": 1,
+          "price": 399,
+          "image": "/images/vanilya-yagi.jpeg",
+          "kind": "ucucu"
+        },
+        {
+          "slug": "limon-yagi",
+          "name": "Limon Yağı",
+          "qty": 2,
+          "price": 379,
+          "image": "/images/limon-yagi.jpeg",
+          "kind": "ucucu"
+        }
+      ],
+      "payment": "Kart",
+      "paid": true,
+      "cargo": {
+        "company": "Yurtiçi Kargo",
+        "tracking": "YK202624TR"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-11-18T09:55:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "complete"
+        },
+        {
+          "at": "2026-11-18T09:55:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "complete",
+          "by": "sistem"
+        }
+      ],
+      "status": "complete",
+      "total": 1157
+    },
+    {
+      "id": "202623",
+      "createdAt": "2026-11-11T20:30:00+03:00",
+      "customer": {
+        "name": "Merve Güneş",
+        "phone": "5533334455",
+        "email": "merve@example.com"
+      },
+      "address": {
+        "line": "Esenevler 8. Cad. 16",
+        "city": "Yıldırım / Bursa",
+        "zip": "16360"
+      },
+      "invoice": {
+        "name": "Merve Güneş",
+        "type": "bireysel",
+        "taxNo": "",
+        "address": "Esenevler 8. Cad. 16, Yıldırım / Bursa"
+      },
+      "items": [
+        {
+          "slug": "masaj-yagi",
+          "name": "Masaj Yağı",
+          "qty": 2,
+          "price": 329,
+          "image": "/images/masaj-yagi.jpeg",
+          "kind": "karisim"
+        }
+      ],
+      "payment": "Kapıda",
+      "paid": true,
+      "cargo": {
+        "company": "Aras Kargo",
+        "tracking": "YK202623TR"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-11-11T20:30:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "complete"
+        },
+        {
+          "at": "2026-11-11T20:30:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "complete",
+          "by": "sistem"
+        }
+      ],
+      "status": "complete",
+      "total": 658
+    },
+    {
+      "id": "202622",
+      "createdAt": "2026-11-04T12:00:00+03:00",
+      "customer": {
+        "name": "Ayşe Kaya",
+        "phone": "5321112233",
+        "email": "ayse@example.com"
+      },
+      "address": {
+        "line": "Atatürk Cd. No:12 D:5",
+        "city": "Nilüfer / Bursa",
+        "zip": "16110"
+      },
+      "invoice": {
+        "name": "Ayşe Kaya",
+        "type": "kurumsal",
+        "taxNo": "1234567890",
+        "address": "Atatürk Cd. No:12 D:5, Nilüfer / Bursa"
+      },
+      "items": [
+        {
+          "slug": "argan-yagi",
+          "name": "Argan Yağı",
+          "qty": 1,
+          "price": 469,
+          "image": "/images/argan-yagi.jpeg",
+          "kind": "sabit"
+        },
+        {
+          "slug": "tatli-badem-yagi",
+          "name": "Tatlı Badem Yağı",
+          "qty": 1,
+          "price": 359,
+          "image": "/images/tatli-badem-yagi.jpeg",
+          "kind": "sabit"
+        }
+      ],
+      "payment": "Havale",
+      "paid": true,
+      "cargo": {
+        "company": "Yurtiçi Kargo",
+        "tracking": "YK202622TR"
+      },
+      "notes": [
+        {
+          "at": "2026-11-04T12:00:00+03:00",
+          "text": "Kapıya bırakılsın.",
+          "by": "Ayşe Kaya"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-11-04T12:00:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "complete"
+        },
+        {
+          "at": "2026-11-04T12:00:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "complete",
+          "by": "sistem"
+        }
+      ],
+      "status": "complete",
+      "total": 828
+    },
+    {
+      "id": "202621",
+      "createdAt": "2026-10-29T15:18:00+03:00",
+      "customer": {
+        "name": "Mehmet Demir",
+        "phone": "5332223344",
+        "email": "mehmet@example.com"
+      },
+      "address": {
+        "line": "İzmir Yolu 48/3",
+        "city": "Osmangazi / Bursa",
+        "zip": "16050"
+      },
+      "invoice": {
+        "name": "Mehmet Demir",
+        "type": "bireysel",
+        "taxNo": "",
+        "address": "İzmir Yolu 48/3, Osmangazi / Bursa"
+      },
+      "items": [
+        {
+          "slug": "biberiye-yagi",
+          "name": "Biberiye Yağı",
+          "qty": 1,
+          "price": 379,
+          "image": "/images/biberiye-yagi.jpeg",
+          "kind": "ucucu"
+        },
+        {
+          "slug": "nane-yagi",
+          "name": "Nane Yağı",
+          "qty": 1,
+          "price": 379,
+          "image": "/images/nane-yagi.jpeg",
+          "kind": "ucucu"
+        },
+        {
+          "slug": "cay-agaci-yagi",
+          "name": "Çay Ağacı Yağı",
+          "qty": 1,
+          "price": 349,
+          "image": "/images/cay-agaci-yagi.jpeg",
+          "kind": "ucucu"
+        }
+      ],
+      "payment": "Kart",
+      "paid": true,
+      "cargo": {
+        "company": "Aras Kargo",
+        "tracking": "YK202621TR"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-10-29T15:18:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "complete"
+        },
+        {
+          "at": "2026-10-29T15:18:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "complete",
+          "by": "sistem"
+        }
+      ],
+      "status": "complete",
+      "total": 1107
+    },
+    {
+      "id": "202620",
+      "createdAt": "2026-10-21T11:42:00+03:00",
+      "customer": {
+        "name": "Elif Yıldız",
+        "phone": "5354445566",
+        "email": "elif@example.com"
+      },
+      "address": {
+        "line": "Çekirge Cad. No:7",
+        "city": "Osmangazi / Bursa",
+        "zip": "16080"
+      },
+      "invoice": {
+        "name": "Elif Yıldız",
+        "type": "bireysel",
+        "taxNo": "",
+        "address": "Çekirge Cad. No:7, Osmangazi / Bursa"
+      },
+      "items": [
+        {
+          "slug": "gul-yagi",
+          "name": "Gül Yağı",
+          "qty": 2,
+          "price": 549,
+          "image": "/images/gul-yagi.jpeg",
+          "kind": "ucucu"
+        }
+      ],
+      "payment": "PayTR",
+      "paid": true,
+      "cargo": {
+        "company": "MNG Kargo",
+        "tracking": "YK202620TR"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-10-21T11:42:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "complete"
+        },
+        {
+          "at": "2026-10-21T11:42:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "complete",
+          "by": "sistem"
+        }
+      ],
+      "status": "complete",
+      "total": 1098
+    },
+    {
+      "id": "202619",
+      "createdAt": "2026-10-14T18:08:00+03:00",
+      "customer": {
+        "name": "Can Öz",
+        "phone": "5365556677",
+        "email": "can@example.com"
+      },
+      "address": {
+        "line": "FSM Bulvarı 120",
+        "city": "Nilüfer / Bursa",
+        "zip": "16140"
+      },
+      "invoice": {
+        "name": "Can Öz",
+        "type": "bireysel",
+        "taxNo": "",
+        "address": "FSM Bulvarı 120, Nilüfer / Bursa"
+      },
+      "items": [
+        {
+          "slug": "sac-bakim-yagi",
+          "name": "Saç Bakım Yağı",
+          "qty": 1,
+          "price": 359,
+          "image": "/images/sac-bakim-yagi.jpeg",
+          "kind": "karisim"
+        },
+        {
+          "slug": "corek-otu-yagi",
+          "name": "Çörek Otu Yağı",
+          "qty": 1,
+          "price": 359,
+          "image": "/images/corek-otu-yagi.jpeg",
+          "kind": "sabit"
+        }
+      ],
+      "payment": "Kart",
+      "paid": true,
+      "cargo": {
+        "company": "PTT Kargo",
+        "tracking": ""
+      },
+      "notes": [
+        {
+          "at": "2026-10-14T18:08:00+03:00",
+          "text": "Müşteri iade talebi iletti.",
+          "by": "sistem"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-10-14T18:08:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "return"
+        },
+        {
+          "at": "2026-10-14T18:08:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "return",
+          "by": "sistem"
+        }
+      ],
+      "status": "return",
+      "total": 718
+    },
+    {
+      "id": "202618",
+      "createdAt": "2026-10-07T09:33:00+03:00",
+      "customer": {
+        "name": "Zeynep Arslan",
+        "phone": "5426667788",
+        "email": "zeynep@example.com"
+      },
+      "address": {
+        "line": "Yıldırım Mah. 14. Sk. 9",
+        "city": "Yıldırım / Bursa",
+        "zip": "16320"
+      },
+      "invoice": {
+        "name": "Zeynep Arslan",
+        "type": "bireysel",
+        "taxNo": "",
+        "address": "Yıldırım Mah. 14. Sk. 9, Yıldırım / Bursa"
+      },
+      "items": [
+        {
+          "slug": "jojoba-yagi",
+          "name": "Jojoba Yağı",
+          "qty": 1,
+          "price": 389,
+          "image": "/images/jojoba-yagi.jpg",
+          "kind": "sabit"
+        },
+        {
+          "slug": "lavanta-yagi",
+          "name": "Lavanta Yağı",
+          "qty": 1,
+          "price": 429,
+          "image": "/images/lavanta-yagi.jpeg",
+          "kind": "ucucu"
+        }
+      ],
+      "payment": "Havale",
+      "paid": true,
+      "cargo": {
+        "company": "Sürat Kargo",
+        "tracking": "YK202618TR"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-10-07T09:33:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "complete"
+        },
+        {
+          "at": "2026-10-07T09:33:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "complete",
+          "by": "sistem"
+        }
+      ],
+      "status": "complete",
+      "total": 818
+    },
+    {
+      "id": "202617",
+      "createdAt": "2026-09-26T16:20:00+03:00",
+      "customer": {
+        "name": "Burak Şahin",
+        "phone": "5437778899",
+        "email": "burak@example.com"
+      },
+      "address": {
+        "line": "Mudanya Yolu 22",
+        "city": "Mudanya / Bursa",
+        "zip": "16940"
+      },
+      "invoice": {
+        "name": "Burak Şahin",
+        "type": "kurumsal",
+        "taxNo": "1234567895",
+        "address": "Mudanya Yolu 22, Mudanya / Bursa"
+      },
+      "items": [
+        {
+          "slug": "vanilya-yagi",
+          "name": "Vanilya Yağı",
+          "qty": 2,
+          "price": 399,
+          "image": "/images/vanilya-yagi.jpeg",
+          "kind": "ucucu"
+        }
+      ],
+      "payment": "Kart",
+      "paid": true,
+      "cargo": {
+        "company": "Yurtiçi Kargo",
+        "tracking": "YK202617TR"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-09-26T16:20:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "complete"
+        },
+        {
+          "at": "2026-09-26T16:20:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "complete",
+          "by": "sistem"
+        }
+      ],
+      "status": "complete",
+      "total": 798
+    },
+    {
+      "id": "202616",
+      "createdAt": "2026-09-19T10:05:00+03:00",
+      "customer": {
+        "name": "Deniz Aksoy",
+        "phone": "5448889900",
+        "email": "deniz@example.com"
+      },
+      "address": {
+        "line": "Görükle Kampüs Cad. 3",
+        "city": "Nilüfer / Bursa",
+        "zip": "16285"
+      },
+      "invoice": {
+        "name": "Deniz Aksoy",
+        "type": "bireysel",
+        "taxNo": "",
+        "address": "Görükle Kampüs Cad. 3, Nilüfer / Bursa"
+      },
+      "items": [
+        {
+          "slug": "masaj-yagi",
+          "name": "Masaj Yağı",
+          "qty": 1,
+          "price": 329,
+          "image": "/images/masaj-yagi.jpeg",
+          "kind": "karisim"
+        },
+        {
+          "slug": "selulit-karsiti-yagi",
+          "name": "Selülit Karşıtı Yağ",
+          "qty": 1,
+          "price": 329,
+          "image": "/images/selulit-karsiti-yagi.jpeg",
+          "kind": "karisim"
+        }
+      ],
+      "payment": "Kapıda",
+      "paid": true,
+      "cargo": {
+        "company": "Aras Kargo",
+        "tracking": "YK202616TR"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-09-19T10:05:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "complete"
+        },
+        {
+          "at": "2026-09-19T10:05:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "complete",
+          "by": "sistem"
+        }
+      ],
+      "status": "complete",
+      "total": 658
+    },
+    {
+      "id": "202615",
+      "createdAt": "2026-09-10T13:55:00+03:00",
+      "customer": {
+        "name": "Selin Koç",
+        "phone": "5459990011",
+        "email": "selin@example.com"
+      },
+      "address": {
+        "line": "Setbaşı Köprü Sk. 4",
+        "city": "Osmangazi / Bursa",
+        "zip": "16020"
+      },
+      "invoice": {
+        "name": "Selin Koç",
+        "type": "bireysel",
+        "taxNo": "",
+        "address": "Setbaşı Köprü Sk. 4, Osmangazi / Bursa"
+      },
+      "items": [
+        {
+          "slug": "argan-yagi",
+          "name": "Argan Yağı",
+          "qty": 1,
+          "price": 469,
+          "image": "/images/argan-yagi.jpeg",
+          "kind": "sabit"
+        }
+      ],
+      "payment": "Kart",
+      "paid": false,
+      "cargo": {
+        "company": "",
+        "tracking": ""
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-09-10T13:55:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "cancel"
+        },
+        {
+          "at": "2026-09-10T13:55:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "cancel",
+          "by": "sistem"
+        }
+      ],
+      "status": "cancel",
+      "total": 469
+    },
+    {
+      "id": "202614",
+      "createdAt": "2026-09-02T19:40:00+03:00",
+      "customer": {
+        "name": "Emre Çelik",
+        "phone": "5460001122",
+        "email": "emre@example.com"
+      },
+      "address": {
+        "line": "Beşevler Mah. 18",
+        "city": "Nilüfer / Bursa",
+        "zip": "16110"
+      },
+      "invoice": {
+        "name": "Emre Çelik",
+        "type": "bireysel",
+        "taxNo": "",
+        "address": "Beşevler Mah. 18, Nilüfer / Bursa"
+      },
+      "items": [
+        {
+          "slug": "gul-yagi",
+          "name": "Gül Yağı",
+          "qty": 1,
+          "price": 549,
+          "image": "/images/gul-yagi.jpeg",
+          "kind": "ucucu"
+        },
+        {
+          "slug": "biberiye-yagi",
+          "name": "Biberiye Yağı",
+          "qty": 2,
+          "price": 379,
+          "image": "/images/biberiye-yagi.jpeg",
+          "kind": "ucucu"
+        }
+      ],
+      "payment": "PayTR",
+      "paid": true,
+      "cargo": {
+        "company": "PTT Kargo",
+        "tracking": "YK202614TR"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-09-02T19:40:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "complete"
+        },
+        {
+          "at": "2026-09-02T19:40:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "complete",
+          "by": "sistem"
+        }
+      ],
+      "status": "complete",
+      "total": 1307
+    },
+    {
+      "id": "202613",
+      "createdAt": "2026-08-24T11:12:00+03:00",
+      "customer": {
+        "name": "İrem Aydın",
+        "phone": "5511112233",
+        "email": "irem@example.com"
+      },
+      "address": {
+        "line": "Alaaddinbey Mah. 55",
+        "city": "Nilüfer / Bursa",
+        "zip": "16120"
+      },
+      "invoice": {
+        "name": "İrem Aydın",
+        "type": "bireysel",
+        "taxNo": "",
+        "address": "Alaaddinbey Mah. 55, Nilüfer / Bursa"
+      },
+      "items": [
+        {
+          "slug": "tatli-badem-yagi",
+          "name": "Tatlı Badem Yağı",
+          "qty": 2,
+          "price": 359,
+          "image": "/images/tatli-badem-yagi.jpeg",
+          "kind": "sabit"
+        },
+        {
+          "slug": "jojoba-yagi",
+          "name": "Jojoba Yağı",
+          "qty": 1,
+          "price": 389,
+          "image": "/images/jojoba-yagi.jpg",
+          "kind": "sabit"
+        }
+      ],
+      "payment": "Kart",
+      "paid": true,
+      "cargo": {
+        "company": "Sürat Kargo",
+        "tracking": "YK202613TR"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-08-24T11:12:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "complete"
+        },
+        {
+          "at": "2026-08-24T11:12:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "complete",
+          "by": "sistem"
+        }
+      ],
+      "status": "complete",
+      "total": 1107
+    },
+    {
+      "id": "202612",
+      "createdAt": "2026-08-16T15:45:00+03:00",
+      "customer": {
+        "name": "Hakan Uçar",
+        "phone": "5522223344",
+        "email": "hakan@example.com"
+      },
+      "address": {
+        "line": "Demirtaş Paşa 31",
+        "city": "Osmangazi / Bursa",
+        "zip": "16200"
+      },
+      "invoice": {
+        "name": "Hakan Uçar",
+        "type": "kurumsal",
+        "taxNo": "12345678910",
+        "address": "Demirtaş Paşa 31, Osmangazi / Bursa"
+      },
+      "items": [
+        {
+          "slug": "lavanta-yagi",
+          "name": "Lavanta Yağı",
+          "qty": 1,
+          "price": 429,
+          "image": "/images/lavanta-yagi.jpeg",
+          "kind": "ucucu"
+        },
+        {
+          "slug": "nane-yagi",
+          "name": "Nane Yağı",
+          "qty": 1,
+          "price": 379,
+          "image": "/images/nane-yagi.jpeg",
+          "kind": "ucucu"
+        }
+      ],
+      "payment": "Havale",
+      "paid": true,
+      "cargo": {
+        "company": "Yurtiçi Kargo",
+        "tracking": "YK202612TR"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-08-16T15:45:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "complete"
+        },
+        {
+          "at": "2026-08-16T15:45:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "complete",
+          "by": "sistem"
+        }
+      ],
+      "status": "complete",
+      "total": 808
+    },
+    {
+      "id": "202611",
+      "createdAt": "2026-08-08T09:00:00+03:00",
+      "customer": {
+        "name": "Merve Güneş",
+        "phone": "5533334455",
+        "email": "merve@example.com"
+      },
+      "address": {
+        "line": "Esenevler 8. Cad. 16",
+        "city": "Yıldırım / Bursa",
+        "zip": "16360"
+      },
+      "invoice": {
+        "name": "Merve Güneş",
+        "type": "bireysel",
+        "taxNo": "",
+        "address": "Esenevler 8. Cad. 16, Yıldırım / Bursa"
+      },
+      "items": [
+        {
+          "slug": "cay-agaci-yagi",
+          "name": "Çay Ağacı Yağı",
+          "qty": 1,
+          "price": 349,
+          "image": "/images/cay-agaci-yagi.jpeg",
+          "kind": "ucucu"
+        },
+        {
+          "slug": "limon-yagi",
+          "name": "Limon Yağı",
+          "qty": 1,
+          "price": 379,
+          "image": "/images/limon-yagi.jpeg",
+          "kind": "ucucu"
+        }
+      ],
+      "payment": "Kart",
+      "paid": true,
+      "cargo": {
+        "company": "Aras Kargo",
+        "tracking": "YK202611TR"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-08-08T09:00:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "complete"
+        },
+        {
+          "at": "2026-08-08T09:00:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "complete",
+          "by": "sistem"
+        }
+      ],
+      "status": "complete",
+      "total": 728
+    },
+    {
+      "id": "202610",
+      "createdAt": "2026-08-01T18:22:00+03:00",
+      "customer": {
+        "name": "Ayşe Kaya",
+        "phone": "5321112233",
+        "email": "ayse@example.com"
+      },
+      "address": {
+        "line": "Atatürk Cd. No:12 D:5",
+        "city": "Nilüfer / Bursa",
+        "zip": "16110"
+      },
+      "invoice": {
+        "name": "Ayşe Kaya",
+        "type": "kurumsal",
+        "taxNo": "1234567890",
+        "address": "Atatürk Cd. No:12 D:5, Nilüfer / Bursa"
+      },
+      "items": [
+        {
+          "slug": "sac-bakim-yagi",
+          "name": "Saç Bakım Yağı",
+          "qty": 2,
+          "price": 359,
+          "image": "/images/sac-bakim-yagi.jpeg",
+          "kind": "karisim"
+        }
+      ],
+      "payment": "PayTR",
+      "paid": true,
+      "cargo": {
+        "company": "Yurtiçi Kargo",
+        "tracking": "YK202610TR"
+      },
+      "notes": [
+        {
+          "at": "2026-08-01T18:22:00+03:00",
+          "text": "Kapıya bırakılsın.",
+          "by": "Ayşe Kaya"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-08-01T18:22:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "complete"
+        },
+        {
+          "at": "2026-08-01T18:22:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "complete",
+          "by": "sistem"
+        }
+      ],
+      "status": "complete",
+      "total": 718
+    },
+    {
+      "id": "202609",
+      "createdAt": "2026-07-23T12:30:00+03:00",
+      "customer": {
+        "name": "Mehmet Demir",
+        "phone": "5332223344",
+        "email": "mehmet@example.com"
+      },
+      "address": {
+        "line": "İzmir Yolu 48/3",
+        "city": "Osmangazi / Bursa",
+        "zip": "16050"
+      },
+      "invoice": {
+        "name": "Mehmet Demir",
+        "type": "bireysel",
+        "taxNo": "",
+        "address": "İzmir Yolu 48/3, Osmangazi / Bursa"
+      },
+      "items": [
+        {
+          "slug": "vanilya-yagi",
+          "name": "Vanilya Yağı",
+          "qty": 1,
+          "price": 399,
+          "image": "/images/vanilya-yagi.jpeg",
+          "kind": "ucucu"
+        },
+        {
+          "slug": "masaj-yagi",
+          "name": "Masaj Yağı",
+          "qty": 1,
+          "price": 329,
+          "image": "/images/masaj-yagi.jpeg",
+          "kind": "karisim"
+        }
+      ],
+      "payment": "Kart",
+      "paid": true,
+      "cargo": {
+        "company": "Aras Kargo",
+        "tracking": "YK202609TR"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-07-23T12:30:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "complete"
+        },
+        {
+          "at": "2026-07-23T12:30:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "complete",
+          "by": "sistem"
+        }
+      ],
+      "status": "complete",
+      "total": 728
+    },
+    {
+      "id": "202608",
+      "createdAt": "2026-07-14T17:18:00+03:00",
+      "customer": {
+        "name": "Elif Yıldız",
+        "phone": "5354445566",
+        "email": "elif@example.com"
+      },
+      "address": {
+        "line": "Çekirge Cad. No:7",
+        "city": "Osmangazi / Bursa",
+        "zip": "16080"
+      },
+      "invoice": {
+        "name": "Elif Yıldız",
+        "type": "bireysel",
+        "taxNo": "",
+        "address": "Çekirge Cad. No:7, Osmangazi / Bursa"
+      },
+      "items": [
+        {
+          "slug": "argan-yagi",
+          "name": "Argan Yağı",
+          "qty": 2,
+          "price": 469,
+          "image": "/images/argan-yagi.jpeg",
+          "kind": "sabit"
+        }
+      ],
+      "payment": "Havale",
+      "paid": true,
+      "cargo": {
+        "company": "MNG Kargo",
+        "tracking": "YK202608TR"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-07-14T17:18:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "complete"
+        },
+        {
+          "at": "2026-07-14T17:18:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "complete",
+          "by": "sistem"
+        }
+      ],
+      "status": "complete",
+      "total": 938
+    },
+    {
+      "id": "202607",
+      "createdAt": "2026-07-06T10:40:00+03:00",
+      "customer": {
+        "name": "Can Öz",
+        "phone": "5365556677",
+        "email": "can@example.com"
+      },
+      "address": {
+        "line": "FSM Bulvarı 120",
+        "city": "Nilüfer / Bursa",
+        "zip": "16140"
+      },
+      "invoice": {
+        "name": "Can Öz",
+        "type": "bireysel",
+        "taxNo": "",
+        "address": "FSM Bulvarı 120, Nilüfer / Bursa"
+      },
+      "items": [
+        {
+          "slug": "gul-yagi",
+          "name": "Gül Yağı",
+          "qty": 1,
+          "price": 549,
+          "image": "/images/gul-yagi.jpeg",
+          "kind": "ucucu"
+        },
+        {
+          "slug": "jojoba-yagi",
+          "name": "Jojoba Yağı",
+          "qty": 2,
+          "price": 389,
+          "image": "/images/jojoba-yagi.jpg",
+          "kind": "sabit"
+        }
+      ],
+      "payment": "Kart",
+      "paid": true,
+      "cargo": {
+        "company": "PTT Kargo",
+        "tracking": "YK202607TR"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-07-06T10:40:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "complete"
+        },
+        {
+          "at": "2026-07-06T10:40:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "complete",
+          "by": "sistem"
+        }
+      ],
+      "status": "complete",
+      "total": 1327
+    }
+  ],
+  "inventory": [
+    {
+      "slug": "jojoba-yagi",
+      "name": "Jojoba Yağı",
+      "stock": 4,
+      "low": 8,
+      "image": "/images/jojoba-yagi.jpg",
+      "price": 389
+    },
+    {
+      "slug": "vanilya-yagi",
+      "name": "Vanilya Yağı",
+      "stock": 22,
+      "low": 8,
+      "image": "/images/vanilya-yagi.jpeg",
+      "price": 399
+    },
+    {
+      "slug": "gul-yagi",
+      "name": "Gül Yağı",
+      "stock": 11,
+      "low": 8,
+      "image": "/images/gul-yagi.jpeg",
+      "price": 549
+    },
+    {
+      "slug": "cay-agaci-yagi",
+      "name": "Çay Ağacı Yağı",
+      "stock": 18,
+      "low": 8,
+      "image": "/images/cay-agaci-yagi.jpeg",
+      "price": 349
+    },
+    {
+      "slug": "argan-yagi",
+      "name": "Argan Yağı",
+      "stock": 9,
+      "low": 8,
+      "image": "/images/argan-yagi.jpeg",
+      "price": 469
+    },
+    {
+      "slug": "lavanta-yagi",
+      "name": "Lavanta Yağı",
+      "stock": 5,
+      "low": 8,
+      "image": "/images/lavanta-yagi.jpeg",
+      "price": 429
+    },
+    {
+      "slug": "masaj-yagi",
+      "name": "Masaj Yağı",
+      "stock": 31,
+      "low": 8,
+      "image": "/images/masaj-yagi.jpeg",
+      "price": 329
+    },
+    {
+      "slug": "sac-bakim-yagi",
+      "name": "Saç Bakım Yağı",
+      "stock": 14,
+      "low": 8,
+      "image": "/images/sac-bakim-yagi.jpeg",
+      "price": 359
+    },
+    {
+      "slug": "biberiye-yagi",
+      "name": "Biberiye Yağı",
+      "stock": 3,
+      "low": 8,
+      "image": "/images/biberiye-yagi.jpeg",
+      "price": 379
+    },
+    {
+      "slug": "nane-yagi",
+      "name": "Nane Yağı",
+      "stock": 7,
+      "low": 8,
+      "image": "/images/nane-yagi.jpeg",
+      "price": 379
+    },
+    {
+      "slug": "hint-yagi",
+      "name": "Hint Yağı",
+      "stock": 19,
+      "low": 8,
+      "image": "/images/hint-yagi.jpeg",
+      "price": 359
+    },
+    {
+      "slug": "selulit-karsiti-yagi",
+      "name": "Selülit Karşıtı Yağ",
+      "stock": 16,
+      "low": 8,
+      "image": "/images/selulit-karsiti-yagi.jpeg",
+      "price": 329
+    },
+    {
+      "slug": "limon-yagi",
+      "name": "Limon Yağı",
+      "stock": 2,
+      "low": 8,
+      "image": "/images/limon-yagi.jpeg",
+      "price": 379
+    },
+    {
+      "slug": "tatli-badem-yagi",
+      "name": "Tatlı Badem Yağı",
+      "stock": 21,
+      "low": 8,
+      "image": "/images/tatli-badem-yagi.jpeg",
+      "price": 359
+    },
+    {
+      "slug": "corek-otu-yagi",
+      "name": "Çörek Otu Yağı",
+      "stock": 12,
+      "low": 8,
+      "image": "/images/corek-otu-yagi.jpeg",
+      "price": 359
+    }
+  ],
+  "lowStock": 8
+}

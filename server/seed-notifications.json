@@ -1,0 +1,64 @@
+{
+  "items": [
+    {
+      "id": "n-seed-order",
+      "at": "2026-12-06T08:12:00.000Z",
+      "kind": "order",
+      "title": "Yeni sipariş #202641",
+      "body": "Ayşe Kaya · 3 ürün · 1.280 ₺",
+      "href": "/ps-admin/siparisler",
+      "unread": true,
+      "adminOnly": false,
+      "channels": { "inbox": "sent", "email": "skip", "sms": "skip" },
+      "meta": { "orderId": "202641" }
+    },
+    {
+      "id": "n-seed-stock",
+      "at": "2026-12-06T07:40:00.000Z",
+      "kind": "stock",
+      "title": "Stok azaldı: Gül Yağı",
+      "body": "Gül Yağı stok 4 (eşik 8)",
+      "href": "/ps-admin/stok",
+      "unread": true,
+      "adminOnly": true,
+      "channels": { "inbox": "sent", "email": "skip", "sms": "skip" },
+      "meta": { "slug": "gul-yagi" }
+    },
+    {
+      "id": "n-seed-payfail",
+      "at": "2026-12-05T16:22:00.000Z",
+      "kind": "payfail",
+      "title": "Ödeme başarısız #202638",
+      "body": "Kart reddedildi · 890 ₺",
+      "href": "/ps-admin/odemeler",
+      "unread": false,
+      "adminOnly": true,
+      "channels": { "inbox": "sent", "email": "skip", "sms": "skip" },
+      "meta": { "orderId": "202638" }
+    },
+    {
+      "id": "n-seed-customer",
+      "at": "2026-12-05T11:05:00.000Z",
+      "kind": "customer",
+      "title": "Yeni müşteri: Mehmet Demir",
+      "body": "0532… · mehmet@ornek.com",
+      "href": "/ps-admin/musteriler",
+      "unread": false,
+      "adminOnly": false,
+      "channels": { "inbox": "sent", "email": "skip", "sms": "skip" },
+      "meta": { "customerId": "0532" }
+    },
+    {
+      "id": "n-seed-refund",
+      "at": "2026-12-04T14:48:00.000Z",
+      "kind": "refund",
+      "title": "İade talebi #202620",
+      "body": "Sipariş iade durumuna alındı · 420 ₺",
+      "href": "/ps-admin/siparisler",
+      "unread": false,
+      "adminOnly": true,
+      "channels": { "inbox": "sent", "email": "skip", "sms": "skip" },
+      "meta": { "orderId": "202620" }
+    }
+  ]
+}

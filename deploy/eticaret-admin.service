@@ -1,0 +1,18 @@
+[Unit]
+Description=Shop admin API (portable tenant config)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/projects/biointense/eticaret
+ExecStart=/root/projects/biointense/eticaret/server/run.sh
+Restart=on-failure
+RestartSec=2
+Environment=SHOP_ROOT=/var/www/eticaret.biointense.com.tr
+Environment=ADMIN_PORT=3024
+Environment=ADMIN_PASS_FILE=/root/projects/biointense/eticaret/server/.admin-pass
+Environment=NODE_BIN=/root/projects/CEMAPI/.tools/node-v22.14.0-linux-x64/bin/node
+Environment=PATH=/root/projects/CEMAPI/.tools/node-v22.14.0-linux-x64/bin:/usr/local/bin:/usr/bin:/bin
+
+[Install]
+WantedBy=multi-user.target

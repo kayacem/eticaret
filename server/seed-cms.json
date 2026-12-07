@@ -1,0 +1,163 @@
+{
+  "hero": {
+    "kicker": "— evinde doğanın ısısı",
+    "title": "TASARIM.\nSICAKLIK.\nDAHA İYİ BAKIM.",
+    "text": "Saf uçucu ve soğuk sıkım sabit yağlar. Cilt, saç ve ev ritüeli için sade formüller.",
+    "cta": "Koleksiyonu keşfet",
+    "ctaHref": "/magaza",
+    "secondary": "Hikâyemiz",
+    "secondaryHref": "/kurumsal",
+    "image": "/images/masaj-gorsel.jpg",
+    "badgeImage": "/images/gul-yagi.jpeg",
+    "badgeTitle": "Sonbahar koleksiyonu",
+    "badgeSub": "Sitede yeni",
+    "customers": "10.000+ mutlu müşteri",
+    "trust1Title": "Ücretsiz kargo",
+    "trust1Text": "499 ₺ üzeri siparişlerde",
+    "trust2Title": "Güvenli ödeme",
+    "trust2Text": "%100 korumalı"
+  },
+  "slides": [
+    {
+      "id": "s1",
+      "enabled": true,
+      "kicker": "Öne çıkan koleksiyon",
+      "title": "SICAK SONBAHAR",
+      "text": "Lavanta, vanilya ve masaj yağları — daha sıcak, sakin akşamlar için.",
+      "image": "/images/lavanta.jpg",
+      "href": "/magaza?cat=ucucu",
+      "cta": "Koleksiyonu aç"
+    },
+    {
+      "id": "s2",
+      "enabled": true,
+      "kicker": "Ritüel",
+      "title": "MASAJ & SESSİZLİK",
+      "text": "Ahşap, taş ve amber şişeler. Evde spa hissi için bitkisel masaj yağı.",
+      "image": "/images/masaj-gorsel.jpg",
+      "href": "/magaza?cat=masaj",
+      "cta": "Koleksiyonu aç"
+    }
+  ],
+  "sections": {
+    "tiles": true,
+    "slider": true,
+    "values": true,
+    "categories": true,
+    "campaign": true,
+    "arrivals": true,
+    "valuesTitle": "",
+    "catsTitle": "Kategoriye göre alışveriş",
+    "arrivalsTitle": "Yeni gelenler"
+  },
+  "values": [
+    { "t": "Doğal içerik", "d": "Katkısız, toksinsiz" },
+    { "t": "Klinik özen", "d": "Saf distilasyon" },
+    { "t": "Hayvan dostu", "d": "Test edilmez" },
+    { "t": "Her cilt tipi", "d": "Nazik ve etkili" }
+  ],
+  "banners": [
+    {
+      "id": "b1",
+      "enabled": true,
+      "kicker": "Cildin için iyi.\nGezegen için iyi.",
+      "title": "Site genelinde\n%25’e varan",
+      "cta": "Teklifleri gör",
+      "href": "/magaza",
+      "image": "/images/masaj-gorsel.jpg"
+    }
+  ],
+  "about": {
+    "kicker": "Kurumsal",
+    "title": "BİO İNTENSE",
+    "body": "Biointense olarak, doğanın iyileştirici gücünü bilimsel yaklaşımla birleştirerek yüksek kaliteli kişisel bakım ve kozmetik ürünleri sunuyoruz. Kurulduğumuz günden bu yana amacımız; güvenilir, etkili ve herkesin ulaşabileceği ürünlerle sağlıklı bakım rutinlerine katkıda bulunmak.\n\nÜrün geliştirme süreçlerimizde kalite, güvenlik ve sürdürülebilirlikten asla ödün vermiyoruz. Dermatolojik olarak test edilmiş, yüksek performanslı formüllerimizle kullanıcılarımıza en iyi deneyimi sunmayı hedefliyoruz.\n\nBioIntense markası olarak, hem kendi web sitemiz üzerinden hem de Türkiye’nin önde gelen pazaryerlerinde geniş bir müşteri kitlesine ulaşıyoruz.",
+    "image": "/images/logo-mark.jpg",
+    "valuesTitle": "Değerlerimiz",
+    "missionTitle": "Misyonumuz",
+    "mission": "Biointense olarak; aromatik, cilt ve saç bakım yağlarını etkinliği ve güvenliği esas alan formülasyonlarla geliştiriyoruz. Şeffaf içerik politikamız, kalite kontrol süreçlerimiz ve kullanıcı odaklı yaklaşımımızla, uzun vadeli bakım çözümleri sunuyoruz.",
+    "visionTitle": "Vizyonumuz",
+    "vision": "Doğadan ilham alan, bilimle güçlenen aromatik ve bakım yağlarımızla; cilt, saç ve yaşam kalitesini destekleyen güvenilir bir marka olmak.",
+    "socialTitle": "Sosyal sorumluluk",
+    "social": "Elde ettiğimiz her gelirin bir kısmını sokak hayvanlarının korunması, beslenmesi ve sağlık ihtiyaçları için ayırıyoruz.",
+    "founderTitle": "Kurucumuzdan mesaj",
+    "founderLead": "Kurucumuzdan size bir mesaj var",
+    "founderBody": "Biointense’i kurarken çıkış noktam, doğanın sunduğu saf yağları bilinçli, şeffaf ve güvenilir bir bakım anlayışıyla sunmaktı.\n\nBiointense yalnızca bir bakım markası değil; aynı zamanda sorumluluk almayı önemseyen bir yolculuktur.",
+    "founderName": "Dilşad Ispartalı",
+    "founderRole": "Kurucu – Biointense",
+    "founderImage": "/images/founder-portrait.jpg",
+    "marketTitle": "Pazaryerleri"
+  },
+  "contact": {
+    "kicker": "İletişim",
+    "title": "Bize yazın",
+    "text": "Sipariş, ürün ve işbirliği için bize ulaşın.",
+    "address": "Bursa, Türkiye",
+    "hours": "Hafta içi 09:00–18:00"
+  },
+  "faq": [
+    { "q": "Kargo ne kadar sürer?", "a": "Siparişler genelde 1–3 iş gününde kargoya verilir. Teslimat bölgesine göre 1–6 iş günü sürebilir." },
+    { "q": "Ücretsiz kargo var mı?", "a": "Belirlenen sepet tutarının üzerindeki siparişlerde kargo ücretsizdir. Güncel sınır anasayfa ve sepettedir." },
+    { "q": "İade nasıl yapılır?", "a": "Cayma süresi içinde ürünü kullanılmamış ve orijinal ambalajında iade edebilirsiniz. İletişim sayfasından yazmanız yeterlidir." },
+    { "q": "Yağlar her cilt tipine uygun mu?", "a": "Çoğu ürün nazik formüllüdür. Hassas ciltte yama testi önerilir. Ürün sayfasındaki uyarıları okuyun." },
+    { "q": "Pazaryeri siparişim buradan görünür mü?", "a": "Trendyol veya Hepsiburada siparişleri ilgili platform üzerinden takip edilir." }
+  ],
+  "terms": {
+    "title": "Kullanım koşulları",
+    "body": "Bu siteyi kullanarak alışveriş, içerik ve iletişim kurallarını kabul etmiş olursunuz. Ürün bilgileri, fiyat ve stok anlık değişebilir. Sipariş, mesafeli satış hükümlerine tabidir.\n\nMetni admin panelinden güncelleyin."
+  },
+  "privacy": {
+    "title": "Gizlilik",
+    "body": "Kişisel verileriniz sipariş, teslimat ve yasal yükümlülükler için işlenir. Kart bilgisi sitemizde saklanmaz.\n\nMetni admin panelinden güncelleyin."
+  },
+  "kvkk": {
+    "title": "KVKK aydınlatma",
+    "body": "6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında veri sorumlusu sıfatıyla; ad, iletişim ve sipariş bilgileriniz siparişin ifası, müşteri hizmetleri ve yasal saklama süreleri için işlenir. Haklarınız için iletişim kanallarımızdan başvurabilirsiniz.\n\nMetni admin panelinden güncelleyin."
+  },
+  "posts": [
+    {
+      "slug": "sonbahar-ritueli",
+      "title": "Sonbahar bakım ritüeli",
+      "excerpt": "Lavanta ve vanilya ile evde sakin bir akşam.",
+      "body": "Hava serinlediğinde cilt ve ruh daha yumuşak bir bakıma ihtiyaç duyar. Lavanta ve vanilya karışımı, kısa bir masaj ritüeli için yeterlidir.\n\nBirkaç damla sabitleyici yağ ile karıştırıp bileklere ve boyuna uygulayabilirsiniz.",
+      "image": "/images/lavanta.jpg",
+      "at": "2026-11-12",
+      "published": true
+    },
+    {
+      "slug": "yag-nasil-secilir",
+      "title": "Uçucu yağ nasıl seçilir?",
+      "excerpt": "Cilt, saç ve ev için kısa bir rehber.",
+      "body": "Uçucu yağ seçerken kullanım amacını netleştirin: rahatlama, cilt veya ev kokusu. Saf, katkısız ve doğru saklanmış ürünleri tercih edin.\n\nHassas ciltte mutlaka seyreltin ve yama testi yapın.",
+      "image": "/images/jojoba-yagi.jpg",
+      "at": "2026-10-28",
+      "published": true
+    }
+  ],
+  "menu": [
+    { "to": "/", "label": "Anasayfa", "enabled": true },
+    { "to": "/magaza", "label": "Mağaza", "enabled": true },
+    { "to": "/magaza?cat=ucucu", "label": "Koleksiyonlar", "enabled": true },
+    { "to": "/blog", "label": "Blog", "enabled": true },
+    { "to": "/kurumsal", "label": "Kurumsal", "enabled": true },
+    { "to": "/iletisim", "label": "İletişim", "enabled": true }
+  ],
+  "footer": {
+    "col1Title": "Kargo",
+    "col1Text": "499 ₺ üzeri ücretsiz kargo.\n14 gün kolay iade.\nGüvenli ödeme, korumalı checkout.",
+    "col2Title": "Bülten",
+    "col2Text": "Yeni yağlar, bakım notları ve sezon koleksiyonları.",
+    "col3Title": "",
+    "col3Text": "Doğa ve özen bir arada: saf uçucu ve soğuk sıkım sabit yağlar. Bursa, 1975’ten.",
+    "col3Href": "/kurumsal",
+    "col3Cta": "Daha fazla",
+    "links": [
+      { "to": "/kurumsal", "label": "Kurumsal" },
+      { "to": "/iletisim", "label": "İletişim" },
+      { "to": "/sss", "label": "SSS" },
+      { "to": "/kullanim-kosullari", "label": "Koşullar" },
+      { "to": "/gizlilik", "label": "Gizlilik" },
+      { "to": "/kvkk", "label": "KVKK" },
+      { "to": "/magaza", "label": "Mağaza" }
+    ]
+  }
+}
