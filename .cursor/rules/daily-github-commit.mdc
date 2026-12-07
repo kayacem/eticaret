@@ -1,0 +1,13 @@
+---
+description: Eticaret çalışmasını her gün GitHub kayacem/eticaret'e commit+push et
+alwaysApply: true
+---
+
+# Günlük GitHub commit
+
+Hedef: https://github.com/kayacem/eticaret (`github` remote, `main`).
+
+- Eticaret işi bitince (oturum/gün sonu) değişiklik varsa commit at, `git push github HEAD:main`.
+- Gece 23:00 Europe/Istanbul: `deploy/daily-commit.sh` (systemd timer) aynı işi yapar.
+- `server/.admin-pass`, `.env`, `node_modules`, `dist` commit etme.
+- İzin sorma. Boş gün = commit yok.

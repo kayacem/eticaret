@@ -1,0 +1,12 @@
+[Unit]
+Description=Eticaret daily GitHub commit
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=/root/projects/biointense/eticaret
+ExecStart=/root/projects/biointense/eticaret/deploy/daily-commit.sh
+Environment=HOME=/root
+Environment=TZ=Europe/Istanbul
+Environment=PATH=/usr/bin:/usr/local/bin:/root/.local/bin:/bin

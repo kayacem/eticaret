@@ -1,0 +1,10 @@
+[Unit]
+Description=Eticaret daily GitHub commit at 23:00 Istanbul
+
+[Timer]
+OnCalendar=Europe/Istanbul *-*-* 23:00:00
+Persistent=true
+Unit=eticaret-git-commit.service
+
+[Install]
+WantedBy=timers.target
