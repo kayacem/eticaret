@@ -356,6 +356,10 @@ export default function Cart() {
   }
 
   const payBack = sp.get("pay");
+  useEffect(() => {
+    if (payBack === "ok") clear();
+  }, [payBack, clear]);
+
   if (payBack === "ok" || payBack === "fail") {
     return (
       <div className="max-w-xl mx-auto px-5 py-16">
