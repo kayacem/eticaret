@@ -1,0 +1,8 @@
+---
+description: Motor değişince registry’deki bütün kiracıları sync et
+alwaysApply: true
+---
+
+# Tek deploy, bütün mağazalar
+
+İş bitince `bash deploy/sync-tenants.sh` (veya `--no-build`). Tek kiracıya rsync yok.
