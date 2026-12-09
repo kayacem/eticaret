@@ -420,6 +420,10 @@ function withOrderInfo(root, txs) {
       phone: str(o.customer?.phone, 20),
       address: [line, city].filter(Boolean).join(" · "),
       receipt: str(o.receipt, 160),
+      invoiceType: o.invoice?.type === "kurumsal" ? "kurumsal" : "bireysel",
+      company: str(o.invoice?.name, 80),
+      taxNo: str(o.invoice?.taxNo, 11),
+      taxOffice: str(o.invoice?.taxOffice, 80),
     };
   });
 }

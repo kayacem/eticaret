@@ -293,9 +293,18 @@ export default function OrderDetail() {
 
         <article className="ps-card" id="fatura">
           <h2>Fatura</h2>
-          <p><b>{o.invoice?.name || o.customer?.name}</b></p>
-          <p className="ps-sub">{o.invoice?.type === "kurumsal" ? "Kurumsal" : "Bireysel"}</p>
-          {o.invoice?.taxNo && <p className="ps-sub">VKN {o.invoice.taxNo}</p>}
+          <p>
+            <span className={o.invoice?.type === "kurumsal" ? "ps-pill ps-pill-prog" : "ps-pill ps-pill-off"}>
+              {o.invoice?.type === "kurumsal" ? "Kurumsal" : "Bireysel"}
+            </span>
+          </p>
+          <p style={{ marginTop: 10 }}><b>{o.invoice?.name || o.customer?.name}</b></p>
+          {o.invoice?.type === "kurumsal" && (
+            <>
+              {o.invoice?.taxOffice && <p className="ps-sub">Vergi dairesi {o.invoice.taxOffice}</p>}
+              {o.invoice?.taxNo && <p className="ps-sub">VKN {o.invoice.taxNo}</p>}
+            </>
+          )}
           <p style={{ marginTop: 8 }}>{o.invoice?.address || city}</p>
           {shop.invoice.title && (
             <div style={{ marginTop: 14, paddingTop: 12, borderTop: "1px solid #f1f3f5" }}>

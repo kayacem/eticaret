@@ -68,11 +68,12 @@ export function normalizeOrder(o) {
     total,
     paid,
     address: o.address || { line: "", city: "", zip: "" },
-    invoice: o.invoice || {
-      name: o.customer?.name || "",
-      type: "bireysel",
-      taxNo: "",
-      address: "",
+    invoice: {
+      name: String(o.invoice?.name || o.customer?.name || "").slice(0, 120),
+      type: o.invoice?.type === "kurumsal" ? "kurumsal" : "bireysel",
+      taxNo: String(o.invoice?.taxNo || "").replace(/\D/g, "").slice(0, 11),
+      taxOffice: String(o.invoice?.taxOffice || "").slice(0, 80),
+      address: String(o.invoice?.address || "").slice(0, 160),
     },
     cargo: {
       company: o.cargo?.company || "",
@@ -139,9 +140,10 @@ export function patchOrder(root, id, patch, by = "Yönetici") {
   }
   if (patch.invoice && typeof patch.invoice === "object") {
     next.invoice = {
-      name: String(patch.invoice.name ?? prev.invoice.name).slice(0, 80),
+      name: String(patch.invoice.name ?? prev.invoice.name).slice(0, 120),
       type: patch.invoice.type === "kurumsal" ? "kurumsal" : "bireysel",
-      taxNo: String(patch.invoice.taxNo ?? prev.invoice.taxNo).slice(0, 20),
+      taxNo: String(patch.invoice.taxNo ?? prev.invoice.taxNo).replace(/\D/g, "").slice(0, 11),
+      taxOffice: String(patch.invoice.taxOffice ?? prev.invoice.taxOffice || "").slice(0, 80),
       address: String(patch.invoice.address ?? prev.invoice.address).slice(0, 160),
     };
     hist.push({ at, action: "invoice", by });

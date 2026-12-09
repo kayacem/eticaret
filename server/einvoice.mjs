@@ -113,7 +113,9 @@ th,td{border-bottom:1px solid #ddd;padding:8px 4px;text-align:left;font-size:14p
     <p><b>Alıcı</b></p>
     <p>${esc(buyer.name || order.customer?.name || "")}</p>
     <p class="muted">${esc(buyer.address || [order.address?.line, order.address?.city].filter(Boolean).join(" · "))}</p>
+    ${buyer.taxOffice ? `<p class="muted">VD ${esc(buyer.taxOffice)}</p>` : ""}
     ${buyer.taxNo ? `<p class="muted">VKN ${esc(buyer.taxNo)}</p>` : ""}
+    ${buyer.type === "kurumsal" ? `<p class="muted">Kurumsal</p>` : ""}
     <p class="muted">${esc(order.customer?.phone || "")}</p>
   </div>
 </div>

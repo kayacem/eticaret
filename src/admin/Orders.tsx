@@ -226,7 +226,10 @@ export default function Orders() {
                   return (
                     <tr key={o.id} onClick={() => nav(`/ps-admin/siparisler/${o.id}`)}>
                       <td className="ps-mute">{(safePage - 1) * PAGE + i + 1}</td>
-                      <td className="ps-mono">#{o.id}</td>
+                      <td className="ps-mono">
+                        #{o.id}
+                        {o.invoice?.type === "kurumsal" ? <div className="ps-sub">Kurumsal</div> : null}
+                      </td>
                       <td>{day(o.createdAt)}</td>
                       <td>{itemCount(o)}</td>
                       <td>{tl(o.total)}</td>
@@ -308,6 +311,9 @@ export default function Orders() {
                       </span>
                     )}
                     {o.customer?.name && <span className="ps-mini">{o.customer.name}</span>}
+                    {o.invoice?.type === "kurumsal" && (
+                      <span className="ps-mini">Kurumsal{o.invoice?.name ? ` · ${o.invoice.name}` : ""}</span>
+                    )}
                   </div>
 
                   {shown.length > 0 && (

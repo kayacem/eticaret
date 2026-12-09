@@ -12,7 +12,7 @@ export type ShopOrder = {
   createdAt: string;
   customer?: { name?: string; phone?: string; email?: string };
   address?: { line?: string; city?: string; zip?: string };
-  invoice?: { name?: string; type?: string; taxNo?: string; address?: string };
+  invoice?: { name?: string; type?: string; taxNo?: string; taxOffice?: string; address?: string };
   items: OrderItem[];
   payment: string;
   paid: boolean;

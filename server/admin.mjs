@@ -765,6 +765,13 @@ const server = http.createServer(async (req, res) => {
       const nm = String(body.name || "").trim();
       const ph = trPhone(body.phone);
       if (!nm || ph.length < 12) return json(res, 400, { error: "iletisim" });
+      const invType = String(body.invoiceType || body.invoice?.type || "") === "kurumsal" ? "kurumsal" : "bireysel";
+      const company = String(body.company || body.invoice?.name || "").trim().slice(0, 120);
+      const taxNo = String(body.taxNo || body.invoice?.taxNo || "").replace(/\D/g, "").slice(0, 11);
+      const taxOffice = String(body.taxOffice || body.invoice?.taxOffice || "").trim().slice(0, 80);
+      if (invType === "kurumsal") {
+        if (!company || taxNo.length < 10 || !taxOffice) return json(res, 400, { error: "fatura" });
+      }
       if (method === "cod") {
         const otp = consumeCodOtp(ph);
         if (otp.error) return json(res, 400, { error: "otp" });
@@ -797,6 +804,13 @@ const server = http.createServer(async (req, res) => {
         cargo: { company: "", tracking: "", fee: ship.fee, desi: ship.desi, weight: ship.weight, status: "ready" },
         note: noteParts.join(" · "),
         receipt,
+        invoice: {
+          type: invType,
+          name: invType === "kurumsal" ? company : nm.slice(0, 120),
+          taxNo: invType === "kurumsal" ? taxNo : "",
+          taxOffice: invType === "kurumsal" ? taxOffice : "",
+          address: [String(body.address || "").trim(), String(body.city || "").trim()].filter(Boolean).join(" · ").slice(0, 160),
+        },
       });
       if (coupon.ok) redeemCoupon(ROOT, coupon.code, afterDeal);
       const sold = applyOrderStock(ROOT, order, "sale");

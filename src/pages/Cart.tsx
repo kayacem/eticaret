@@ -80,6 +80,10 @@ export default function Cart() {
   const [receiptName, setReceiptName] = useState("");
   const [receiptData, setReceiptData] = useState("");
   const [copied, setCopied] = useState(false);
+  const [bill, setBill] = useState<"bireysel" | "kurumsal">("bireysel");
+  const [company, setCompany] = useState("");
+  const [taxOffice, setTaxOffice] = useState("");
+  const [taxNo, setTaxNo] = useState("");
 
   useEffect(() => {
     fetch("/api/payments/methods")
@@ -301,6 +305,13 @@ export default function Cart() {
       setErr("Havale dekontunu yükleyin");
       return null;
     }
+    if (bill === "kurumsal") {
+      const vkn = taxNo.replace(/\D/g, "");
+      if (!company.trim() || !taxOffice.trim() || vkn.length < 10) {
+        setErr("Kurumsal fatura için şirket adı, vergi dairesi ve vergi numarası gerekli");
+        return null;
+      }
+    }
     setBusy(true);
     setErr("");
     const r = await fetch("/api/checkout", {
@@ -318,6 +329,10 @@ export default function Cart() {
         receipt: receiptData,
         receiptName,
         email,
+        invoiceType: bill,
+        company,
+        taxOffice,
+        taxNo,
       }),
     });
     const d = await r.json();
@@ -346,6 +361,8 @@ export default function Cart() {
                             ? "Dekont en fazla 5 MB olabilir"
                             : d.error === "type"
                               ? "Dekont jpg, png, webp veya pdf olmalı"
+                              : d.error === "fatura"
+                                ? "Kurumsal fatura için şirket adı, vergi dairesi ve vergi numarası gerekli"
                               : d.error === "paytr"
                                 ? d.reason || "PayTR ödeme sayfası açılamadı"
                                 : "Sipariş alınamadı",
@@ -520,6 +537,29 @@ export default function Cart() {
           <input value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Adres" className="border border-sand rounded-full px-4 py-2.5 bg-paper outline-none text-sm sm:col-span-2" />
           {pay === "card" && (
             <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="E-posta" type="email" className="border border-sand rounded-full px-4 py-2.5 bg-paper outline-none text-sm sm:col-span-2" />
+          )}
+        </div>
+      )}
+
+      {pay && (
+        <div className="mt-4 space-y-2">
+          <p className="text-sm text-mute mb-1">Fatura</p>
+          <div className="grid gap-2 sm:grid-cols-2">
+            <label className={"flex items-center gap-3 rounded-2xl border px-4 py-3 cursor-pointer " + (bill === "bireysel" ? "border-forest bg-foam" : "border-sand")}>
+              <input type="radio" name="bill" checked={bill === "bireysel"} onChange={() => { setBill("bireysel"); setErr(""); }} />
+              <span className="text-sm text-forest">Bireysel</span>
+            </label>
+            <label className={"flex items-center gap-3 rounded-2xl border px-4 py-3 cursor-pointer " + (bill === "kurumsal" ? "border-forest bg-foam" : "border-sand")}>
+              <input type="radio" name="bill" checked={bill === "kurumsal"} onChange={() => { setBill("kurumsal"); setErr(""); }} />
+              <span className="text-sm text-forest">Kurumsal</span>
+            </label>
+          </div>
+          {bill === "kurumsal" && (
+            <div className="mt-2 grid gap-3 sm:grid-cols-2">
+              <input value={company} onChange={(e) => setCompany(e.target.value)} placeholder="Şirket adı / unvan" className="border border-sand rounded-full px-4 py-2.5 bg-paper outline-none text-sm sm:col-span-2" />
+              <input value={taxOffice} onChange={(e) => setTaxOffice(e.target.value)} placeholder="Vergi dairesi" className="border border-sand rounded-full px-4 py-2.5 bg-paper outline-none text-sm" />
+              <input value={taxNo} onChange={(e) => setTaxNo(e.target.value.replace(/\D/g, "").slice(0, 11))} placeholder="Vergi numarası (VKN)" inputMode="numeric" className="border border-sand rounded-full px-4 py-2.5 bg-paper outline-none text-sm" />
+            </div>
           )}
         </div>
       )}

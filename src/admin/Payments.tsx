@@ -53,6 +53,10 @@ type Tx = {
   phone?: string;
   address?: string;
   receipt?: string;
+  invoiceType?: string;
+  company?: string;
+  taxNo?: string;
+  taxOffice?: string;
 };
 
 type Report = {
@@ -554,6 +558,13 @@ export default function Payments() {
                           <div>{x.customer || "—"}</div>
                           {x.phone ? <div className="ps-sub">{x.phone}</div> : null}
                           {x.address ? <div className="ps-sub">{x.address}</div> : null}
+                          {x.invoiceType === "kurumsal" ? (
+                            <div className="ps-sub">
+                              Kurumsal{x.company ? ` · ${x.company}` : ""}
+                              {x.taxOffice ? ` · ${x.taxOffice}` : ""}
+                              {x.taxNo ? ` · VKN ${x.taxNo}` : ""}
+                            </div>
+                          ) : null}
                         </td>
                         <td>{tl(x.amount)}</td>
                         <td>
