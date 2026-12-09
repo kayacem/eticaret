@@ -131,6 +131,7 @@ import {
   viewPayments,
   onOrderPatched,
 } from "./payments.mjs";
+import { getPaytrToken, handlePaytrNotify } from "./paytr.mjs";
 import {
   adminCms,
   ensureCms,
@@ -253,7 +254,7 @@ const SESS_FILE = path.join(ROOT, "data", "sessions.json");
 const otpTickets = new Map();
 const posaTickets = new Map();
 const pendingAudit = new WeakMap();
-const SKIP_AUDIT = new Set(["/api/notify/read", "/api/me/2fa/start", "/api/upload"]);
+const SKIP_AUDIT = new Set(["/api/notify/read", "/api/me/2fa/start", "/api/upload", "/api/payments/paytr/notify"]);
 const MAX_BODY = 16 * 1024 * 1024;
 
 function cleanIp(s) {
@@ -710,6 +711,15 @@ const server = http.createServer(async (req, res) => {
       return json(res, 200, ingestWebhook(ROOT, body));
     }
 
+    if (req.method === "POST" && url.pathname === "/api/payments/paytr/notify") {
+      const raw = (await readBody(req)).toString("utf8");
+      const post = Object.fromEntries(new URLSearchParams(raw));
+      const out = handlePaytrNotify(ROOT, post);
+      res.writeHead(out.status || 200, { "Content-Type": "text/plain; charset=utf-8" });
+      res.end(out.text || "OK");
+      return;
+    }
+
     if (req.method === "POST" && url.pathname === "/api/checkout") {
       const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
       if (rejectCardPayload(body)) return json(res, 400, { error: "card" });
@@ -774,7 +784,7 @@ const server = http.createServer(async (req, res) => {
         customer: {
           name: nm.slice(0, 80),
           phone: ph,
-          email: "",
+          email: String(body.email || "").trim().slice(0, 80),
         },
         address: { line: String(body.address || "").slice(0, 160), city: String(body.city || "").slice(0, 40), zip: "" },
         items,
@@ -796,6 +806,23 @@ const server = http.createServer(async (req, res) => {
       maybeNewCustomerFromOrder(ROOT, order);
       onStock(ROOT, sold);
       tyStock(sold);
+      let iframe = "";
+      let iframeToken = "";
+      if (method === "card" && plan.provider === "paytr") {
+        const paytr = await getPaytrToken(ROOT, {
+          order,
+          items,
+          ip: clientIp(req),
+          email: String(body.email || "").trim(),
+          installment: !!plan.installment,
+        });
+        if (!paytr.ok) {
+          failPayment(ROOT, { orderId: order.id, error: paytr.reason || "PayTR token", by: "PayTR" });
+          return json(res, 400, { error: "paytr", reason: paytr.reason || paytr.error });
+        }
+        iframe = paytr.iframe;
+        iframeToken = paytr.token;
+      }
       return json(res, 200, {
         ok: true,
         id: order.id,
@@ -810,6 +837,8 @@ const server = http.createServer(async (req, res) => {
         provider: plan.provider || "",
         receipt,
         txId: tx.id,
+        iframe,
+        iframeToken,
       });
     }
 
@@ -1302,7 +1331,7 @@ const server = http.createServer(async (req, res) => {
     }
     if (req.method === "POST" && url.pathname === "/api/payments/test") {
       const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
-      const out = testProvider(ROOT, String(body.provider || ""));
+      const out = await testProvider(ROOT, String(body.provider || ""));
       if (out.error && !out.ok) return json(res, 400, out);
       return json(res, 200, out);
     }

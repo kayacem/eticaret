@@ -457,7 +457,7 @@ export function saveMethods(root, body) {
   return viewPayments(root);
 }
 
-export function testProvider(root, id) {
+export async function testProvider(root, id) {
   const cfg = loadPayments(root);
   const p = cfg.providers[id];
   if (!p) return { error: "provider" };
@@ -471,8 +471,8 @@ export function testProvider(root, id) {
     return { ok: true, mode: p.mode };
   }
   if (id === "paytr") {
-    if (!p.merchantId || !p.merchantKey || !p.merchantSalt || isMasked(p.merchantKey)) return { ok: false, error: "key" };
-    return { ok: true, mode: p.mode };
+    const { testPaytr } = await import("./paytr.mjs");
+    return testPaytr(root);
   }
   return { error: "provider" };
 }
@@ -537,6 +537,7 @@ export function checkoutPlan(root, method, itemsTotal) {
       paid: false,
       provider: cfg.methods.card.provider,
       waitProvider: !providerReadyRaw(p),
+      installment: !!cfg.methods.card.installment,
     };
   }
   if (m === "transfer") {

@@ -31,6 +31,7 @@ type Done = {
   total: number;
   payment?: string;
   bank?: { iban: string; accountName: string; bank: string; instruction: string } | null;
+  iframe?: string;
 };
 
 const PAY_IDS = ["cod", "transfer", "card"] as const;
@@ -67,6 +68,7 @@ export default function Cart() {
   const [phone, setPhone] = useState("");
   const [city, setCity] = useState("");
   const [address, setAddress] = useState("");
+  const [email, setEmail] = useState("");
   const [methods, setMethods] = useState<PayMethods | null>(null);
   const [done, setDone] = useState<Done | null>(null);
   const [ship, setShip] = useState<{ fee: number; free: boolean; freeOver: number; desi: number } | null>(null);
@@ -315,6 +317,7 @@ export default function Cart() {
         freeShip: !!deal?.freeShip,
         receipt: receiptData,
         receiptName,
+        email,
       }),
     });
     const d = await r.json();
@@ -343,17 +346,35 @@ export default function Cart() {
                             ? "Dekont en fazla 5 MB olabilir"
                             : d.error === "type"
                               ? "Dekont jpg, png, webp veya pdf olmalı"
-                              : "Sipariş alınamadı",
+                              : d.error === "paytr"
+                                ? d.reason || "PayTR ödeme sayfası açılamadı"
+                                : "Sipariş alınamadı",
       );
       return null;
     }
-    return d as Done & { ok: boolean };
+    return d as Done & { ok: boolean; iframe?: string };
+  }
+
+  const payBack = sp.get("pay");
+  if (payBack === "ok" || payBack === "fail") {
+    return (
+      <div className="max-w-xl mx-auto px-5 py-16">
+        <h1 className="font-display text-3xl uppercase">{payBack === "ok" ? "Ödeme alındı" : "Ödeme tamamlanmadı"}</h1>
+        <p className="mt-3 text-mute">
+          {payBack === "ok"
+            ? "Kart ödemesi PayTR tarafından onaylandı. Siparişiniz hazırlanacak."
+            : "Kart ödemesi başarısız veya iptal edildi. Sepetten tekrar deneyebilirsiniz."}
+        </p>
+        {sp.get("oid") && <p className="mt-2 text-sm text-mute">#{sp.get("oid")}</p>}
+        <Link to="/magaza" className="inline-block mt-8 bg-forest text-cream rounded-full px-6 py-2.5 text-sm">Mağazaya dön</Link>
+      </div>
+    );
   }
 
   if (done) {
     return (
-      <div className="max-w-xl mx-auto px-5 py-16">
-        <h1 className="font-display text-3xl uppercase">Sipariş alındı</h1>
+      <div className={done.iframe ? "max-w-3xl mx-auto px-5 py-10" : "max-w-xl mx-auto px-5 py-16"}>
+        <h1 className="font-display text-3xl uppercase">{done.iframe ? "Kart ile öde" : "Sipariş alındı"}</h1>
         <p className="mt-3 text-mute">#{done.id} · {money(done.total)}</p>
         {done.method === "transfer" && done.bank && (
           <div className="mt-8 bg-cream rounded-2xl p-5 border border-sand space-y-2 text-sm">
@@ -366,7 +387,17 @@ export default function Cart() {
           </div>
         )}
         {done.method === "cod" && <p className="mt-6 text-forest">Kapıda ödeme. Teslimatta tahsil edilecek.</p>}
-        {done.method === "card" && (
+        {done.iframe && (
+          <div className="mt-6 rounded-2xl overflow-hidden border border-sand bg-paper">
+            <iframe
+              title="PayTR"
+              src={done.iframe}
+              className="w-full min-h-[720px] border-0"
+              allow="payment"
+            />
+          </div>
+        )}
+        {done.method === "card" && !done.iframe && (
           <p className="mt-6 text-forest">Kart ödemesi {done.payment || cardLabel} sayfasında tamamlanır. Kart numarası bu sitede saklanmaz.</p>
         )}
         {orderTrack && <Link to={`/siparis-takip`} className="inline-block mt-4 text-sm text-sage underline">Siparişi takip et</Link>}
@@ -483,6 +514,9 @@ export default function Cart() {
           <input value={phone} onChange={(e) => { setPhone(e.target.value); setOtpSent(false); setOtpOk(false); }} placeholder="Telefon" className="border border-sand rounded-full px-4 py-2.5 bg-paper outline-none text-sm" required />
           <input value={city} onChange={(e) => setCity(e.target.value)} placeholder="İl" className="border border-sand rounded-full px-4 py-2.5 bg-paper outline-none text-sm" />
           <input value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Adres" className="border border-sand rounded-full px-4 py-2.5 bg-paper outline-none text-sm sm:col-span-2" />
+          {pay === "card" && (
+            <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="E-posta" type="email" className="border border-sand rounded-full px-4 py-2.5 bg-paper outline-none text-sm sm:col-span-2" />
+          )}
         </div>
       )}
 
@@ -569,8 +603,8 @@ export default function Cart() {
         onClick={async () => {
           const d = await checkout();
           if (!d) return;
-          clear();
-          setDone({ id: d.id, method: d.method, total: d.total, payment: d.payment, bank: d.bank });
+          if (d.method !== "card") clear();
+          setDone({ id: d.id, method: d.method, total: d.total, payment: d.payment, bank: d.bank, iframe: d.iframe });
         }}
       >
         {busy
