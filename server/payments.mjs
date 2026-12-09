@@ -67,7 +67,7 @@ function emptyMethods() {
       installment: false,
     },
     transfer: {
-      enabled: true,
+      enabled: false,
       title: "Havale / EFT",
       fee: 0,
       iban: "",
@@ -76,7 +76,7 @@ function emptyMethods() {
       instruction: "Açıklamaya sipariş numarasını yazın.",
     },
     cod: {
-      enabled: true,
+      enabled: false,
       title: "Kapıda ödeme",
       fee: 0,
       cash: true,
@@ -269,7 +269,7 @@ export function ensurePayments(root) {
   const file = paymentsPath(root);
   if (!fs.existsSync(file)) {
     const cfg = defaultCfg();
-    cfg.txs = seedTxs(cfg, root);
+    cfg.txs = process.env.SEED_MODE === "empty" ? [] : seedTxs(cfg, root);
     writeCfg(root, cfg);
   }
   return file;
