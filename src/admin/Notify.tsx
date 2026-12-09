@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Bell, Check, Trash2 } from "lucide-react";
 import { num, when } from "./format";
 import { useAuth } from "./auth";
+import { useShop } from "../shop/ShopProvider";
 
 type Kind = "order" | "customer" | "stock" | "payfail" | "refund";
 type Channel = "sent" | "skip" | "fail";
@@ -100,6 +101,7 @@ function ch(v: Channel) {
 }
 
 export default function Notify() {
+  const { brand } = useShop();
   const { isAdmin } = useAuth();
   const [tab, setTab] = useState<Tab>("inbox");
   const [filter, setFilter] = useState<Filter>("unread");
@@ -430,7 +432,7 @@ export default function Notify() {
           {cfg.sms.provider !== "webhook" && (
             <>
               <label className="ps-lab">Mesaj başlığı (originator)</label>
-              <input className="ps-input" value={cfg.sms.header} onChange={(e) => setCfg({ ...cfg, sms: { ...cfg.sms, header: e.target.value } })} placeholder="BIOINTENSE" />
+              <input className="ps-input" value={cfg.sms.header} onChange={(e) => setCfg({ ...cfg, sms: { ...cfg.sms, header: e.target.value } })} placeholder={(brand.name || "MARKA").replace(/\s+/g, "").toUpperCase()} />
             </>
           )}
           {cfg.sms.provider === "webhook" && (

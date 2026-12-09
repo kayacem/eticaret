@@ -152,7 +152,7 @@ export default function Campaigns() {
           <div className="ps-split">
             <div>
               <label className="ps-lab">Kod</label>
-              <input className="ps-input" value={edit.code} onChange={(e) => setEdit({ ...edit, code: e.target.value.toUpperCase() })} placeholder="BIO10" />
+              <input className="ps-input" value={edit.code} onChange={(e) => setEdit({ ...edit, code: e.target.value.toUpperCase() })} placeholder="INDIRIM10" />
             </div>
             <div>
               <label className="ps-lab">Başlık</label>

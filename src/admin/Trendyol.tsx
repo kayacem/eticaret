@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { RefreshCw, Store } from "lucide-react";
 import { tl, when } from "./format";
+import { useShop } from "../shop/ShopProvider";
 
 type Pub = {
   enabled: boolean;
@@ -75,6 +76,7 @@ const ERR: Record<string, string> = {
 };
 
 export default function Trendyol() {
+  const { brand } = useShop();
   const [tab, setTab] = useState<Tab>(() => readTab() || "siparis");
   const [cfg, setCfg] = useState<Pub | null>(null);
   const [sellerId, setSellerId] = useState("");
@@ -313,7 +315,7 @@ export default function Trendyol() {
           <h2 style={{ marginTop: 8 }}>Marka</h2>
           <p className="ps-sub">Trendyol’daki marka kaydı. Yoksa satıcı panelinden marka talebi aç.</p>
           <div style={{ display: "flex", gap: 8 }}>
-            <input className="ps-input" value={brandQ} onChange={(e) => setBrandQ(e.target.value)} placeholder="BIO INTENSE" />
+            <input className="ps-input" value={brandQ} onChange={(e) => setBrandQ(e.target.value)} placeholder={brand.name || "Marka adı"} />
             <button type="button" className="ps-btn" onClick={searchBrand}>
               Ara
             </button>

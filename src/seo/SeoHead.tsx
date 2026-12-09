@@ -48,7 +48,7 @@ function apply(m: Meta) {
   if (m.gsc) setMeta("name", "google-site-verification", m.gsc);
   setLink("canonical", m.url || "");
   setMeta("property", "og:locale", m.locale || "tr_TR");
-  setMeta("property", "og:site_name", m.brand || "BIO INTENSE");
+  setMeta("property", "og:site_name", m.brand || "Mağaza");
   setMeta("property", "og:type", m.type === "product" ? "product" : m.type === "article" ? "article" : "website");
   setMeta("property", "og:title", m.title);
   setMeta("property", "og:description", m.description || "");

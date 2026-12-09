@@ -190,7 +190,7 @@ function cfgOf(root) {
 }
 
 function brandOf(root) {
-  return str(cfgOf(root)?.brand?.name, 40) || "BIO INTENSE";
+  return str(cfgOf(root)?.brand?.name, 40) || "Mağaza";
 }
 
 function applyTitle(tpl, page, brand) {
@@ -216,7 +216,7 @@ function orgNode(root, origin) {
   const inv = shop.invoice || {};
   const contact = shop.contact || {};
   const brand = cfg.brand || {};
-  const name = str(brand.name, 40) || "BIO INTENSE";
+  const name = str(brand.name, 40) || "Mağaza";
   const rawPhone = String(contact.phone || brand.whatsapp || "").replace(/\s/g, "");
   const tel = rawPhone.startsWith("0") ? `+9${rawPhone}` : rawPhone.startsWith("90") ? `+${rawPhone}` : rawPhone;
   const logo = absUrl(origin, shop.logo || shop.favicon || "/images/logo-mark.jpg");
