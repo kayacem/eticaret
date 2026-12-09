@@ -80,7 +80,6 @@ type Report = {
 type Tab = "providers" | "methods" | "card" | "transfer" | "cod" | "failed" | "refunds" | "txs" | "report";
 
 const TABS: { id: Tab; label: string }[] = [
-  { id: "methods", label: "Yöntemler" },
   { id: "card", label: "Kredi kartı" },
   { id: "transfer", label: "Havale / EFT" },
   { id: "cod", label: "Kapıda" },
@@ -88,6 +87,7 @@ const TABS: { id: Tab; label: string }[] = [
   { id: "refunds", label: "İadeler" },
   { id: "txs", label: "İşlemler" },
   { id: "report", label: "Raporlar" },
+  { id: "methods", label: "Yöntemler" },
   { id: "providers", label: "Sanal Pos Ayarları" },
 ];
 
