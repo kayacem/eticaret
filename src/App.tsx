@@ -22,6 +22,7 @@ import Reports from "./admin/Reports";
 import Shipping from "./admin/Shipping";
 import Stock from "./admin/Stock";
 import Cms from "./admin/Cms";
+import LegalPages from "./admin/LegalPages";
 import Reviews from "./admin/Reviews";
 import Seo from "./admin/Seo";
 import Notify from "./admin/Notify";
@@ -128,6 +129,7 @@ export default function App() {
           <Route path="kampanyalar" element={<Campaigns />} />
           <Route path="pazarlama" element={<Grow />} />
           <Route path="icerik" element={<Cms />} />
+          <Route path="yasal" element={<LegalPages />} />
           <Route path="seo" element={<Seo />} />
           <Route path="bildirimler" element={<Notify />} />
           <Route path="stok" element={<Stock />} />

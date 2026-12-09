@@ -284,6 +284,7 @@ export default function OrderDetail() {
               {shop.invoice.taxOffice && <p className="ps-sub">VD {shop.invoice.taxOffice}</p>}
               {shop.invoice.taxNo && <p className="ps-sub">VKN {shop.invoice.taxNo}</p>}
               {shop.invoice.mersis && <p className="ps-sub">MERSİS {shop.invoice.mersis}</p>}
+              {shop.invoice.tradeReg && <p className="ps-sub">Tic. Sic. {shop.invoice.tradeReg}</p>}
               {(shop.invoice.address || shop.invoice.city) && (
                 <p className="ps-sub">{[shop.invoice.address, shop.invoice.city].filter(Boolean).join(" · ")}</p>
               )}

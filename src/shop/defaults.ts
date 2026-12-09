@@ -16,7 +16,7 @@ export const DEFAULT_SHOP: ShopSettings = {
   maintenanceMsg: "Mağaza kısa süreliğine bakımda. Lütfen sonra tekrar deneyin.",
   social: { instagram: "", facebook: "", twitter: "", youtube: "", tiktok: "", linkedin: "" },
   contact: { phone: "", email: "info@biointense.com.tr", whatsapp: "905070069211", address: "", hours: "", map: "" },
-  invoice: { title: "", taxOffice: "", taxNo: "", mersis: "", address: "", city: "", email: "", phone: "" },
+  invoice: { title: "", taxOffice: "", taxNo: "", mersis: "", tradeReg: "", address: "", city: "", email: "", phone: "" },
   colors: { forest: "", sage: "", clay: "", cream: "", paper: "", ink: "" },
 };
 

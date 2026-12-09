@@ -84,7 +84,7 @@ export function pageOf(pathname: string): PageId {
   if (pathname.startsWith("/ps-admin/musteriler")) return "customers";
   if (pathname.startsWith("/ps-admin/yorumlar")) return "reviews";
   if (pathname.startsWith("/ps-admin/kampanyalar") || pathname.startsWith("/ps-admin/pazarlama")) return "campaigns";
-  if (pathname.startsWith("/ps-admin/icerik")) return "content";
+  if (pathname.startsWith("/ps-admin/icerik") || pathname.startsWith("/ps-admin/yasal")) return "content";
   if (pathname.startsWith("/ps-admin/seo")) return "seo";
   if (pathname.startsWith("/ps-admin/bildirimler")) return "notify";
   if (pathname.startsWith("/ps-admin/raporlar")) return "reports";

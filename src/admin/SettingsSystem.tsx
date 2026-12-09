@@ -277,10 +277,12 @@ export default function SettingsSystem() {
               <input className="ps-input" value={inv.mersis} onChange={(e) => setShop({ ...shop, invoice: { ...inv, mersis: e.target.value } })} />
             </div>
             <div>
-              <label className="ps-lab">İl</label>
-              <input className="ps-input" value={inv.city} onChange={(e) => setShop({ ...shop, invoice: { ...inv, city: e.target.value } })} />
+              <label className="ps-lab">Tic. sicil no</label>
+              <input className="ps-input" value={inv.tradeReg || ""} onChange={(e) => setShop({ ...shop, invoice: { ...inv, tradeReg: e.target.value } })} />
             </div>
           </div>
+          <label className="ps-lab">İl</label>
+          <input className="ps-input" value={inv.city} onChange={(e) => setShop({ ...shop, invoice: { ...inv, city: e.target.value } })} />
           <label className="ps-lab">Fatura adresi</label>
           <textarea className="ps-input ps-area" rows={2} value={inv.address} onChange={(e) => setShop({ ...shop, invoice: { ...inv, address: e.target.value } })} />
           <div className="ps-split">

@@ -22,6 +22,7 @@ export default function Contact() {
             {inv.taxOffice} V.D. {inv.taxNo}
           </p>
         )}
+        {inv.tradeReg && <p>Tic. Sic. No: {inv.tradeReg}</p>}
         {address && <p className="whitespace-pre-line">{address}</p>}
         {phone && (
           <p>

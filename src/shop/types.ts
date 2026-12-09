@@ -49,6 +49,7 @@ export type ShopSettings = {
     taxOffice: string;
     taxNo: string;
     mersis: string;
+    tradeReg: string;
     address: string;
     city: string;
     email: string;

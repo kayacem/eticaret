@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import type { Cms, CmsBanner, CmsPost, CmsSlide } from "../cms/types";
 import { EMPTY_CMS } from "../cms/types";
 import { useCms } from "../cms/CmsProvider";
@@ -358,16 +359,11 @@ export default function Cms() {
 
       {tab === "legal" && (
         <article className="ps-card">
-          {(["terms", "distance", "shipping", "returns", "privacy", "kvkk"] as const).map((k) => (
-            <div key={k} style={{ marginBottom: 20 }}>
-              <label><span className="ps-lab">{k === "terms" ? "Koşullar başlık" : k === "distance" ? "Mesafeli satış başlık" : k === "shipping" ? "Teslimat başlık" : k === "returns" ? "İade başlık" : k === "privacy" ? "Gizlilik başlık" : "KVKK başlık"}</span>
-                <input className="ps-input" value={cms[k].title} onChange={(e) => setCms((c) => ({ ...c, [k]: { ...c[k], title: e.target.value } }))} />
-              </label>
-              <label><span className="ps-lab">Metin</span>
-                <textarea className="ps-input ps-area" rows={8} value={cms[k].body} onChange={(e) => setCms((c) => ({ ...c, [k]: { ...c[k], body: e.target.value } }))} />
-              </label>
-            </div>
-          ))}
+          <h2>Yasal metinler</h2>
+          <p className="ps-sub">Mesafeli satış, teslimat, iade, gizlilik ve KVKK ayrı ekranda; firma bilgisiyle şablon doldurulur.</p>
+          <div className="ps-head-actions" style={{ marginTop: 14 }}>
+            <Link to="/ps-admin/yasal" className="ps-btn ps-btn-dark">Yasal sayfaları aç</Link>
+          </div>
         </article>
       )}
 

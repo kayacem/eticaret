@@ -369,6 +369,7 @@ button.ps-nav-a { width: 100%; border: 0; background: none; font: inherit; text-
 .ps-row { display: flex; gap: 8px; align-items: center; margin-top: 8px; }
 .ps-split { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
 .ps-area { border-radius: 14px !important; resize: vertical; min-height: 72px; }
+.ps-legal-area { min-height: 420px; font-size: 14px; line-height: 1.55; }
 .ps-video { width: 100%; margin-top: 10px; border-radius: 16px; max-height: 240px; background: #111; }
 .ps-variant { border: 1px solid #eceff2; border-radius: 16px; padding: 12px; margin: 12px 0; background: #fafbfc; }
 .ps-var-opt { align-items: stretch; }
