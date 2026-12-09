@@ -99,6 +99,9 @@ export type Cms = {
   terms: CmsPage;
   privacy: CmsPage;
   kvkk: CmsPage;
+  distance: CmsPage;
+  shipping: CmsPage;
+  returns: CmsPage;
   posts: CmsPost[];
   menu: CmsLink[];
   footer: {
@@ -172,6 +175,9 @@ export const EMPTY_CMS: Cms = {
   terms: { title: "Kullanım koşulları", body: "" },
   privacy: { title: "Gizlilik", body: "" },
   kvkk: { title: "KVKK aydınlatma", body: "" },
+  distance: { title: "Mesafeli satış sözleşmesi", body: "" },
+  shipping: { title: "Teslimat ve kargo", body: "" },
+  returns: { title: "İptal ve iade", body: "" },
   posts: [],
   menu: [
     { to: "/", label: "Anasayfa", enabled: true },

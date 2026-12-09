@@ -158,6 +158,9 @@ export default function App() {
         <Route path="/kullanim-kosullari" element={<Legal page="terms" />} />
         <Route path="/gizlilik" element={<Legal page="privacy" />} />
         <Route path="/kvkk" element={<Legal page="kvkk" />} />
+        <Route path="/mesafeli-satis" element={<Legal page="distance" />} />
+        <Route path="/teslimat" element={<Legal page="shipping" />} />
+        <Route path="/iade-iptal" element={<Legal page="returns" />} />
       </Route>
     </Routes>
     </SeoRedirects>

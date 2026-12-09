@@ -8,17 +8,97 @@
   "gscFile": "",
   "gscFileBody": "",
   "robots": "User-agent: *\nAllow: /\nDisallow: /ps-admin\nDisallow: /sepet\nDisallow: /api/\n\nSitemap: {sitemap}\n",
-  "include": { "products": true, "categories": true, "blog": true, "pages": true },
+  "include": {
+    "products": true,
+    "categories": true,
+    "blog": true,
+    "pages": true
+  },
   "pages": [
-    { "id": "home", "path": "/", "title": "Doğal uçucu ve sabit yağlar", "description": "Saf uçucu ve soğuk sıkım sabit yağlar. Gül, lavanta, argan, jojoba.", "ogImage": "" },
-    { "id": "shop", "path": "/magaza", "title": "Mağaza", "description": "Tüm doğal yağlar — uçucu, sabit ve bakım karışımları.", "ogImage": "" },
-    { "id": "about", "path": "/kurumsal", "title": "Kurumsal", "description": "Bio İntense hikâyesi, misyon ve üretim.", "ogImage": "" },
-    { "id": "contact", "path": "/iletisim", "title": "İletişim", "description": "Sipariş ve ürün soruları için bize yazın.", "ogImage": "" },
-    { "id": "blog", "path": "/blog", "title": "Blog", "description": "Bakım notları, yağ kullanım rehberleri.", "ogImage": "" },
-    { "id": "faq", "path": "/sss", "title": "Sıkça sorulan sorular", "description": "Sipariş, kargo ve ürün kullanımı hakkında SSS.", "ogImage": "" },
-    { "id": "terms", "path": "/kullanim-kosullari", "title": "Kullanım koşulları", "description": "Site kullanım koşulları.", "ogImage": "" },
-    { "id": "privacy", "path": "/gizlilik", "title": "Gizlilik", "description": "Gizlilik politikası.", "ogImage": "" },
-    { "id": "kvkk", "path": "/kvkk", "title": "KVKK", "description": "Kişisel verilerin korunması aydınlatma metni.", "ogImage": "" }
+    {
+      "id": "home",
+      "path": "/",
+      "title": "Doğal uçucu ve sabit yağlar",
+      "description": "Saf uçucu ve soğuk sıkım sabit yağlar. Gül, lavanta, argan, jojoba.",
+      "ogImage": ""
+    },
+    {
+      "id": "shop",
+      "path": "/magaza",
+      "title": "Mağaza",
+      "description": "Tüm doğal yağlar — uçucu, sabit ve bakım karışımları.",
+      "ogImage": ""
+    },
+    {
+      "id": "about",
+      "path": "/kurumsal",
+      "title": "Kurumsal",
+      "description": "Bio İntense hikâyesi, misyon ve üretim.",
+      "ogImage": ""
+    },
+    {
+      "id": "contact",
+      "path": "/iletisim",
+      "title": "İletişim",
+      "description": "Sipariş ve ürün soruları için bize yazın.",
+      "ogImage": ""
+    },
+    {
+      "id": "blog",
+      "path": "/blog",
+      "title": "Blog",
+      "description": "Bakım notları, yağ kullanım rehberleri.",
+      "ogImage": ""
+    },
+    {
+      "id": "faq",
+      "path": "/sss",
+      "title": "Sıkça sorulan sorular",
+      "description": "Sipariş, kargo ve ürün kullanımı hakkında SSS.",
+      "ogImage": ""
+    },
+    {
+      "id": "terms",
+      "path": "/kullanim-kosullari",
+      "title": "Kullanım koşulları",
+      "description": "Site kullanım koşulları.",
+      "ogImage": ""
+    },
+    {
+      "id": "privacy",
+      "path": "/gizlilik",
+      "title": "Gizlilik",
+      "description": "Gizlilik politikası.",
+      "ogImage": ""
+    },
+    {
+      "id": "kvkk",
+      "path": "/kvkk",
+      "title": "KVKK",
+      "description": "Kişisel verilerin korunması aydınlatma metni.",
+      "ogImage": ""
+    },
+    {
+      "id": "distance",
+      "path": "/mesafeli-satis",
+      "title": "Mesafeli satış sözleşmesi",
+      "description": "Bio Intense mesafeli satış sözleşmesi.",
+      "ogImage": ""
+    },
+    {
+      "id": "shipping",
+      "path": "/teslimat",
+      "title": "Teslimat ve kargo",
+      "description": "Kargo süreleri ve teslimat koşulları.",
+      "ogImage": ""
+    },
+    {
+      "id": "returns",
+      "path": "/iade-iptal",
+      "title": "İptal ve iade",
+      "description": "14 gün cayma hakkı, iptal ve iade koşulları.",
+      "ogImage": ""
+    }
   ],
   "redirects": []
 }

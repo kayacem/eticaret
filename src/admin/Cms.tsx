@@ -52,7 +52,7 @@ export default function Cms() {
   useEffect(() => {
     fetch("/api/cms/admin", { credentials: "include" })
       .then((r) => r.json())
-      .then((d) => setCms({ ...EMPTY_CMS, ...d, hero: { ...EMPTY_CMS.hero, ...d.hero }, sections: { ...EMPTY_CMS.sections, ...d.sections }, about: { ...EMPTY_CMS.about, ...d.about }, contact: { ...EMPTY_CMS.contact, ...d.contact }, terms: { ...EMPTY_CMS.terms, ...d.terms }, privacy: { ...EMPTY_CMS.privacy, ...d.privacy }, kvkk: { ...EMPTY_CMS.kvkk, ...d.kvkk }, footer: { ...EMPTY_CMS.footer, ...d.footer, links: d.footer?.links || [] } }))
+      .then((d) => setCms({ ...EMPTY_CMS, ...d, hero: { ...EMPTY_CMS.hero, ...d.hero }, sections: { ...EMPTY_CMS.sections, ...d.sections }, about: { ...EMPTY_CMS.about, ...d.about }, contact: { ...EMPTY_CMS.contact, ...d.contact }, terms: { ...EMPTY_CMS.terms, ...d.terms }, privacy: { ...EMPTY_CMS.privacy, ...d.privacy }, kvkk: { ...EMPTY_CMS.kvkk, ...d.kvkk }, distance: { ...EMPTY_CMS.distance, ...d.distance }, shipping: { ...EMPTY_CMS.shipping, ...d.shipping }, returns: { ...EMPTY_CMS.returns, ...d.returns }, footer: { ...EMPTY_CMS.footer, ...d.footer, links: d.footer?.links || [] } }))
       .catch(() => {});
   }, []);
 
@@ -358,9 +358,9 @@ export default function Cms() {
 
       {tab === "legal" && (
         <article className="ps-card">
-          {(["terms", "privacy", "kvkk"] as const).map((k) => (
+          {(["terms", "distance", "shipping", "returns", "privacy", "kvkk"] as const).map((k) => (
             <div key={k} style={{ marginBottom: 20 }}>
-              <label><span className="ps-lab">{k === "terms" ? "Koşullar başlık" : k === "privacy" ? "Gizlilik başlık" : "KVKK başlık"}</span>
+              <label><span className="ps-lab">{k === "terms" ? "Koşullar başlık" : k === "distance" ? "Mesafeli satış başlık" : k === "shipping" ? "Teslimat başlık" : k === "returns" ? "İade başlık" : k === "privacy" ? "Gizlilik başlık" : "KVKK başlık"}</span>
                 <input className="ps-input" value={cms[k].title} onChange={(e) => setCms((c) => ({ ...c, [k]: { ...c[k], title: e.target.value } }))} />
               </label>
               <label><span className="ps-lab">Metin</span>

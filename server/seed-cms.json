@@ -51,10 +51,22 @@
     "arrivalsTitle": "Yeni gelenler"
   },
   "values": [
-    { "t": "Doğal içerik", "d": "Katkısız, toksinsiz" },
-    { "t": "Klinik özen", "d": "Saf distilasyon" },
-    { "t": "Hayvan dostu", "d": "Test edilmez" },
-    { "t": "Her cilt tipi", "d": "Nazik ve etkili" }
+    {
+      "t": "Doğal içerik",
+      "d": "Katkısız, toksinsiz"
+    },
+    {
+      "t": "Klinik özen",
+      "d": "Saf distilasyon"
+    },
+    {
+      "t": "Hayvan dostu",
+      "d": "Test edilmez"
+    },
+    {
+      "t": "Her cilt tipi",
+      "d": "Nazik ve etkili"
+    }
   ],
   "banners": [
     {
@@ -90,28 +102,43 @@
   "contact": {
     "kicker": "İletişim",
     "title": "Bize yazın",
-    "text": "Sipariş, ürün ve işbirliği için bize ulaşın.",
-    "address": "Bursa, Türkiye",
+    "text": "DS ISPARTALI İPLİK TEKSTİL KOZMETİK SAN. VE TİC. LTD. ŞTİ.\nOsmangazi V.D. 3130938631 · Tic. Sic. No: 98467",
+    "address": "Küplüpınar Mah. Özsoy Sk. No: 6/1\nOsmangazi / Bursa",
     "hours": "Hafta içi 09:00–18:00"
   },
   "faq": [
-    { "q": "Kargo ne kadar sürer?", "a": "Siparişler genelde 1–3 iş gününde kargoya verilir. Teslimat bölgesine göre 1–6 iş günü sürebilir." },
-    { "q": "Ücretsiz kargo var mı?", "a": "Belirlenen sepet tutarının üzerindeki siparişlerde kargo ücretsizdir. Güncel sınır anasayfa ve sepettedir." },
-    { "q": "İade nasıl yapılır?", "a": "Cayma süresi içinde ürünü kullanılmamış ve orijinal ambalajında iade edebilirsiniz. İletişim sayfasından yazmanız yeterlidir." },
-    { "q": "Yağlar her cilt tipine uygun mu?", "a": "Çoğu ürün nazik formüllüdür. Hassas ciltte yama testi önerilir. Ürün sayfasındaki uyarıları okuyun." },
-    { "q": "Pazaryeri siparişim buradan görünür mü?", "a": "Trendyol veya Hepsiburada siparişleri ilgili platform üzerinden takip edilir." }
+    {
+      "q": "Kargo ne kadar sürer?",
+      "a": "Siparişler genelde 1–3 iş gününde kargoya verilir. Teslimat 1–6 iş günü sürebilir. 499 ₺ üzeri kargo ücretsizdir. Ayrıntı: /teslimat"
+    },
+    {
+      "q": "Ücretsiz kargo var mı?",
+      "a": "499 ₺ ve üzeri siparişlerde kargo ücretsizdir. Güncel tutar sepet ve anasayfada görünür."
+    },
+    {
+      "q": "İade nasıl yapılır?",
+      "a": "Cayma süresi teslimden itibaren 14 gündür. Kullanılmamış ve orijinal ambalajındaki ürünler iade edilir; açılmış kozmetikte hijyen istisnası uygulanır. Ayrıntı: /iade-iptal"
+    },
+    {
+      "q": "Yağlar her cilt tipine uygun mu?",
+      "a": "Çoğu ürün nazik formüllüdür. Hassas ciltte yama testi önerilir. Ürün sayfasındaki uyarıları okuyun."
+    },
+    {
+      "q": "Pazaryeri siparişim buradan görünür mü?",
+      "a": "Trendyol veya Hepsiburada siparişleri ilgili platform üzerinden takip edilir."
+    }
   ],
   "terms": {
     "title": "Kullanım koşulları",
-    "body": "Bu siteyi kullanarak alışveriş, içerik ve iletişim kurallarını kabul etmiş olursunuz. Ürün bilgileri, fiyat ve stok anlık değişebilir. Sipariş, mesafeli satış hükümlerine tabidir.\n\nMetni admin panelinden güncelleyin."
+    "body": "https://www.biointense.com.tr internet sitesi DS ISPARTALI İPLİK TEKSTİL KOZMETİK SAN. VE TİC. LTD. ŞTİ. (“Satıcı”) tarafından işletilir.\n\nBu siteyi kullanarak alışveriş, içerik ve iletişim kurallarını kabul etmiş olursunuz. Ürün bilgileri, fiyat ve stok anlık değişebilir. Siteden verilen siparişler 6502 sayılı Tüketicinin Korunması Hakkında Kanun ve Mesafeli Sözleşmeler Yönetmeliği hükümlerine tabidir.\n\nKart bilgisi sitemizde alınmaz ve saklanmaz. Kredi kartı ödemeleri PayTR altyapısı üzerinden tahsil edilir.\n\nSatıcı\nDS ISPARTALI İPLİK TEKSTİL KOZMETİK SAN. VE TİC. LTD. ŞTİ.\nKüplüpınar Mah. Özsoy Sk. No: 6/1, Osmangazi / Bursa\nOsmangazi V.D. 3130938631\nTic. Sic. No: 98467\nTel: 0507 006 92 11\nE-posta: info@biointense.com.tr\n\nMesafeli satış, teslimat ve iade koşulları ayrı sayfalardadır:\nhttps://www.biointense.com.tr/mesafeli-satis\nhttps://www.biointense.com.tr/teslimat\nhttps://www.biointense.com.tr/iade-iptal\n\nUyuşmazlıklarda Bursa mahkeme ve icra daireleri yetkilidir; tüketici, yasal hakları çerçevesinde Tüketici Hakem Heyeti veya Tüketici Mahkemesi’ne başvurabilir."
   },
   "privacy": {
     "title": "Gizlilik",
-    "body": "Kişisel verileriniz sipariş, teslimat ve yasal yükümlülükler için işlenir. Kart bilgisi sitemizde saklanmaz.\n\nMetni admin panelinden güncelleyin."
+    "body": "Gizlilik politikası\n\nDS ISPARTALI İPLİK TEKSTİL KOZMETİK SAN. VE TİC. LTD. ŞTİ., https://www.biointense.com.tr üzerinden toplanan kişisel verileri siparişin ifası, teslimat, faturalama, müşteri hizmetleri ve yasal yükümlülükler için işler.\n\nKart numarası sitemizde saklanmaz. Kredi kartı ödemesi PayTR ödeme kuruluşu altyapısı ile alınır.\n\nToplanan veriler: ad soyad, telefon, e-posta, teslimat adresi, sipariş ve ödeme durumu. Veriler, hizmet aldığımız kargo ve ödeme kuruluşlarıyla yalnızca işlemin gereği kadar paylaşılır.\n\nHaklarınız ve KVKK aydınlatması: https://www.biointense.com.tr/kvkk\nİletişim: info@biointense.com.tr · 0507 006 92 11\nAdres: Küplüpınar Mah. Özsoy Sk. No: 6/1, Osmangazi / Bursa"
   },
   "kvkk": {
     "title": "KVKK aydınlatma",
-    "body": "6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında veri sorumlusu sıfatıyla; ad, iletişim ve sipariş bilgileriniz siparişin ifası, müşteri hizmetleri ve yasal saklama süreleri için işlenir. Haklarınız için iletişim kanallarımızdan başvurabilirsiniz.\n\nMetni admin panelinden güncelleyin."
+    "body": "KVKK aydınlatma metni\n\n6698 sayılı Kişisel Verilerin Korunması Kanunu kapsamında veri sorumlusu:\n\nDS ISPARTALI İPLİK TEKSTİL KOZMETİK SAN. VE TİC. LTD. ŞTİ.\nKüplüpınar Mah. Özsoy Sk. No: 6/1, Osmangazi / Bursa\nOsmangazi Vergi Dairesi 3130938631\nTic. Sic. No: 98467\nE-posta: info@biointense.com.tr\nTel: 0507 006 92 11\n\nİşlenen veriler: kimlik, iletişim, sipariş, teslimat ve işlem güvenliği verileri. Amaç: sözleşmenin kurulması ve ifası, teslimat, fatura, yasal saklama, müşteri talepleri.\n\nHukuki sebepler: KVKK md. 5/2 (sözleşmenin kurulması/ifası, hukuki yükümlülük, meşru menfaat).\n\nAktarım: kargo firmaları, PayTR ödeme kuruluşu, yasal zorunluluk halinde yetkili kamu kurumları.\n\nHaklarınız (KVKK md. 11): verilerinize erişme, düzeltme, silme, aktarılma bilgisi isteme ve itiraz. Başvuru: info@biointense.com.tr"
   },
   "posts": [
     {
@@ -134,16 +161,40 @@
     }
   ],
   "menu": [
-    { "to": "/", "label": "Anasayfa", "enabled": true },
-    { "to": "/magaza", "label": "Mağaza", "enabled": true },
-    { "to": "/magaza?cat=ucucu", "label": "Koleksiyonlar", "enabled": true },
-    { "to": "/blog", "label": "Blog", "enabled": true },
-    { "to": "/kurumsal", "label": "Kurumsal", "enabled": true },
-    { "to": "/iletisim", "label": "İletişim", "enabled": true }
+    {
+      "to": "/",
+      "label": "Anasayfa",
+      "enabled": true
+    },
+    {
+      "to": "/magaza",
+      "label": "Mağaza",
+      "enabled": true
+    },
+    {
+      "to": "/magaza?cat=ucucu",
+      "label": "Koleksiyonlar",
+      "enabled": true
+    },
+    {
+      "to": "/blog",
+      "label": "Blog",
+      "enabled": true
+    },
+    {
+      "to": "/kurumsal",
+      "label": "Kurumsal",
+      "enabled": true
+    },
+    {
+      "to": "/iletisim",
+      "label": "İletişim",
+      "enabled": true
+    }
   ],
   "footer": {
     "col1Title": "Kargo",
-    "col1Text": "499 ₺ üzeri ücretsiz kargo.\n14 gün kolay iade.\nGüvenli ödeme, korumalı checkout.",
+    "col1Text": "499 ₺ üzeri ücretsiz kargo.\n14 gün cayma hakkı.\nPayTR ile güvenli ödeme.",
     "col2Title": "Bülten",
     "col2Text": "Yeni yağlar, bakım notları ve sezon koleksiyonları.",
     "col3Title": "",
@@ -151,13 +202,58 @@
     "col3Href": "/kurumsal",
     "col3Cta": "Daha fazla",
     "links": [
-      { "to": "/kurumsal", "label": "Kurumsal" },
-      { "to": "/iletisim", "label": "İletişim" },
-      { "to": "/sss", "label": "SSS" },
-      { "to": "/kullanim-kosullari", "label": "Koşullar" },
-      { "to": "/gizlilik", "label": "Gizlilik" },
-      { "to": "/kvkk", "label": "KVKK" },
-      { "to": "/magaza", "label": "Mağaza" }
+      {
+        "to": "/kurumsal",
+        "label": "Kurumsal"
+      },
+      {
+        "to": "/iletisim",
+        "label": "İletişim"
+      },
+      {
+        "to": "/sss",
+        "label": "SSS"
+      },
+      {
+        "to": "/teslimat",
+        "label": "Teslimat"
+      },
+      {
+        "to": "/iade-iptal",
+        "label": "İade"
+      },
+      {
+        "to": "/mesafeli-satis",
+        "label": "Mesafeli satış"
+      },
+      {
+        "to": "/kullanim-kosullari",
+        "label": "Koşullar"
+      },
+      {
+        "to": "/gizlilik",
+        "label": "Gizlilik"
+      },
+      {
+        "to": "/kvkk",
+        "label": "KVKK"
+      },
+      {
+        "to": "/magaza",
+        "label": "Mağaza"
+      }
     ]
+  },
+  "distance": {
+    "title": "Mesafeli satış sözleşmesi",
+    "body": "İşbu mesafeli satış sözleşmesi, 6502 sayılı Kanun ve Mesafeli Sözleşmeler Yönetmeliği uyarınca, aşağıda bilgileri yer alan satıcı ile siteden sipariş veren alıcı arasında elektronik ortamda kurulur.\n\n1. Satıcı\nUnvan: DS ISPARTALI İPLİK TEKSTİL KOZMETİK SAN. VE TİC. LTD. ŞTİ.\nAdres: Küplüpınar Mah. Özsoy Sk. No: 6/1, Osmangazi / Bursa\nVergi dairesi / no: Osmangazi V.D. 3130938631\nTicaret sicil no: 98467\nTelefon: 0507 006 92 11\nE-posta: info@biointense.com.tr\nİnternet: https://www.biointense.com.tr\n\n2. Konu\nSözleşme, alıcının https://www.biointense.com.tr üzerinden sipariş ettiği kozmetik / bakım ürünlerinin satışı ve teslimine ilişkindir. Ürün cinsi, adedi, satış bedeli ve kargo ücreti sipariş özeti ve fatura / e-arşiv belgesinde yer alır.\n\n3. Ödeme\nSatış bedeli kredi kartı (PayTR), havale/EFT veya sitede açık diğer yöntemlerle tahsil edilir. Kart verisi satıcıya iletilmez.\n\n4. Teslimat\nSipariş, stok durumuna göre kargoya verilir. Teslimat koşulları https://www.biointense.com.tr/teslimat sayfasındadır.\n\n5. Cayma hakkı\nAlıcı, malı teslim aldığı günden itibaren 14 gün içinde herhangi bir gerekçe göstermeksizin ve cezai şart ödemeksizin sözleşmeden cayabilir. Cayma bildirimi info@biointense.com.tr adresine veya https://www.biointense.com.tr/iletisim üzerinden yapılır. Cayma ve iade ayrıntısı https://www.biointense.com.tr/iade-iptal sayfasındadır.\n\n6. Açılmış kozmetik\nMesafeli Sözleşmeler Yönetmeliği md. 15 uyarınca, teslimden sonra ambalajı açılmış, hijyen açısından iadesi uygun olmayan kozmetik ve kişisel bakım ürünlerinde cayma hakkı kullanılamaz.\n\n7. Yürürlük\nAlıcının siparişi onaylaması, işbu sözleşmenin kabulü anlamına gelir."
+  },
+  "shipping": {
+    "title": "Teslimat ve kargo",
+    "body": "Teslimat ve kargo koşulları\n\nSiparişler, ödemesi tamamlandıktan sonra genelde 1–3 iş gününde kargoya verilir. Teslimat süresi bölgeye göre 1–6 iş günü sürebilir. Resmî tatil ve kargo yoğunluğunda süre uzayabilir.\n\n499 ₺ ve üzeri siparişlerde kargo ücretsizdir. Bu tutarın altındaki siparişlerde kargo bedeli sepet özetinde gösterilir.\n\nKargo, siparişte belirtilen teslimat adresine yapılır. Yanlış veya eksik adres nedeniyle oluşan gecikmeden satıcı sorumlu değildir.\n\nTeslimatta hasarlı veya eksik paket görürseniz kargo görevlisi yanında tutanak tutturunuz ve info@biointense.com.tr veya 0507 006 92 11 üzerinden bize bildirin.\n\nSatıcı: DS ISPARTALI İPLİK TEKSTİL KOZMETİK SAN. VE TİC. LTD. ŞTİ.\nKüplüpınar Mah. Özsoy Sk. No: 6/1, Osmangazi / Bursa\nTel: 0507 006 92 11 · info@biointense.com.tr"
+  },
+  "returns": {
+    "title": "İptal ve iade",
+    "body": "İptal ve iade koşulları\n\nCayma süresi: Ürünü teslim aldığınız günden itibaren 14 gündür. Cayma talebini info@biointense.com.tr adresine veya https://www.biointense.com.tr/iletisim sayfasından iletiniz.\n\nİade şartı: Ürün kullanılmamış, tahrip edilmemiş ve orijinal ambalajında olmalıdır. Fatura / sipariş numarası ile birlikte gönderiniz.\n\nKozmetik istisnası: Ambalajı açılmış, hijyen açısından iadesi uygun olmayan yağ ve bakım ürünlerinde cayma hakkı kullanılamaz (Mesafeli Sözleşmeler Yönetmeliği md. 15). Kusurlu, yanlış veya hasarlı gönderilerde bu sınır uygulanmaz; değişim veya iade yapılır.\n\nİade kargo: Cayma hakkına dayanan iadelerde kargo ücreti kural olarak alıcıya aittir. Satıcı hatası, hasar veya yanlış üründe kargo satıcıya aittir.\n\nİade adresi\nDS ISPARTALI İPLİK TEKSTİL KOZMETİK SAN. VE TİC. LTD. ŞTİ.\nKüplüpınar Mah. Özsoy Sk. No: 6/1, Osmangazi / Bursa\n\nBedel iadesi: Ürün bize ulaştıktan ve kontrol edildikten sonra, ödemenin yapıldığı yönteme göre (PayTR / havale) iade edilir.\n\nSipariş iptali: Kargoya verilmeden önce info@biointense.com.tr veya 0507 006 92 11 ile iptal talep edebilirsiniz.\n\nSatıcı: DS ISPARTALI İPLİK TEKSTİL KOZMETİK SAN. VE TİC. LTD. ŞTİ. · Osmangazi V.D. 3130938631 · Tic. Sic. No: 98467"
   }
 }

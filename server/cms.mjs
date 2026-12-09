@@ -79,7 +79,7 @@ function normalize(raw = {}) {
   const about = { ...d.about, ...(raw.about || {}) };
   for (const k of Object.keys(d.about)) about[k] = str(about[k], k.includes("body") || k === "mission" || k === "vision" || k === "social" ? 4000 : 240);
   const contact = { ...d.contact, ...(raw.contact || {}) };
-  for (const k of Object.keys(d.contact)) contact[k] = str(contact[k], k === "text" ? 800 : 160);
+  for (const k of Object.keys(d.contact)) contact[k] = str(contact[k], k === "text" || k === "address" ? 800 : 160);
   const page = (key) => ({
     title: str((raw[key] || {}).title, 80) || d[key].title,
     body: str((raw[key] || {}).body, 12000) || d[key].body,
@@ -110,6 +110,9 @@ function normalize(raw = {}) {
     terms: page("terms"),
     privacy: page("privacy"),
     kvkk: page("kvkk"),
+    distance: page("distance"),
+    shipping: page("shipping"),
+    returns: page("returns"),
     posts: (Array.isArray(raw.posts) ? raw.posts : d.posts).map(postOf),
     menu: (Array.isArray(raw.menu) && raw.menu.length ? raw.menu : d.menu).map(linkOf),
     footer: {

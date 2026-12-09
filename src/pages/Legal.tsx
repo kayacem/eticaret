@@ -1,8 +1,11 @@
 import { useCms } from "../cms/CmsProvider";
+import type { CmsPage } from "../cms/types";
 
-export default function Legal({ page }: { page: "terms" | "privacy" | "kvkk" }) {
+export type LegalPage = "terms" | "privacy" | "kvkk" | "distance" | "shipping" | "returns";
+
+export default function Legal({ page }: { page: LegalPage }) {
   const cms = useCms();
-  const p = cms[page];
+  const p: CmsPage = cms[page] || { title: "", body: "" };
   return (
     <div className="px-5 md:px-8 py-14 max-w-3xl mx-auto">
       <h1 className="font-display text-4xl uppercase">{p.title}</h1>
