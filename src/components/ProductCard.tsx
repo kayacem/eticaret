@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Heart } from "lucide-react";
 import { Link } from "react-router-dom";
 import { useCart } from "../cart";
@@ -13,6 +14,7 @@ export default function ProductCard({ p }: { p: ShopProduct }) {
   const { favorites } = useGrow();
   const rating = useReviews().of(p.slug);
   const on = has(p.slug);
+  const [added, setAdded] = useState(false);
   return (
     <article className="group">
       <div className="relative rounded-2xl overflow-hidden bg-foam aspect-square">
@@ -54,10 +56,18 @@ export default function ProductCard({ p }: { p: ShopProduct }) {
       ) : (
         <button
           type="button"
-          onClick={() => add(p.slug)}
-          className="mt-3 w-full border border-forest/25 rounded-full py-2 text-[11px] tracking-[0.16em] uppercase hover:bg-forest hover:text-cream transition"
+          onClick={() => {
+            add(p.slug);
+            setAdded(true);
+            window.setTimeout(() => setAdded(false), 1800);
+          }}
+          className={`mt-3 w-full rounded-full py-2 text-[11px] tracking-[0.16em] uppercase transition ${
+            added
+              ? "bg-forest text-cream border border-forest"
+              : "border border-forest/25 hover:bg-forest hover:text-cream"
+          }`}
         >
-          {p.stockMode === "preorder" ? "Ön sipariş" : "Sepete ekle"}
+          {added ? "Eklendi" : p.stockMode === "preorder" ? "Ön sipariş" : "Sepete ekle"}
         </button>
       )}
     </article>

@@ -3,6 +3,7 @@ import { useCatalog } from "./catalog/CatalogProvider";
 import { type ShopProduct } from "./data/shop";
 
 type Line = { slug: string; qty: number };
+type LastAdded = { slug: string; at: number };
 
 type CartCtx = {
   lines: Line[];
@@ -13,6 +14,7 @@ type CartCtx = {
   count: number;
   items: { product: ShopProduct; qty: number }[];
   total: number;
+  lastAdded: LastAdded | null;
 };
 
 const KEY = "shop_cart";
@@ -33,6 +35,7 @@ function readLines(): Line[] {
 
 export function CartProvider({ children }: { children: ReactNode }) {
   const [lines, setLines] = useState<Line[]>(readLines);
+  const [lastAdded, setLastAdded] = useState<LastAdded | null>(null);
   const { bySlug } = useCatalog();
 
   useEffect(() => {
@@ -56,14 +59,19 @@ export function CartProvider({ children }: { children: ReactNode }) {
     };
     return {
       lines,
-      add: (slug, qty = 1) =>
+      lastAdded,
+      add: (slug, qty = 1) => {
+        const p = bySlug(slug);
+        const blocked = !p || p.stockMode === "out" || (p.stockMode !== "preorder" && typeof p.stock === "number" && p.stock <= 0);
         setLines((prev) => {
-          const i = prev.find((p) => p.slug === slug);
+          const i = prev.find((x) => x.slug === slug);
           const nextQty = cap(slug, (i?.qty || 0) + qty);
           if (nextQty <= 0) return prev;
-          if (i) return prev.map((p) => (p.slug === slug ? { ...p, qty: nextQty } : p));
+          if (i) return prev.map((x) => (x.slug === slug ? { ...x, qty: nextQty } : x));
           return [...prev, { slug, qty: nextQty }];
-        }),
+        });
+        if (!blocked) setLastAdded({ slug, at: Date.now() });
+      },
       setQty: (slug, qty) =>
         setLines((prev) => {
           const nextQty = cap(slug, qty);
@@ -76,7 +84,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
       items,
       total: items.reduce((s, i) => s + i.product.price * i.qty, 0),
     };
-  }, [lines, bySlug]);
+  }, [lines, bySlug, lastAdded]);
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }

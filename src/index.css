@@ -17,6 +17,12 @@
 }
 
 html { scroll-behavior: smooth; }
+@keyframes cart-pop {
+  0% { transform: scale(1); }
+  35% { transform: scale(1.28); }
+  100% { transform: scale(1); }
+}
+.cart-pop { animation: cart-pop 0.45s ease; }
 body {
   font-family: var(--font-sans);
   background: var(--color-paper);

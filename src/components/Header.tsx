@@ -9,7 +9,7 @@ import { useGrow } from "../grow/GrowProvider";
 import { useShop } from "../shop/ShopProvider";
 
 export default function Header() {
-  const { count } = useCart();
+  const { count, lastAdded } = useCart();
   const { brand, shop } = useShop();
   const { favorites, orderTrack } = useGrow();
   const loc = shop.locale || "tr";
@@ -95,9 +95,12 @@ export default function Header() {
             </Link>
             )}
             <Link to="/sepet" className="relative" aria-label="Sepet">
-              <ShoppingBag size={18} />
+              <ShoppingBag key={lastAdded?.at || 0} size={18} className={lastAdded ? "cart-pop" : ""} />
               {count > 0 && (
-                <span className="absolute -top-2 -right-2 bg-clay text-white text-[10px] w-4 h-4 rounded-full grid place-items-center">
+                <span
+                  key={`n-${lastAdded?.at || count}`}
+                  className={`absolute -top-2 -right-2 bg-clay text-white text-[10px] w-4 h-4 rounded-full grid place-items-center ${lastAdded ? "cart-pop" : ""}`}
+                >
                   {count}
                 </span>
               )}

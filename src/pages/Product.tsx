@@ -20,6 +20,7 @@ export default function Product() {
   const { add } = useCart();
   const { has, toggle } = useFav();
   const { favorites, stockAlert } = useGrow();
+  const [added, setAdded] = useState(false);
   const [img, setImg] = useState(0);
   const [opt, setOpt] = useState<Record<string, string>>({});
   const [alertMail, setAlertMail] = useState("");
@@ -137,10 +138,16 @@ export default function Product() {
         <div className="mt-6 flex flex-wrap gap-3">
           <button
             disabled={out}
-            onClick={() => add(p.slug)}
-            className="bg-forest text-cream rounded-full px-8 py-3 text-sm tracking-wide disabled:opacity-40"
+            onClick={() => {
+              add(p.slug);
+              setAdded(true);
+              window.setTimeout(() => setAdded(false), 1800);
+            }}
+            className={`rounded-full px-8 py-3 text-sm tracking-wide disabled:opacity-40 transition ${
+              added ? "bg-sage text-cream" : "bg-forest text-cream"
+            }`}
           >
-            {out ? "Stokta yok" : mode === "preorder" ? "Ön sipariş ver" : "Sepete ekle"}
+            {out ? "Stokta yok" : added ? "Eklendi" : mode === "preorder" ? "Ön sipariş ver" : "Sepete ekle"}
           </button>
           {favorites && (
           <button

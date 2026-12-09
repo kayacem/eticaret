@@ -46,6 +46,7 @@ import Shop from "./pages/Shop";
 import TrackOrder from "./pages/TrackOrder";
 import NewsletterPopup from "./components/NewsletterPopup";
 import WhatsAppDock from "./components/WhatsAppDock";
+import CartToast from "./components/CartToast";
 import { useShop } from "./shop/ShopProvider";
 import { themeById } from "./shop/themes";
 
@@ -84,6 +85,7 @@ function Storefront() {
     <>
       <WhatsAppDock />
       <NewsletterPopup />
+      <CartToast />
     </>
   );
 
