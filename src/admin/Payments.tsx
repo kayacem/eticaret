@@ -126,8 +126,11 @@ const emptyMethods = (): Methods => ({
   cod: { enabled: true, title: "Kapıda ödeme", fee: 0, cash: true, cardOnDelivery: false, waToken: "", waPhoneId: "" },
 });
 
+const METHOD_KEYS = ["card", "transfer", "cod"] as const;
+type MethodKey = (typeof METHOD_KEYS)[number];
+
 export default function Payments() {
-  const [tab, setTab] = useState<Tab>("providers");
+  const [tab, setTab] = useState<Tab>("methods");
   const [providers, setProviders] = useState<Record<string, Provider>>(emptyProv());
   const [methods, setMethods] = useState<Methods>(emptyMethods());
   const [txs, setTxs] = useState<Tx[]>([]);
@@ -203,14 +206,33 @@ export default function Payments() {
     if (d) setMsg("Sağlayıcılar kaydedildi");
   }
 
-  async function saveMethods() {
-    const d = await post("/api/payments/methods", "PUT", { methods });
-    if (d) setMsg("Yöntemler kaydedildi");
+  async function saveMethods(next = methods, ok = "Yöntemler kaydedildi") {
+    const d = await post("/api/payments/methods", "PUT", { methods: next });
+    if (d) setMsg(ok);
+    else load();
   }
 
-  function toggleMethod(key: "card" | "transfer" | "cod", on: boolean) {
+  function siteHint(key: MethodKey) {
+    if (key === "card") {
+      const p = providers[methods.card.provider];
+      if (!methods.card.enabled) return { onSite: false, hint: "Sitede kapalı" };
+      if (!p?.enabled) return { onSite: false, hint: "Sağlayıcı kapalı — sitede görünmez" };
+      if (!p?.ready) return { onSite: false, hint: "Anahtar eksik — sitede görünmez" };
+      return { onSite: true, hint: `${PROV_L[p.id] || p.id} · ${p.mode === "live" ? "Canlı" : "Test"}` };
+    }
+    if (key === "transfer") {
+      if (!methods.transfer.enabled) return { onSite: false, hint: "Sitede kapalı" };
+      if (!String(methods.transfer.iban || "").trim()) return { onSite: false, hint: "IBAN yok — sitede görünmez" };
+      return { onSite: true, hint: methods.transfer.bank || "Sitede açık" };
+    }
+    if (!methods.cod.enabled) return { onSite: false, hint: "Sitede kapalı" };
+    return { onSite: true, hint: "Sitede açık" };
+  }
+
+  async function toggleMethod(key: MethodKey, on: boolean) {
     if (key === "card" && on && !providers[methods.card.provider]?.enabled) {
-      setMsg("Kart için önce bir sağlayıcı açın");
+      setMsg("Kart için önce PayTR / iyzico / Stripe açın");
+      setTab("providers");
       return;
     }
     const next = { ...methods, [key]: { ...methods[key], enabled: on } };
@@ -218,8 +240,9 @@ export default function Payments() {
       setMsg("En az bir ödeme yöntemi açık kalmalı");
       return;
     }
-    setMsg("");
     setMethods(next);
+    const title = key === "card" ? "Kredi kartı" : key === "transfer" ? "Havale / EFT" : "Kapıda ödeme";
+    await saveMethods(next, on ? `${title} sitede açık` : `${title} sitede kapalı`);
   }
 
   async function ping(id: string) {
@@ -235,6 +258,39 @@ export default function Payments() {
           <p className="ps-sub">Kart numarası bu panelde saklanmaz. Tahsilat iyzico, PayTR veya Stripe üzerinden yapılır.</p>
         </div>
       </div>
+
+      <article className="ps-card" style={{ marginBottom: 16 }}>
+        <h2>Sitede açık ödeme yöntemleri</h2>
+        <p className="ps-sub">Sepette görünen seçenekler. Düğme hemen kaydeder.</p>
+        <div className="ps-coup-grid" style={{ marginTop: 12 }}>
+          {METHOD_KEYS.map((key) => {
+            const on = methods[key].enabled;
+            const { onSite, hint } = siteHint(key);
+            const title = key === "card" ? methods.card.title || "Kredi kartı" : key === "transfer" ? methods.transfer.title || "Havale / EFT" : methods.cod.title || "Kapıda ödeme";
+            const more = key === "card" ? "providers" : key;
+            return (
+              <div key={key} className={"ps-addr-card" + (onSite ? "" : " is-off")} style={{ margin: 0 }}>
+                <div className="ps-coup-top" style={{ marginBottom: 8 }}>
+                  <strong>{title}</strong>
+                  <button
+                    type="button"
+                    className={"ps-switch" + (on ? " is-on" : "")}
+                    disabled={busy}
+                    aria-pressed={on}
+                    aria-label={`${title} ${on ? "kapat" : "aç"}`}
+                    onClick={() => toggleMethod(key, !on)}
+                  />
+                </div>
+                <span className={onSite ? "ps-pill ps-pill-ok" : "ps-pill ps-pill-off"}>{onSite ? "Sitede açık" : "Sitede kapalı"}</span>
+                <p className="ps-sub" style={{ marginTop: 8 }}>{hint}</p>
+                <button type="button" className="ps-more" style={{ margin: "8px 0 0" }} onClick={() => { setTab(more as Tab); setMsg(""); }}>
+                  Ayrıntı
+                </button>
+              </div>
+            );
+          })}
+        </div>
+      </article>
 
       <div className="ps-kpis cols-6">
         <div className="ps-kpi">
@@ -353,15 +409,11 @@ export default function Payments() {
 
       {tab === "methods" && (
         <article className="ps-card">
-          <h2>Ödeme yöntemleri</h2>
-          <p className="ps-sub">Vitrinde görünen seçenekler. En az biri açık kalmalı. Kart ancak açık bir sağlayıcı varsa açılır.</p>
+          <h2>Yöntem ayrıntısı</h2>
+          <p className="ps-sub">Aç/kapa üstteki düğmelerde. Burada sağlayıcı, taksit ve ücret.</p>
           <div className="ps-split" style={{ marginTop: 8 }}>
             <div>
-              <label className="ps-check">
-                <input type="checkbox" checked={methods.card.enabled} onChange={(e) => toggleMethod("card", e.target.checked)} />
-                {methods.card.title}
-              </label>
-              <label className="ps-lab">Sağlayıcı</label>
+              <label className="ps-lab">Kart sağlayıcı</label>
               <select className="ps-select" value={methods.card.provider} onChange={(e) => setMethods({ ...methods, card: { ...methods.card, provider: e.target.value } })}>
                 <option value="iyzico">iyzico</option>
                 <option value="paytr">PayTR</option>
@@ -373,22 +425,14 @@ export default function Payments() {
               </label>
             </div>
             <div>
-              <label className="ps-check">
-                <input type="checkbox" checked={methods.transfer.enabled} onChange={(e) => toggleMethod("transfer", e.target.checked)} />
-                {methods.transfer.title}
-              </label>
               <label className="ps-lab">Havale ücreti (₺)</label>
               <input className="ps-input" type="number" value={methods.transfer.fee} onChange={(e) => setMethods({ ...methods, transfer: { ...methods.transfer, fee: Number(e.target.value) } })} />
-              <label className="ps-check" style={{ marginTop: 12 }}>
-                <input type="checkbox" checked={methods.cod.enabled} onChange={(e) => toggleMethod("cod", e.target.checked)} />
-                {methods.cod.title}
-              </label>
               <label className="ps-lab">Kapıda ücret (₺)</label>
               <input className="ps-input" type="number" value={methods.cod.fee} onChange={(e) => setMethods({ ...methods, cod: { ...methods.cod, fee: Number(e.target.value) } })} />
             </div>
           </div>
           <div className="ps-head-actions" style={{ marginTop: 14 }}>
-            <button type="button" className="ps-btn ps-btn-dark" disabled={busy} onClick={saveMethods}>Kaydet</button>
+            <button type="button" className="ps-btn ps-btn-dark" disabled={busy} onClick={() => saveMethods()}>Kaydet</button>
           </div>
         </article>
       )}
@@ -411,7 +455,7 @@ export default function Payments() {
             </div>
           </div>
           <div className="ps-head-actions" style={{ marginTop: 14 }}>
-            <button type="button" className="ps-btn ps-btn-dark" disabled={busy} onClick={saveMethods}>Kaydet</button>
+            <button type="button" className="ps-btn ps-btn-dark" disabled={busy} onClick={() => saveMethods()}>Kaydet</button>
           </div>
         </article>
       )}
@@ -434,7 +478,7 @@ export default function Payments() {
           <input className="ps-input" type="password" value={methods.cod.waToken || ""} onChange={(e) => setMethods({ ...methods, cod: { ...methods.cod, waToken: e.target.value } })} placeholder="Meta Cloud API token" autoComplete="new-password" />
           <p className="ps-sub">Kapıda ödemede 6 haneli onay kodu WhatsApp Cloud API ile gider. Token yoksa bildirimlerdeki SMS kullanılır.</p>
           <div className="ps-head-actions" style={{ marginTop: 14 }}>
-            <button type="button" className="ps-btn ps-btn-dark" disabled={busy} onClick={saveMethods}>Kaydet</button>
+            <button type="button" className="ps-btn ps-btn-dark" disabled={busy} onClick={() => saveMethods()}>Kaydet</button>
           </div>
         </article>
       )}
