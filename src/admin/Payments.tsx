@@ -165,7 +165,7 @@ export default function Payments() {
     const d = await r.json();
     setBusy(false);
     if (!r.ok) {
-      setMsg(ERR[d.error] || "İşlem başarısız");
+      setMsg(ERR[d.error] || d.error || "İşlem başarısız");
       return null;
     }
     if (d.providers || d.txs) apply(d);
