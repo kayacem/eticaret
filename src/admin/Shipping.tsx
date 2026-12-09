@@ -14,7 +14,7 @@ type Carrier = {
   prefix: string;
   ready?: boolean;
 };
-type Rates = { freeOver: number; defaultFee: number; perDesi: number; minDesi: number; defaultDesi: number; defaultKg: number };
+type Rates = { freeEnabled?: boolean; freeOver: number; defaultFee: number; perDesi: number; minDesi: number; defaultDesi: number; defaultKg: number };
 type Zone = { id: string; name: string; cities: string; extra: number; days: string; active: boolean };
 type Pack = { slug: string; name: string; sku: string; image: string; desi: number; weightKg: number };
 type Ship = {
@@ -75,7 +75,7 @@ const emptyCarriers = (): Record<string, Carrier> =>
 export default function Shipping() {
   const [tab, setTab] = useState<Tab>("carriers");
   const [carriers, setCarriers] = useState<Record<string, Carrier>>(emptyCarriers());
-  const [rates, setRates] = useState<Rates>({ freeOver: 499, defaultFee: 49, perDesi: 8, minDesi: 1, defaultDesi: 1, defaultKg: 0.25 });
+  const [rates, setRates] = useState<Rates>({ freeEnabled: true, freeOver: 499, defaultFee: 49, perDesi: 8, minDesi: 1, defaultDesi: 1, defaultKg: 0.25 });
   const [zones, setZones] = useState<Zone[]>([]);
   const [packs, setPacks] = useState<Pack[]>([]);
   const [ships, setShips] = useState<Ship[]>([]);
@@ -220,9 +220,25 @@ export default function Shipping() {
             <div>
               <label className="ps-lab">Sabit ücret (₺)</label>
               <input className="ps-input" type="number" value={rates.defaultFee} onChange={(e) => setRates({ ...rates, defaultFee: Number(e.target.value) })} />
-              <label className="ps-lab">Ücretsiz kargo sınırı (₺)</label>
-              <input className="ps-input" type="number" value={rates.freeOver} onChange={(e) => setRates({ ...rates, freeOver: Number(e.target.value) })} />
-              <p className="ps-sub">0 = ücretsiz kargo yok. Sepet bu tutara ulaşınca kargo 0 ₺.</p>
+              <p className="ps-sub">Her siparişte alınan kargo. Ücretsiz kargo açıksa eşik üstünde 0 ₺ olur.</p>
+              <div className="ps-coup-top" style={{ marginTop: 16 }}>
+                <strong>Ücretsiz kargo</strong>
+                <button
+                  type="button"
+                  className={"ps-switch" + (rates.freeEnabled !== false ? " is-on" : "")}
+                  aria-pressed={rates.freeEnabled !== false}
+                  onClick={() => setRates({ ...rates, freeEnabled: rates.freeEnabled === false })}
+                />
+              </div>
+              {rates.freeEnabled !== false ? (
+                <>
+                  <label className="ps-lab">Eşik (₺)</label>
+                  <input className="ps-input" type="number" value={rates.freeOver} onChange={(e) => setRates({ ...rates, freeOver: Number(e.target.value) })} />
+                  <p className="ps-sub">Sepet bu tutara ulaşınca kargo ücretsiz.</p>
+                </>
+              ) : (
+                <p className="ps-sub">Kapalı — sepet tutarı ne olursa olsun sabit ücret alınır.</p>
+              )}
             </div>
             <div>
               <label className="ps-lab">Desi başı ek (₺)</label>

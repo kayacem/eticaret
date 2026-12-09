@@ -88,12 +88,29 @@ function defaultZones() {
 
 function defaultRates() {
   return {
+    freeEnabled: true,
     freeOver: 499,
     defaultFee: 49,
     perDesi: 8,
     minDesi: 1,
     defaultDesi: 1,
     defaultKg: 0.25,
+  };
+}
+
+function normalizeRates(raw = {}) {
+  const d = defaultRates();
+  const freeOver = Math.max(0, money(raw.freeOver ?? d.freeOver));
+  const freeEnabled =
+    raw.freeEnabled === false ? false : raw.freeEnabled === true ? true : freeOver > 0;
+  return {
+    freeEnabled,
+    freeOver,
+    defaultFee: Math.max(0, money(raw.defaultFee ?? d.defaultFee)),
+    perDesi: Math.max(0, money(raw.perDesi ?? d.perDesi)),
+    minDesi: Math.max(0.1, num(raw.minDesi, d.minDesi)),
+    defaultDesi: Math.max(0.1, num(raw.defaultDesi, d.defaultDesi)),
+    defaultKg: Math.max(0.01, num(raw.defaultKg, d.defaultKg)),
   };
 }
 
@@ -232,13 +249,7 @@ export function loadShipping(root) {
   const raw = readFile(root) || defaultCfg();
   const cfg = defaultCfg();
   cfg.carriers = Object.fromEntries(CARRIERS.map((id) => [id, normalizeCarrier(id, raw.carriers?.[id])]));
-  cfg.rates = { ...defaultRates(), ...(raw.rates || {}) };
-  cfg.rates.freeOver = Math.max(0, money(cfg.rates.freeOver));
-  cfg.rates.defaultFee = Math.max(0, money(cfg.rates.defaultFee));
-  cfg.rates.perDesi = Math.max(0, money(cfg.rates.perDesi));
-  cfg.rates.minDesi = Math.max(0.1, num(cfg.rates.minDesi, 1));
-  cfg.rates.defaultDesi = Math.max(0.1, num(cfg.rates.defaultDesi, 1));
-  cfg.rates.defaultKg = Math.max(0.01, num(cfg.rates.defaultKg, 0.25));
+  cfg.rates = normalizeRates(raw.rates || {});
   cfg.zones = (raw.zones || defaultZones()).map(normalizeZone);
   cfg.packs = raw.packs && typeof raw.packs === "object" ? raw.packs : {};
   cfg.shipments = (raw.shipments || []).map(normalizeShip);
@@ -311,7 +322,8 @@ export function quoteShipping(root, { items = [], total = 0, city = "", freeShip
   if (desi > cfg.rates.minDesi) fee += (desi - cfg.rates.minDesi) * cfg.rates.perDesi;
   if (zone) fee += zone.extra;
   fee = money(fee);
-  const free = freeShip || (cfg.rates.freeOver > 0 && num(total) >= cfg.rates.freeOver);
+  const freeOn = cfg.rates.freeEnabled && cfg.rates.freeOver > 0;
+  const free = freeShip || (freeOn && num(total) >= cfg.rates.freeOver);
   if (free) fee = 0;
   return {
     fee,
@@ -319,8 +331,9 @@ export function quoteShipping(root, { items = [], total = 0, city = "", freeShip
     desi,
     weight,
     zone: zone ? { id: zone.id, name: zone.name, days: zone.days, extra: zone.extra } : null,
-    freeOver: cfg.rates.freeOver,
+    freeOver: freeOn ? cfg.rates.freeOver : 0,
     defaultFee: cfg.rates.defaultFee,
+    freeEnabled: !!cfg.rates.freeEnabled,
   };
 }
 
@@ -379,7 +392,8 @@ export function viewShipping(root) {
 export function publicShipping(root) {
   const cfg = loadShipping(root);
   return {
-    freeOver: cfg.rates.freeOver,
+    freeEnabled: !!cfg.rates.freeEnabled,
+    freeOver: cfg.rates.freeEnabled ? cfg.rates.freeOver : 0,
     defaultFee: cfg.rates.defaultFee,
     carriers: CARRIERS.filter((id) => cfg.carriers[id].enabled).map((id) => ({
       id,
@@ -410,14 +424,7 @@ export function saveCarriers(root, body) {
 export function saveRates(root, body) {
   const cfg = loadShipping(root);
   const r = body?.rates || body || {};
-  cfg.rates = {
-    freeOver: Math.max(0, money(r.freeOver ?? cfg.rates.freeOver)),
-    defaultFee: Math.max(0, money(r.defaultFee ?? cfg.rates.defaultFee)),
-    perDesi: Math.max(0, money(r.perDesi ?? cfg.rates.perDesi)),
-    minDesi: Math.max(0.1, num(r.minDesi, cfg.rates.minDesi)),
-    defaultDesi: Math.max(0.1, num(r.defaultDesi, cfg.rates.defaultDesi)),
-    defaultKg: Math.max(0.01, num(r.defaultKg, cfg.rates.defaultKg)),
-  };
+  cfg.rates = normalizeRates({ ...cfg.rates, ...r });
   saveShipping(root, cfg);
   return viewShipping(root);
 }
