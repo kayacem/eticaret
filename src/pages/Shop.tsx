@@ -12,10 +12,6 @@ export default function Shop() {
   const { shop, menuCats, products, catByUrl, catById } = useCatalog();
   const cat = catUrl ? catByUrl(catUrl) : q ? catById(q) || catByUrl(q) : undefined;
 
-  if (!catUrl && q && cat) {
-    return <Navigate to={`/magaza/${cat.seoUrl || cat.id}`} replace />;
-  }
-
   const list = useMemo(() => {
     if (!cat) return shop;
     return shop.filter((p) => {
@@ -26,6 +22,10 @@ export default function Shop() {
       return p.kind === cat.id;
     });
   }, [cat, shop, products]);
+
+  if (!catUrl && q && cat) {
+    return <Navigate to={`/magaza/${cat.seoUrl || cat.id}`} replace />;
+  }
 
   return (
     <div className="px-5 md:px-8 py-10">
