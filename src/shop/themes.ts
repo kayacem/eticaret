@@ -19,7 +19,7 @@ export const THEMES: ThemeTokens[] = [
   {
     id: "sage-earth",
     name: "Bio Intense",
-    hint: "Mevcut vitrin — adaçayı, toprak, üstü açık hero",
+    hint: "Mevcut vitrin",
     layout: "full",
     home: "biointense",
     header: "classic",
@@ -32,8 +32,8 @@ export const THEMES: ThemeTokens[] = [
   },
   {
     id: "hearth",
-    name: "Ev & Mutfak",
-    hint: "Sıcak krem, yuvarlak vitrin, ürün kartı ve ilham yazıları",
+    name: "Home & Kitchen",
+    hint: "Home & Kitchen Finds",
     layout: "full",
     home: "hearth",
     header: "cta",
@@ -60,7 +60,7 @@ export const THEMES: ThemeTokens[] = [
   {
     id: "lumen",
     name: "Lumen",
-    hint: "Editöryal dergi, koleksiyon daireleri, hikâye kartları",
+    hint: "Lumen Marketplace",
     layout: "full",
     home: "lumen",
     header: "editorial",
@@ -87,7 +87,7 @@ export const THEMES: ThemeTokens[] = [
   {
     id: "simply",
     name: "Simply",
-    hint: "Dev başlık, sage zemin, koleksiyon şeritleri",
+    hint: "Simply Furniture",
     layout: "full",
     home: "simply",
     header: "mark",
@@ -113,8 +113,8 @@ export const THEMES: ThemeTokens[] = [
   },
   {
     id: "velvet",
-    name: "Velvet",
-    hint: "Gül pembe güzellik, daire kategoriler, sepete ekle",
+    name: "Velvetique",
+    hint: "Velvetique Beauty",
     layout: "full",
     home: "velvet",
     header: "classic",
@@ -140,8 +140,8 @@ export const THEMES: ThemeTokens[] = [
   },
   {
     id: "market",
-    name: "Market",
-    hint: "Arama çubuğu, kategori şeridi, popüler ürünler",
+    name: "ShopEase",
+    hint: "ShopEase",
     layout: "full",
     home: "market",
     header: "search",

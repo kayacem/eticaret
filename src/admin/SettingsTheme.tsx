@@ -2,6 +2,21 @@ import { useEffect, useState } from "react";
 import { DEFAULT_CONFIG, DEFAULT_SHOP } from "../shop/defaults";
 import { PICKER_THEMES, themeById } from "../shop/themes";
 import type { ShopConfig } from "../shop/types";
+import bioPreview from "./previews/biointense.jpg";
+import hearthPreview from "./previews/hearth.jpg";
+import lumenPreview from "./previews/lumen.jpg";
+import marketPreview from "./previews/market.jpg";
+import simplyPreview from "./previews/simply.jpg";
+import velvetPreview from "./previews/velvet.jpg";
+
+const PREVIEWS: Record<string, string> = {
+  "sage-earth": bioPreview,
+  hearth: hearthPreview,
+  lumen: lumenPreview,
+  simply: simplyPreview,
+  velvet: velvetPreview,
+  market: marketPreview,
+};
 
 function colorsFromTheme(id: string) {
   const v = themeById(id).vars;
@@ -13,28 +28,6 @@ function colorsFromTheme(id: string) {
     paper: v["--color-paper"],
     ink: v["--color-ink"],
   };
-}
-
-function Mini({ id }: { id: string }) {
-  return (
-    <div className={`th-mini th-mini--${id}`} aria-hidden>
-      <i className="th-mini-bar" />
-      <div className="th-mini-hero">
-        <div className="th-mini-copy">
-          <b />
-          <b />
-          <em />
-        </div>
-        <span className="th-mini-pic" />
-      </div>
-      <div className="th-mini-row">
-        <span />
-        <span />
-        <span />
-        <span />
-      </div>
-    </div>
-  );
 }
 
 export default function SettingsTheme() {
@@ -95,7 +88,7 @@ export default function SettingsTheme() {
       <div className="ps-head" style={{ marginBottom: 8 }}>
         <div>
           <h2>Site temaları</h2>
-          <p className="ps-sub">Birini seçin, Değiştir’e basın. Vitrin o tasarıma geçer. Renkler Ayarlar → Sistem’den ince ayarlanır.</p>
+          <p className="ps-sub">Görseldeki temayı seçip Değiştir’e basın. Vitrin o tasarıma geçer.</p>
         </div>
         <button type="button" disabled={busy || cfg.theme === saved} onClick={save} className="ps-btn ps-btn-dark">
           {busy ? "Değiştiriliyor…" : "Değiştir"}
@@ -110,17 +103,16 @@ export default function SettingsTheme() {
             onClick={() => setCfg((x) => ({ ...x, theme: t.id }))}
             className={"ps-theme" + (cfg.theme === t.id ? " is-on" : "")}
           >
-            <Mini id={t.id} />
-            <div className="ps-swatches" style={{ marginTop: 10 }}>
-              {["--color-forest", "--color-sage", "--color-clay", "--color-cream"].map((k) => (
-                <span key={k} style={{ background: t.vars[k] }} />
-              ))}
-            </div>
-            <div style={{ display: "flex", justifyContent: "space-between", gap: 8, alignItems: "baseline" }}>
-              <div>{t.name}</div>
-              {saved === t.id && <span className="ps-pill ps-pill-ok">Aktif</span>}
-            </div>
-            <div className="ps-sub">{t.hint}</div>
+            <span className="ps-theme-shot">
+              <img src={PREVIEWS[t.id]} alt={t.name} />
+            </span>
+            <span className="ps-theme-meta">
+              <span>
+                <strong>{t.name}</strong>
+                {t.hint ? <small>{t.hint}</small> : null}
+              </span>
+              {saved === t.id && <em className="ps-pill ps-pill-ok">Aktif</em>}
+            </span>
           </button>
         ))}
       </div>
