@@ -139,6 +139,7 @@ import {
   publicCms,
   saveCms,
 } from "./cms.mjs";
+import { setupAlerts } from "./setup.mjs";
 import {
   createLabel,
   ensureShipping,
@@ -384,6 +385,7 @@ function isAuthed(req) {
 }
 
 function allowedApi(user, path, method) {
+  if (path === "/api/setup") return true;
   if (path.startsWith("/api/me/")) return true;
   if (path.startsWith("/api/users")) return isAdmin(user);
   if (path === "/api/config") return canPage(user, "settings");
@@ -1079,6 +1081,10 @@ const server = http.createServer(async (req, res) => {
     if (remind && req.method === "POST") {
       const out = await remindCart(ROOT, decodeURIComponent(remind[1]));
       return json(res, out.error ? 400 : 200, out);
+    }
+
+    if (req.method === "GET" && url.pathname === "/api/setup") {
+      return json(res, 200, setupAlerts(ROOT));
     }
 
     if (req.method === "GET" && url.pathname === "/api/dashboard") {

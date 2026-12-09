@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import type { Cms, CmsBanner, CmsPost, CmsSlide } from "../cms/types";
 import { EMPTY_CMS } from "../cms/types";
 import { useCms } from "../cms/CmsProvider";
+import { pingSetup } from "./setup";
 
 type Tab = "banners" | "slider" | "home" | "blog" | "about" | "contact" | "faq" | "legal" | "menu" | "footer";
 
@@ -74,6 +75,7 @@ export default function Cms() {
     }
     setCms({ ...EMPTY_CMS, ...d });
     store.reload();
+    pingSetup();
     setMsg("Kaydedildi.");
   }
 

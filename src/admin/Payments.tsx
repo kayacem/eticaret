@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { num, tl, when } from "./format";
+import { pingSetup } from "./setup";
 
 type Provider = {
   id: string;
@@ -181,6 +182,7 @@ export default function Payments() {
     }
     if (d.providers || d.txs) apply(d);
     else load();
+    pingSetup();
     return d;
   }
 

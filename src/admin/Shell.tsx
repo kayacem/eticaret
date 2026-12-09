@@ -1,4 +1,4 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import {
   LayoutDashboard,
@@ -23,10 +23,12 @@ import {
   Shield,
   Settings,
   ChevronDown,
+  CircleAlert,
 } from "lucide-react";
 import { useShop } from "../shop/ShopProvider";
 import { roleLabel, useAuth } from "./auth";
 import { NotifyBell } from "./Notify";
+import { EMPTY_ALERTS, SETUP_NAV, type SetupAlerts } from "./setup";
 
 const NAV: { to: string; label: string; icon: typeof LayoutDashboard; page: string; end?: boolean; admin?: boolean }[] = [
   { to: "/ps-admin", label: "Dashboard", icon: LayoutDashboard, page: "home", end: true },
@@ -66,7 +68,24 @@ export default function Shell({ onLogout, children }: { onLogout: () => void; ch
   const inSettings = loc.pathname.startsWith("/ps-admin/ayarlar");
   const [setOpen, setSetOpen] = useState(false);
   const [posaBusy, setPosaBusy] = useState(false);
+  const [alerts, setAlerts] = useState<SetupAlerts>(EMPTY_ALERTS);
   const initial = (user?.name || brand.name || "A").trim().charAt(0).toUpperCase();
+
+  useEffect(() => {
+    function load() {
+      fetch("/api/setup", { credentials: "include" })
+        .then((r) => r.json())
+        .then((d) => setAlerts({ ...EMPTY_ALERTS, ...d }))
+        .catch(() => {});
+    }
+    load();
+    window.addEventListener("ps-setup", load);
+    window.addEventListener("focus", load);
+    return () => {
+      window.removeEventListener("ps-setup", load);
+      window.removeEventListener("focus", load);
+    };
+  }, [loc.pathname]);
 
   async function openPosa() {
     if (posaBusy) return;
@@ -134,6 +153,11 @@ export default function Shell({ onLogout, children }: { onLogout: () => void; ch
               <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => "ps-nav-a" + (isActive ? " is-on" : "")}>
                 <n.icon size={16} strokeWidth={1.8} />
                 {n.label}
+                {SETUP_NAV[n.to] && alerts[SETUP_NAV[n.to]] ? (
+                  <span className="ps-nav-warn" title={alerts[SETUP_NAV[n.to]]} aria-label={alerts[SETUP_NAV[n.to]]}>
+                    <CircleAlert size={15} strokeWidth={2.4} />
+                  </span>
+                ) : null}
               </NavLink>
             ),
           )}

@@ -5,6 +5,7 @@ import { useCms } from "../cms/CmsProvider";
 import { DEFAULT_SHOP } from "../shop/defaults";
 import type { ShopSettings } from "../shop/types";
 import { LEGAL_DOCS, ensureLegalFooter, legalBodies, phoneToWa, type LegalFirm, type LegalKey } from "./legalTemplates";
+import { pingSetup } from "./setup";
 
 type Firm = {
   unvan: string;
@@ -165,6 +166,7 @@ export default function LegalPages() {
     }
     setCms(mergeCms(d));
     store.reload();
+    pingSetup();
     setMsg(ok);
   }
 
