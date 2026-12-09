@@ -143,7 +143,7 @@ export function patchOrder(root, id, patch, by = "Yönetici") {
       name: String(patch.invoice.name ?? prev.invoice.name).slice(0, 120),
       type: patch.invoice.type === "kurumsal" ? "kurumsal" : "bireysel",
       taxNo: String(patch.invoice.taxNo ?? prev.invoice.taxNo).replace(/\D/g, "").slice(0, 11),
-      taxOffice: String(patch.invoice.taxOffice ?? prev.invoice.taxOffice || "").slice(0, 80),
+      taxOffice: String(patch.invoice.taxOffice ?? prev.invoice?.taxOffice ?? "").slice(0, 80),
       address: String(patch.invoice.address ?? prev.invoice.address).slice(0, 160),
     };
     hist.push({ at, action: "invoice", by });
