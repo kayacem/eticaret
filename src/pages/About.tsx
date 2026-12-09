@@ -1,4 +1,5 @@
 import { Compass, Eye, PawPrint } from "lucide-react";
+import Breadcrumb from "../components/Breadcrumb";
 import { useCms } from "../cms/CmsProvider";
 
 function paras(s: string) {
@@ -18,6 +19,7 @@ export default function About() {
       <section className="px-5 md:px-8 py-12 md:py-16">
         <div className="grid md:grid-cols-2 gap-10 items-center max-w-6xl mx-auto">
           <div>
+            <Breadcrumb items={[{ to: "/", label: "Ana sayfa" }, { label: a.title || "Kurumsal" }]} />
             {a.kicker && <p className="text-[11px] tracking-[0.22em] uppercase text-sage mb-3">{a.kicker}</p>}
             <h1 className="font-display text-4xl md:text-6xl uppercase">{a.title || "Hakkımızda"}</h1>
             <div className="mt-6 space-y-4 text-mute leading-relaxed">

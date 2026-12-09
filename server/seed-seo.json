@@ -1,13 +1,13 @@
 {
   "title": "{page} | BIO INTENSE",
-  "description": "Bio İntense — doğal uçucu ve soğuk sıkım sabit yağlar. Gül, lavanta, argan, jojoba. Bursa, 1975’ten.",
+  "description": "1975’ten Bursa’da üretilen saf uçucu ve soğuk sıkım sabit yağlar. Gül, lavanta, argan, jojoba. 499 ₺ üzeri kargo ücretsiz.",
   "ogImage": "/images/gul-yagi.jpeg",
   "canonical": "https://www.biointense.com.tr",
   "index": true,
   "gsc": "",
   "gscFile": "",
   "gscFileBody": "",
-  "robots": "User-agent: *\nAllow: /\nDisallow: /ps-admin\nDisallow: /sepet\nDisallow: /api/\n\nSitemap: {sitemap}\n",
+  "robots": "User-agent: *\nAllow: /\nDisallow: /ps-admin\nDisallow: /sepet\nDisallow: /favoriler\nDisallow: /siparis-takip\nDisallow: /api/\n\nUser-agent: Googlebot\nAllow: /\nDisallow: /ps-admin\nDisallow: /sepet\nDisallow: /favoriler\nDisallow: /siparis-takip\nDisallow: /api/\n\nSitemap: {sitemap}\n",
   "include": {
     "products": true,
     "categories": true,
@@ -18,85 +18,85 @@
     {
       "id": "home",
       "path": "/",
-      "title": "Doğal uçucu ve sabit yağlar",
-      "description": "Saf uçucu ve soğuk sıkım sabit yağlar. Gül, lavanta, argan, jojoba.",
+      "title": "Saf uçucu ve soğuk sıkım sabit yağlar | BIO INTENSE",
+      "description": "1975’ten Bursa’da üretilen saf uçucu ve soğuk sıkım sabit yağlar. Gül, lavanta, argan, jojoba. 499 ₺ üzeri kargo ücretsiz.",
       "ogImage": ""
     },
     {
       "id": "shop",
       "path": "/magaza",
-      "title": "Mağaza",
-      "description": "Tüm doğal yağlar — uçucu, sabit ve bakım karışımları.",
+      "title": "Doğal yağ mağazası — uçucu ve sabit yağlar",
+      "description": "Uçucu yağ, soğuk sıkım sabit yağ ve bakım karışımları. Gül, lavanta, argan, jojoba ve daha fazlası. BIO INTENSE mağazası.",
       "ogImage": ""
     },
     {
       "id": "about",
       "path": "/kurumsal",
-      "title": "Kurumsal",
-      "description": "Bio İntense hikâyesi, misyon ve üretim.",
+      "title": "Hakkımızda — Bursa’da 1975’ten beri",
+      "description": "BIO INTENSE hikâyesi: Bursa’da 1975’ten beri saf uçucu ve soğuk sıkım sabit yağ üretimi, misyon ve kalite anlayışı.",
       "ogImage": ""
     },
     {
       "id": "contact",
       "path": "/iletisim",
-      "title": "İletişim",
-      "description": "Sipariş ve ürün soruları için bize yazın.",
+      "title": "İletişim — Osmangazi / Bursa",
+      "description": "BIO INTENSE iletişim: Küplüpınar Mah. Özsoy Sk. No: 6/1 Osmangazi/Bursa. 0507 006 92 11 · info@biointense.com.tr",
       "ogImage": ""
     },
     {
       "id": "blog",
       "path": "/blog",
-      "title": "Blog",
-      "description": "Bakım notları, yağ kullanım rehberleri.",
+      "title": "Yağ bakım notları ve kullanım rehberleri",
+      "description": "Uçucu ve sabit yağ kullanımı, cilt bakımı ve aromaterapi notları. BIO INTENSE blog.",
       "ogImage": ""
     },
     {
       "id": "faq",
       "path": "/sss",
-      "title": "Sıkça sorulan sorular",
-      "description": "Sipariş, kargo ve ürün kullanımı hakkında SSS.",
+      "title": "Sıkça sorulan sorular — kargo, iade, kullanım",
+      "description": "Kargo süresi, ücretsiz kargo eşiği, 14 gün iade ve yağ kullanımı hakkında sık sorulan sorular.",
       "ogImage": ""
     },
     {
       "id": "terms",
       "path": "/kullanim-kosullari",
       "title": "Kullanım koşulları",
-      "description": "Site kullanım koşulları.",
+      "description": "BIO INTENSE internet sitesi kullanım koşulları, sipariş ve yasal çerçeve.",
       "ogImage": ""
     },
     {
       "id": "privacy",
       "path": "/gizlilik",
-      "title": "Gizlilik",
-      "description": "Gizlilik politikası.",
+      "title": "Gizlilik politikası",
+      "description": "Kişisel verilerin işlenmesi, PayTR ödemesi ve gizlilik politikası.",
       "ogImage": ""
     },
     {
       "id": "kvkk",
       "path": "/kvkk",
-      "title": "KVKK",
-      "description": "Kişisel verilerin korunması aydınlatma metni.",
+      "title": "KVKK aydınlatma metni",
+      "description": "6698 sayılı KVKK kapsamında BIO INTENSE aydınlatma metni. Veri sorumlusu, amaç ve haklarınız.",
       "ogImage": ""
     },
     {
       "id": "distance",
       "path": "/mesafeli-satis",
       "title": "Mesafeli satış sözleşmesi",
-      "description": "Bio Intense mesafeli satış sözleşmesi.",
+      "description": "BIO INTENSE mesafeli satış sözleşmesi. Teslimat, cayma hakkı ve tüketici hakları.",
       "ogImage": ""
     },
     {
       "id": "shipping",
       "path": "/teslimat",
       "title": "Teslimat ve kargo",
-      "description": "Kargo süreleri ve teslimat koşulları.",
+      "description": "Kargo süreleri, ücretsiz kargo eşiği ve teslimat koşulları. Türkiye geneli gönderim.",
       "ogImage": ""
     },
     {
       "id": "returns",
       "path": "/iade-iptal",
-      "title": "İptal ve iade",
-      "description": "14 gün cayma hakkı, iptal ve iade koşulları.",
+      "title": "İptal ve iade koşulları",
+      "description": "14 gün cayma hakkı, iptal ve iade koşulları. Hijyen istisnası ve süreç.",
       "ogImage": ""
     }
   ],

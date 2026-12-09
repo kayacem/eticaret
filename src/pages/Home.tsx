@@ -75,13 +75,13 @@ export default function Home() {
             <div className="relative min-h-[340px] md:min-h-[420px]">
               <img
                 src={h.image || "/images/masaj-gorsel.jpg"}
-                alt=""
+                alt={h.title ? h.title.replace(/\n/g, " ") : "BIO INTENSE doğal yağlar"}
                 className="absolute inset-0 w-full h-full object-cover rounded-[1.4rem]"
               />
               {(h.badgeTitle || h.badgeImage) && (
                 <div className="absolute top-4 right-4 bg-paper rounded-2xl p-3 shadow-lg w-[210px] hidden sm:block">
                   <div className="flex gap-3 items-center">
-                    <img src={h.badgeImage || "/images/gul-yagi.jpeg"} alt="" className="w-12 h-12 rounded-xl object-cover" />
+                    <img src={h.badgeImage || "/images/gul-yagi.jpeg"} alt={h.badgeTitle || "Sezon ürünü"} className="w-12 h-12 rounded-xl object-cover" />
                     <div>
                       <div className="text-[11px] text-mute">Sezon</div>
                       <div className="font-medium text-sm text-forest">{h.badgeTitle}</div>
@@ -152,7 +152,7 @@ export default function Home() {
       {sec.slider && feat && (
         <section className="px-5 md:px-8 pb-4">
           <div className="relative rounded-[1.6rem] overflow-hidden min-h-[320px] md:min-h-[380px]">
-            <img src={feat.image} alt="" className="absolute inset-0 w-full h-full object-cover" />
+            <img src={feat.image} alt={feat.title || "BIO INTENSE koleksiyon"} className="absolute inset-0 w-full h-full object-cover" />
             <div className="absolute inset-0 bg-gradient-to-r from-forest/80 via-forest/40 to-transparent" />
             <div className="relative p-8 md:p-12 text-cream max-w-lg min-h-[320px] md:min-h-[380px] flex flex-col justify-center">
               <p className="text-[11px] tracking-[0.22em] uppercase text-sand">{feat.kicker}</p>

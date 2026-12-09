@@ -1,4 +1,5 @@
 import { useState } from "react";
+import Breadcrumb from "../components/Breadcrumb";
 import { useCms } from "../cms/CmsProvider";
 
 export default function Faq() {
@@ -6,6 +7,7 @@ export default function Faq() {
   const [open, setOpen] = useState(0);
   return (
     <div className="px-5 md:px-8 py-14 max-w-2xl mx-auto">
+      <Breadcrumb items={[{ to: "/", label: "Ana sayfa" }, { label: "SSS" }]} />
       <p className="text-[11px] tracking-[0.2em] uppercase text-sage">Yardım</p>
       <h1 className="font-display text-4xl uppercase mt-2">Sık sorulan sorular</h1>
       <div className="mt-10 space-y-3">

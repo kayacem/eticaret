@@ -42,7 +42,7 @@ export default function Header() {
           </button>
           <Link to="/" className="flex items-center gap-2.5 shrink-0">
             {shop.logo ? (
-              <img src={shop.logo} alt="" className="h-9 w-auto max-w-[140px] object-contain" />
+              <img src={shop.logo} alt={brand.name} className="h-9 w-auto max-w-[140px] object-contain" />
             ) : (
             <span className="w-9 h-9 rounded-xl bg-forest text-cream grid place-items-center">
               <Leaf size={18} />

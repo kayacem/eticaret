@@ -5,6 +5,7 @@ import { useCart } from "../cart";
 import { useCatalog } from "../catalog/CatalogProvider";
 import { KIND_LABEL, money, sellPrice } from "../catalog/types";
 import ProductReviews from "../components/ProductReviews";
+import Breadcrumb from "../components/Breadcrumb";
 import RelatedProducts from "../components/RelatedProducts";
 import Stars from "../components/Stars";
 import { useFav } from "../fav";
@@ -59,13 +60,13 @@ export default function Product() {
     <div className="px-5 md:px-8 py-10 grid md:grid-cols-2 gap-10">
       <div>
         <div className="rounded-[2rem] overflow-hidden bg-foam aspect-square">
-          {images[img] && <img src={images[img]} alt={p.name} className="w-full h-full object-cover" />}
+          {images[img] && <img src={images[img]} alt={`${p.name} ürün görseli`} className="w-full h-full object-cover" />}
         </div>
         {images.length > 1 && (
           <div className="flex gap-2 mt-3">
             {images.map((src, i) => (
               <button key={src + i} type="button" className={`w-16 h-16 rounded-xl overflow-hidden border ${i === img ? "border-forest" : "border-sand"}`} onClick={() => setImg(i)}>
-                <img src={src} alt="" className="w-full h-full object-cover" />
+                <img src={src} alt={`${p.name} ${i + 1}`} className="w-full h-full object-cover" />
               </button>
             ))}
           </div>
@@ -75,17 +76,14 @@ export default function Product() {
         )}
       </div>
       <div className="flex flex-col justify-center">
-        <nav className="text-[11px] tracking-[0.12em] uppercase text-mute mb-4">
-          <Link to="/magaza">Mağaza</Link>
-          {cat?.seoUrl && (
-            <>
-              <span> / </span>
-              <Link to={`/magaza/${cat.seoUrl}`}>{cat.title}</Link>
-            </>
-          )}
-          <span> / </span>
-          <span className="text-forest">{p.name}</span>
-        </nav>
+        <Breadcrumb
+          items={[
+            { to: "/", label: "Ana sayfa" },
+            { to: "/magaza", label: "Mağaza" },
+            ...(cat?.seoUrl ? [{ to: `/magaza/${cat.seoUrl}`, label: cat.title }] : []),
+            { label: p.name },
+          ]}
+        />
         <p className="text-[11px] tracking-[0.2em] uppercase text-sage">
           {cat?.title || KIND_LABEL[p.kind] || p.kind}
           {p.volume ? ` · ${p.volume}` : ""}

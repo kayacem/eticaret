@@ -1,5 +1,6 @@
 import { useMemo } from "react";
 import { Link, Navigate, useNavigate, useParams, useSearchParams } from "react-router-dom";
+import Breadcrumb from "../components/Breadcrumb";
 import ProductCard from "../components/ProductCard";
 import { useCatalog } from "../catalog/CatalogProvider";
 
@@ -28,6 +29,13 @@ export default function Shop() {
 
   return (
     <div className="px-5 md:px-8 py-10">
+      <Breadcrumb
+        items={
+          cat
+            ? [{ to: "/", label: "Ana sayfa" }, { to: "/magaza", label: "Mağaza" }, { label: cat.title }]
+            : [{ to: "/", label: "Ana sayfa" }, { label: "Mağaza" }]
+        }
+      />
       <p className="text-[11px] tracking-[0.2em] uppercase text-sage">Mağaza</p>
       <h1 className="font-display text-4xl md:text-5xl mt-1 uppercase">{cat?.title || "Tüm yağlar"}</h1>
       {cat?.seoDesc || cat?.description ? (

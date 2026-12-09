@@ -26,6 +26,7 @@ import {
   loadSeo,
   originOf,
   publicSeo,
+  resolveMeta,
   robotsTxt,
   saveSeo,
   shareHtml,
@@ -627,6 +628,11 @@ const server = http.createServer(async (req, res) => {
 
     if (req.method === "GET" && url.pathname === "/api/seo") {
       return json(res, 200, publicSeo(ROOT));
+    }
+    if (req.method === "GET" && url.pathname === "/api/seo/meta") {
+      const origin = originOf(req, loadSeo(ROOT));
+      const pathname = String(url.searchParams.get("path") || "/");
+      return json(res, 200, resolveMeta(ROOT, pathname, origin));
     }
     if (req.method === "GET" && (url.pathname === "/api/seo/sitemap.xml" || url.pathname === "/sitemap.xml")) {
       const origin = originOf(req, loadSeo(ROOT));

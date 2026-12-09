@@ -9,7 +9,8 @@
       "menu": true,
       "sort": 1,
       "seoUrl": "ucucu-yaglar",
-      "seoDesc": "Saf uçucu yağlar"
+      "seoTitle": "Saf uçucu yağlar — gül, lavanta, çay ağacı",
+      "seoDesc": "Saf distile uçucu yağlar. Gül, lavanta, çay ağacı, nane, biberiye. Aromaterapi ve bakım için; seyrelterek kullanın."
     },
     {
       "id": "sabit",
@@ -20,7 +21,8 @@
       "menu": true,
       "sort": 2,
       "seoUrl": "sabit-yaglar",
-      "seoDesc": "Soğuk sıkım sabit yağlar"
+      "seoTitle": "Soğuk sıkım sabit yağlar — jojoba, argan, badem",
+      "seoDesc": "Soğuk sıkım jojoba, argan, avokado, badem ve kuşburnu yağları. Cilt ve saç bakımı için taşıyıcı yağlar."
     },
     {
       "id": "cilt",
@@ -31,7 +33,8 @@
       "menu": true,
       "sort": 3,
       "seoUrl": "cilt-bakimi",
-      "seoDesc": "Cilt bakımı yağları"
+      "seoTitle": "Cilt bakımı yağları — yüz ve vücut",
+      "seoDesc": "Yüz ve vücut için doğal yağlar. Nem, parlaklık ve günlük bakım. Hassas ciltte yama testi önerilir."
     },
     {
       "id": "sac",
@@ -42,7 +45,8 @@
       "menu": true,
       "sort": 4,
       "seoUrl": "sac-bakimi",
-      "seoDesc": "Saç bakımı yağları"
+      "seoTitle": "Saç bakım yağları — uç ve dip bakımı",
+      "seoDesc": "Saç uçları, kabarma ve saç derisi masajı için doğal yağlar. Argan, hint yağı ve saç bakım karışımı."
     },
     {
       "id": "masaj",
@@ -53,7 +57,8 @@
       "menu": true,
       "sort": 5,
       "seoUrl": "masaj",
-      "seoDesc": "Masaj yağları"
+      "seoTitle": "Masaj yağları — kaygan ve rahatlatıcı",
+      "seoDesc": "Vücut masajı ve duş sonrası nem için kaygan, rahatlatıcı yağlar. BIO INTENSE masaj koleksiyonu."
     },
     {
       "id": "karisim",
@@ -64,7 +69,8 @@
       "menu": true,
       "sort": 6,
       "seoUrl": "karisimlar",
-      "seoDesc": "Bakım karışımları"
+      "seoTitle": "Hazır bakım karışımları",
+      "seoDesc": "Hazır bakım harmanları: saç bakımı, selülit karşıtı ve özel karışımlar. Kullanıma hazır."
     }
   ],
   "products": [

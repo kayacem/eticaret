@@ -1,3 +1,4 @@
+import Breadcrumb from "../components/Breadcrumb";
 import { useCms } from "../cms/CmsProvider";
 import { useShop } from "../shop/ShopProvider";
 
@@ -12,6 +13,7 @@ export default function Contact() {
   const inv = shop.invoice;
   return (
     <div className="px-5 md:px-8 py-14 max-w-xl">
+      <Breadcrumb items={[{ to: "/", label: "Ana sayfa" }, { label: c.title || "İletişim" }]} />
       <p className="text-[11px] tracking-[0.2em] uppercase text-sage">{c.kicker || "İletişim"}</p>
       <h1 className="font-display text-4xl uppercase mt-2">{c.title || "Bize yazın"}</h1>
       {c.text && <p className="mt-6 text-mute leading-relaxed whitespace-pre-line">{c.text}</p>}
