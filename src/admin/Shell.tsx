@@ -24,6 +24,8 @@ import {
   Settings,
   ChevronDown,
   CircleAlert,
+  Menu,
+  X,
 } from "lucide-react";
 import { useShop } from "../shop/ShopProvider";
 import { roleLabel, useAuth } from "./auth";
@@ -67,6 +69,7 @@ export default function Shell({ onLogout, children }: { onLogout: () => void; ch
   const loc = useLocation();
   const inSettings = loc.pathname.startsWith("/ps-admin/ayarlar");
   const [setOpen, setSetOpen] = useState(false);
+  const [navOpen, setNavOpen] = useState(false);
   const [alerts, setAlerts] = useState<SetupAlerts>(EMPTY_ALERTS);
   const initial = (user?.name || brand.name || "A").trim().charAt(0).toUpperCase();
 
@@ -86,20 +89,71 @@ export default function Shell({ onLogout, children }: { onLogout: () => void; ch
     };
   }, [loc.pathname]);
 
+  useEffect(() => {
+    setNavOpen(false);
+  }, [loc.pathname]);
+
+  useEffect(() => {
+    function onResize() {
+      if (window.innerWidth > 860) setNavOpen(false);
+    }
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
+  }, []);
+
+  useEffect(() => {
+    document.documentElement.classList.toggle("ps-nav-lock", navOpen);
+    function onKey(e: KeyboardEvent) {
+      if (e.key === "Escape") setNavOpen(false);
+    }
+    if (navOpen) window.addEventListener("keydown", onKey);
+    return () => {
+      document.documentElement.classList.remove("ps-nav-lock");
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [navOpen]);
+
+  function BrandLink() {
+    return (
+      <Link to="/ps-admin" className="ps-brand" title="Dashboard" onClick={() => setNavOpen(false)}>
+        {shop.logo ? (
+          <img src={shop.logo} alt="" className="ps-logo-img" />
+        ) : (
+          <span className="ps-logo">{(brand.name || "A").trim().charAt(0).toUpperCase()}</span>
+        )}
+        <span className="ps-brand-text">
+          <span className="ps-brand-kicker">Yönetim paneli</span>
+          <span className="ps-brand-name">{brand.name}</span>
+        </span>
+      </Link>
+    );
+  }
+
   return (
     <>
-      <aside className="ps-side">
-        <Link to="/ps-admin" className="ps-brand" title="Dashboard">
-          {shop.logo ? (
-            <img src={shop.logo} alt="" className="ps-logo-img" />
-          ) : (
-            <span className="ps-logo">{(brand.name || "A").trim().charAt(0).toUpperCase()}</span>
-          )}
-          <span className="ps-brand-text">
-            <span className="ps-brand-kicker">Yönetim paneli</span>
-            <span className="ps-brand-name">{brand.name}</span>
-          </span>
-        </Link>
+      <header className="ps-topbar">
+        <button
+          type="button"
+          className="ps-burger"
+          aria-label={navOpen ? "Menüyü kapat" : "Menüyü aç"}
+          aria-expanded={navOpen}
+          onClick={() => setNavOpen((v) => !v)}
+        >
+          {navOpen ? <X size={20} strokeWidth={2} /> : <Menu size={20} strokeWidth={2} />}
+        </button>
+        <BrandLink />
+        <div className="ps-topbar-right">
+          <NotifyBell />
+        </div>
+      </header>
+      {navOpen && <button type="button" className="ps-scrim" aria-label="Menüyü kapat" onClick={() => setNavOpen(false)} />}
+      <aside className={"ps-side" + (navOpen ? " is-open" : "")}>
+        <div className="ps-side-head">
+          <BrandLink />
+          <button type="button" className="ps-side-close" aria-label="Menüyü kapat" onClick={() => setNavOpen(false)}>
+            <X size={18} strokeWidth={2} />
+          </button>
+        </div>
         <nav className="ps-nav">
           {NAV.filter((n) => (n.admin ? isAdmin : can(n.page))).map((n) =>
             n.to === "/ps-admin/ayarlar" ? (
