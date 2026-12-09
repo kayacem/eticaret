@@ -308,11 +308,11 @@ export default function Payments() {
                   )}
                   {id === "paytr" && (
                     <>
-                      <label className="ps-lab">Merchant ID</label>
-                      <input className="ps-input" value={p.merchantId || ""} onChange={(e) => setProviders({ ...providers, [id]: { ...p, merchantId: e.target.value } })} />
-                      <label className="ps-lab">Merchant Key</label>
+                      <label className="ps-lab">Mağaza No (merchant_id)</label>
+                      <input className="ps-input" value={p.merchantId || ""} onChange={(e) => setProviders({ ...providers, [id]: { ...p, merchantId: e.target.value } })} autoComplete="off" />
+                      <label className="ps-lab">Mağaza Parola (merchant_key)</label>
                       <input className="ps-input" type="password" value={p.merchantKey || ""} onChange={(e) => setProviders({ ...providers, [id]: { ...p, merchantKey: e.target.value } })} autoComplete="new-password" />
-                      <label className="ps-lab">Merchant Salt</label>
+                      <label className="ps-lab">Mağaza Gizli Anahtar (merchant_salt)</label>
                       <input className="ps-input" type="password" value={p.merchantSalt || ""} onChange={(e) => setProviders({ ...providers, [id]: { ...p, merchantSalt: e.target.value } })} autoComplete="new-password" />
                     </>
                   )}
