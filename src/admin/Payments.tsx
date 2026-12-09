@@ -80,7 +80,6 @@ type Report = {
 type Tab = "providers" | "methods" | "card" | "transfer" | "cod" | "failed" | "refunds" | "txs" | "report";
 
 const TABS: { id: Tab; label: string }[] = [
-  { id: "providers", label: "Sağlayıcılar" },
   { id: "methods", label: "Yöntemler" },
   { id: "card", label: "Kredi kartı" },
   { id: "transfer", label: "Havale / EFT" },
@@ -89,6 +88,7 @@ const TABS: { id: Tab; label: string }[] = [
   { id: "refunds", label: "İadeler" },
   { id: "txs", label: "İşlemler" },
   { id: "report", label: "Raporlar" },
+  { id: "providers", label: "Sanal Pos Ayarları" },
 ];
 
 const METHOD_L: Record<string, string> = {
@@ -216,7 +216,7 @@ export default function Payments() {
 
   async function saveProviders() {
     const d = await post("/api/payments/providers", "PUT", { providers });
-    if (d) setMsg("Sağlayıcılar kaydedildi");
+    if (d) setMsg("Sanal pos ayarları kaydedildi");
   }
 
   async function saveMethods(next = methods, ok = "Yöntemler kaydedildi") {
@@ -414,7 +414,7 @@ export default function Payments() {
           </div>
           <div className="ps-head-actions" style={{ marginTop: 14 }}>
             <button type="button" className="ps-btn ps-btn-dark" disabled={busy} onClick={saveProviders}>
-              {busy ? "Kaydediliyor…" : "Sağlayıcıları kaydet"}
+              {busy ? "Kaydediliyor…" : "Sanal pos ayarlarını kaydet"}
             </button>
           </div>
         </>
