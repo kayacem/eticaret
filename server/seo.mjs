@@ -11,8 +11,30 @@ function str(v, n = 240) {
   return String(v ?? "").trim().slice(0, n);
 }
 
+function emptySeed() {
+  return process.env.SEED_MODE === "empty";
+}
+
 function seed() {
   return JSON.parse(fs.readFileSync(path.join(DIR, "seed-seo.json"), "utf8"));
+}
+
+function blankSeo() {
+  const origin = String(process.env.SHOP_ORIGIN || "").replace(/\/$/, "");
+  return {
+    title: "{page} | {brand}",
+    description: "",
+    ogImage: "",
+    canonical: origin,
+    index: true,
+    gsc: "",
+    gscFile: "",
+    gscFileBody: "",
+    robots: "User-agent: *\nAllow: /\nDisallow: /ps-admin\nDisallow: /sepet\nDisallow: /api/\n\nSitemap: {sitemap}\n",
+    include: { products: true, categories: true, blog: true, pages: true },
+    pages: [],
+    redirects: [],
+  };
 }
 
 export function seoPath(root) {
@@ -71,7 +93,7 @@ function redirOf(r, i = 0) {
 }
 
 function normalize(raw = {}) {
-  const d = seed();
+  const d = emptySeed() ? blankSeo() : seed();
   const include = { ...d.include, ...(raw.include || {}) };
   return {
     title: str(raw.title ?? d.title, 80) || "{page} | {brand}",
@@ -89,7 +111,7 @@ function normalize(raw = {}) {
       blog: include.blog !== false,
       pages: include.pages !== false,
     },
-    pages: mergePages(raw.pages, d.pages),
+    pages: Array.isArray(raw.pages) ? raw.pages.map(pageOf) : (d.pages || []).map(pageOf),
     redirects: (Array.isArray(raw.redirects) ? raw.redirects : []).map(redirOf).filter((x) => x.from && x.to),
   };
 }
@@ -111,7 +133,7 @@ export function loadSeo(root) {
   const file = seoPath(root);
   if (!fs.existsSync(file)) {
     fs.mkdirSync(path.join(root, "data"), { recursive: true });
-    fs.writeFileSync(file, JSON.stringify(normalize(seed()), null, 2) + "\n");
+    fs.writeFileSync(file, JSON.stringify(normalize(emptySeed() ? blankSeo() : seed()), null, 2) + "\n");
   }
   try {
     return normalize(JSON.parse(fs.readFileSync(file, "utf8")));

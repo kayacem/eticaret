@@ -72,8 +72,28 @@ function faqOf(x) {
   return { q: str(x?.q, 160), a: str(x?.a, 800) };
 }
 
+function emptySeed() {
+  return process.env.SEED_MODE === "empty";
+}
+
+function blankClone(v) {
+  if (Array.isArray(v)) return [];
+  if (v && typeof v === "object") {
+    const o = {};
+    for (const k of Object.keys(v)) o[k] = blankClone(v[k]);
+    return o;
+  }
+  if (typeof v === "boolean") return v;
+  if (typeof v === "number") return v;
+  return "";
+}
+
+function defaults() {
+  return emptySeed() ? blankClone(seed()) : seed();
+}
+
 function normalize(raw = {}) {
-  const d = seed();
+  const d = defaults();
   const hero = { ...d.hero, ...(raw.hero || {}) };
   for (const k of Object.keys(d.hero)) hero[k] = str(hero[k], k === "title" || k === "text" ? 600 : 240);
   const about = { ...d.about, ...(raw.about || {}) };
@@ -82,7 +102,7 @@ function normalize(raw = {}) {
   for (const k of Object.keys(d.contact)) contact[k] = str(contact[k], k === "text" || k === "address" ? 800 : 160);
   const page = (key) => ({
     title: str((raw[key] || {}).title, 80) || d[key].title,
-    body: str((raw[key] || {}).body, 12000) || d[key].body,
+    body: str((raw[key] || {}).body, 12000),
   });
   const sec = { ...d.sections, ...(raw.sections || {}) };
   return {
@@ -138,7 +158,7 @@ export function ensureCms(root) {
   const file = cmsPath(root);
   if (!fs.existsSync(file)) {
     fs.mkdirSync(path.join(root, "data"), { recursive: true });
-    fs.writeFileSync(file, JSON.stringify(normalize(process.env.SEED_MODE === "empty" ? {} : seed()), null, 2) + "\n");
+    fs.writeFileSync(file, JSON.stringify(normalize(emptySeed() ? {} : seed()), null, 2) + "\n");
   }
   return file;
 }

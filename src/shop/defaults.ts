@@ -15,7 +15,7 @@ export const DEFAULT_SHOP: ShopSettings = {
   maintenance: false,
   maintenanceMsg: "Mağaza kısa süreliğine bakımda. Lütfen sonra tekrar deneyin.",
   social: { instagram: "", facebook: "", twitter: "", youtube: "", tiktok: "", linkedin: "" },
-  contact: { phone: "", email: "info@biointense.com.tr", whatsapp: "905070069211", address: "", hours: "", map: "" },
+  contact: { phone: "", email: "", whatsapp: "", address: "", hours: "", map: "" },
   invoice: { title: "", taxOffice: "", taxNo: "", mersis: "", tradeReg: "", address: "", city: "", email: "", phone: "" },
   colors: { forest: "", sage: "", clay: "", cream: "", paper: "", ink: "" },
 };
@@ -23,19 +23,19 @@ export const DEFAULT_SHOP: ShopSettings = {
 export const DEFAULT_CONFIG: ShopConfig = {
   theme: "sage-earth",
   brand: {
-    name: "BIO INTENSE",
-    tagline: "Doğal yağlar",
-    email: "info@biointense.com.tr",
-    whatsapp: "905070069211",
-    promoBar: "499 ₺ üzeri kargo bedava · PURE20 kodu ile %20",
+    name: "",
+    tagline: "",
+    email: "",
+    whatsapp: "",
+    promoBar: "",
   },
   campaign: {
-    enabled: true,
-    kicker: "Cildin için iyi.\nGezegen için iyi.",
-    title: "Site genelinde\n%25’e varan",
-    cta: "Teklifleri gör",
+    enabled: false,
+    kicker: "",
+    title: "",
+    cta: "",
     href: "/magaza",
-    image: "/images/masaj-gorsel.jpg",
+    image: "",
   },
   shop: DEFAULT_SHOP,
 };

@@ -148,7 +148,7 @@ export function ensureNotify(root) {
     writeJson(notifyPath(root), seed);
   }
   if (!fs.existsSync(inboxPath(root))) {
-    writeJson(inboxPath(root), seedInbox());
+    writeJson(inboxPath(root), process.env.SEED_MODE === "empty" ? { items: [] } : seedInbox());
   }
 }
 
