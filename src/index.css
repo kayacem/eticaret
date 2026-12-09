@@ -145,10 +145,10 @@ button.ps-nav-a { width: 100%; border: 0; background: none; font: inherit; text-
   display: inline-flex; align-items: center; gap: 7px;
   padding: 5px 12px 5px 6px;
   border: 0; background: #111; color: #111;
-  border-radius: 999px; cursor: pointer; flex-shrink: 0;
+  border-radius: 999px; cursor: default; flex-shrink: 0;
   text-decoration: none;
 }
-.ps-posa:disabled { opacity: 0.7; cursor: wait; }
+.ps-posa:disabled { opacity: 0.55; cursor: not-allowed; }
 .ps-posa-word {
   font-size: 13px; font-weight: 800; letter-spacing: -0.04em; color: #fff; line-height: 1;
 }

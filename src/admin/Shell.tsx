@@ -67,7 +67,6 @@ export default function Shell({ onLogout, children }: { onLogout: () => void; ch
   const loc = useLocation();
   const inSettings = loc.pathname.startsWith("/ps-admin/ayarlar");
   const [setOpen, setSetOpen] = useState(false);
-  const [posaBusy, setPosaBusy] = useState(false);
   const [alerts, setAlerts] = useState<SetupAlerts>(EMPTY_ALERTS);
   const initial = (user?.name || brand.name || "A").trim().charAt(0).toUpperCase();
 
@@ -86,26 +85,6 @@ export default function Shell({ onLogout, children }: { onLogout: () => void; ch
       window.removeEventListener("focus", load);
     };
   }, [loc.pathname]);
-
-  async function openPosa() {
-    if (posaBusy) return;
-    setPosaBusy(true);
-    const tab = window.open("about:blank", "_blank");
-    try {
-      const r = await fetch("/api/posa/sso", { method: "POST", credentials: "include" });
-      const d = await r.json();
-      if (d?.ok && d.url) {
-        if (tab) tab.location.replace(d.url);
-        else window.open(d.url, "_blank", "noopener,noreferrer");
-        setPosaBusy(false);
-        return;
-      }
-      tab?.close();
-    } catch {
-      tab?.close();
-    }
-    setPosaBusy(false);
-  }
 
   return (
     <>
@@ -182,7 +161,7 @@ export default function Shell({ onLogout, children }: { onLogout: () => void; ch
         <div className="ps-rail">
           <NotifyBell />
           {isAdmin && (
-            <button type="button" className="ps-posa" title="posa360" aria-label="posa360" onClick={openPosa} disabled={posaBusy}>
+            <button type="button" className="ps-posa" title="Yakında" aria-label="posa360, yakında" disabled>
               <svg className="ps-posa-mark" viewBox="0 0 28 28" width="22" height="22" aria-hidden>
                 <rect width="28" height="28" rx="8" fill="currentColor" />
                 <circle cx="14" cy="14" r="7.2" fill="none" stroke="#fff" strokeWidth="1.7" />
