@@ -4,8 +4,8 @@ After=network.target
 
 [Service]
 Type=simple
-WorkingDirectory=/root/projects/biointense/eticaret
-ExecStart=/root/projects/biointense/eticaret/server/run.sh
+WorkingDirectory=/root/projects/posa360/eticaret
+ExecStart=/root/projects/posa360/eticaret/server/run.sh
 Restart=on-failure
 RestartSec=2
 Environment=SHOP_ROOT=/var/www/biointense.com.tr

@@ -1,34 +1,5 @@
-import { Navigate, Outlet, Route, Routes } from "react-router-dom";
-import Admin, { Guard } from "./admin/Admin";
-import CustomerDetail from "./admin/CustomerDetail";
-import Customers from "./admin/Customers";
-import Dashboard from "./admin/Dashboard";
-import OrderDetail from "./admin/OrderDetail";
-import Orders from "./admin/Orders";
-import Campaigns from "./admin/Campaigns";
-import Categories from "./admin/Categories";
-import ProductEdit from "./admin/ProductEdit";
-import Products from "./admin/Products";
-import Settings from "./admin/Settings";
-import SettingsBrand from "./admin/SettingsBrand";
-import SettingsCampaign from "./admin/SettingsCampaign";
-import SettingsTheme from "./admin/SettingsTheme";
-import SettingsUsers from "./admin/SettingsUsers";
-import SettingsSystem from "./admin/SettingsSystem";
-import Account from "./admin/Account";
-import Payments from "./admin/Payments";
-import Grow from "./admin/Grow";
-import Reports from "./admin/Reports";
-import Shipping from "./admin/Shipping";
-import Stock from "./admin/Stock";
-import Cms from "./admin/Cms";
-import LegalPages from "./admin/LegalPages";
-import Reviews from "./admin/Reviews";
-import Seo from "./admin/Seo";
-import Notify from "./admin/Notify";
-import Trendyol from "./admin/Trendyol";
-import Hepsiburada from "./admin/Hepsiburada";
-import Einvoice from "./admin/Einvoice";
+import { Outlet, Route, Routes } from "react-router-dom";
+import { adminRoute } from "./admin/tree";
 import SeoHead from "./seo/SeoHead";
 import { SeoRedirects } from "./seo/SeoProvider";
 import Footer from "./components/Footer";
@@ -107,42 +78,7 @@ export default function App() {
     <SeoRedirects>
       <SeoHead />
     <Routes>
-      <Route path="/ps-admin" element={<Admin />}>
-        <Route element={<Guard />}>
-          <Route index element={<Dashboard />} />
-          <Route path="hesap" element={<Account />} />
-          <Route path="raporlar" element={<Reports />} />
-          <Route path="siparisler" element={<Orders />} />
-          <Route path="siparisler/:id" element={<OrderDetail />} />
-          <Route path="odemeler" element={<Payments />} />
-          <Route path="kullanicilar" element={<SettingsUsers />} />
-          <Route path="kargo" element={<Shipping />} />
-          <Route path="trendyol" element={<Trendyol />} />
-          <Route path="hepsiburada" element={<Hepsiburada />} />
-          <Route path="e-fatura" element={<Einvoice />} />
-          <Route path="urunler" element={<Products />} />
-          <Route path="urunler/:slug" element={<ProductEdit />} />
-          <Route path="kategoriler" element={<Categories />} />
-          <Route path="musteriler" element={<Customers />} />
-          <Route path="musteriler/:id" element={<CustomerDetail />} />
-          <Route path="yorumlar" element={<Reviews />} />
-          <Route path="kampanyalar" element={<Campaigns />} />
-          <Route path="pazarlama" element={<Grow />} />
-          <Route path="icerik" element={<Cms />} />
-          <Route path="yasal" element={<LegalPages />} />
-          <Route path="seo" element={<Seo />} />
-          <Route path="bildirimler" element={<Notify />} />
-          <Route path="stok" element={<Stock />} />
-          <Route path="ayarlar/odemeler" element={<Navigate to="/ps-admin/odemeler" replace />} />
-          <Route path="ayarlar/kullanicilar" element={<Navigate to="/ps-admin/kullanicilar" replace />} />
-          <Route path="ayarlar" element={<Settings />}>
-            <Route path="sistem" element={<SettingsSystem />} />
-            <Route index element={<SettingsTheme />} />
-            <Route path="marka" element={<SettingsBrand />} />
-            <Route path="kampanya" element={<SettingsCampaign />} />
-          </Route>
-        </Route>
-      </Route>
+      {adminRoute}
       <Route element={<Storefront />}>
         <Route path="/" element={<Home />} />
         <Route path="/magaza" element={<Shop />} />

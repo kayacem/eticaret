@@ -13,7 +13,7 @@ export function ensureCatalog(root) {
   fs.mkdirSync(dir, { recursive: true });
   const file = catalogPath(root);
   if (!fs.existsSync(file)) {
-    const seed = path.join(DIR, "seed-catalog.json");
+    const seed = process.env.CATALOG_SEED || path.join(DIR, "seed-catalog.json");
     fs.copyFileSync(seed, file);
   }
   return file;

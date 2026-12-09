@@ -34,7 +34,11 @@ export function ensureOps(root) {
   const file = opsPath(root);
   if (!fs.existsSync(file)) {
     const seed = path.join(DIR, "seed-ops.json");
-    fs.copyFileSync(seed, file);
+    if (process.env.SEED_MODE === "empty") {
+      fs.writeFileSync(file, JSON.stringify({ orders: [], inventory: [], lowStock: [] }, null, 2) + "\n");
+    } else {
+      fs.copyFileSync(seed, file);
+    }
   }
   return file;
 }

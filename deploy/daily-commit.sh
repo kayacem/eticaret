@@ -1,7 +1,7 @@
 #!/bin/bash
 # Günlük değişiklikleri GitHub kayacem/eticaret main'e gönderir.
 set -euo pipefail
-REPO="/root/projects/biointense/eticaret"
+REPO="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$REPO"
 
 export GIT_TERMINAL_PROMPT=0

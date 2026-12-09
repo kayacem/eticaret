@@ -1,11 +1,13 @@
 {
-  "name": "biointense-eticaret",
+  "name": "posa-eticaret",
   "private": true,
   "version": "1.0.0",
   "type": "module",
   "scripts": {
     "dev": "vite --port=3023 --host=0.0.0.0",
     "build": "vite build",
+    "build:admin": "vite build --config vite.admin.config.ts",
+    "build:all": "vite build && vite build --config vite.admin.config.ts",
     "preview": "vite preview --port=3023 --host=0.0.0.0"
   },
   "dependencies": {

@@ -1,5 +1,5 @@
 import { useEffect, useState, type FormEvent } from "react";
-import { Link, Navigate, Outlet, useLocation } from "react-router-dom";
+import { Navigate, Outlet, useLocation } from "react-router-dom";
 import { AuthProvider, firstAllowed, pageOf, useAuth, type AdminUser } from "./auth";
 import Shell from "./Shell";
 
@@ -144,9 +144,9 @@ export default function Admin() {
               Giriş
             </button>
             {msg && <p className="ps-sub is-warn">{msg}</p>}
-            <Link to="/" className="ps-more" style={{ justifyContent: "center" }}>
+            <a href="/" className="ps-more" style={{ justifyContent: "center" }}>
               Mağazaya dön
-            </Link>
+            </a>
           </form>
         )}
       </div>

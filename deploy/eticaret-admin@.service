@@ -1,0 +1,14 @@
+[Unit]
+Description=POSA eticaret admin API (%i)
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/projects/posa360/eticaret
+ExecStart=/root/projects/posa360/eticaret/server/run.sh
+Restart=on-failure
+RestartSec=2
+EnvironmentFile=/root/projects/posa360/eticaret/tenants/%i.env
+
+[Install]
+WantedBy=multi-user.target

@@ -17,8 +17,11 @@ export function ensureCustomers(root) {
   const file = customersPath(root);
   if (!fs.existsSync(file)) {
     const seed = path.join(DIR, "seed-customers.json");
-    if (fs.existsSync(seed)) fs.copyFileSync(seed, file);
-    else fs.writeFileSync(file, JSON.stringify({ customers: [] }, null, 2) + "\n");
+    if (process.env.SEED_MODE === "empty" || !fs.existsSync(seed)) {
+      fs.writeFileSync(file, JSON.stringify({ customers: [] }, null, 2) + "\n");
+    } else {
+      fs.copyFileSync(seed, file);
+    }
   }
   return file;
 }

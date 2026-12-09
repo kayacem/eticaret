@@ -57,7 +57,7 @@ export function ensureReviews(root) {
   const file = reviewsPath(root);
   if (!fs.existsSync(file)) {
     fs.mkdirSync(path.join(root, "data"), { recursive: true });
-    const reviews = (seed().reviews || []).map(normalize);
+    const reviews = process.env.SEED_MODE === "empty" ? [] : (seed().reviews || []).map(normalize);
     fs.writeFileSync(file, JSON.stringify({ reviews }, null, 2) + "\n");
   }
   return file;

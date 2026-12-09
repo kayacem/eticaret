@@ -1,0 +1,24 @@
+{
+  "product": "posa-eticaret",
+  "hub": "https://posa360.com",
+  "tenants": [
+    {
+      "id": "biointense",
+      "name": "BIO INTENSE",
+      "origin": "https://www.biointense.com.tr",
+      "shopRoot": "/var/www/biointense.com.tr",
+      "port": 3024,
+      "storefront": "owned",
+      "adminPath": "/ps-admin"
+    },
+    {
+      "id": "odd",
+      "name": "ODD NEST",
+      "origin": "https://odd.net.tr",
+      "shopRoot": "/var/www/odd.net.tr",
+      "port": 3078,
+      "storefront": "external",
+      "adminPath": "/ps-admin"
+    }
+  ]
+}

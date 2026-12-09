@@ -4,7 +4,9 @@ set -euo pipefail
 ROOT="${SHOP_ROOT:-/var/www/biointense.com.tr}"
 DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$DIR"
-npm run build
+if [ "${1:-}" != "--no-build" ]; then
+  npm run build
+fi
 mkdir -p "$ROOT/uploads"
 rsync -a \
     --exclude='.well-known' \

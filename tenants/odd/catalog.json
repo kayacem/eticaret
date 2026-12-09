@@ -1,0 +1,439 @@
+{
+  "categories": [
+    {
+      "id": "tables",
+      "title": "Sehpa & Masa",
+      "image": "/assets/products/cam-blok-sehpa-1.webp",
+      "description": "",
+      "parentId": "",
+      "menu": true,
+      "sort": 1,
+      "seoUrl": "tables",
+      "seoTitle": "Sehpa & Masa",
+      "seoDesc": "",
+      "ogImage": "/assets/products/cam-blok-sehpa-1.webp"
+    },
+    {
+      "id": "seating",
+      "title": "Koltuk",
+      "image": "/assets/products/moduler-l-kose-koltuk-1.webp",
+      "description": "",
+      "parentId": "",
+      "menu": true,
+      "sort": 2,
+      "seoUrl": "seating",
+      "seoTitle": "Koltuk",
+      "seoDesc": "",
+      "ogImage": "/assets/products/moduler-l-kose-koltuk-1.webp"
+    },
+    {
+      "id": "objects",
+      "title": "Ayna",
+      "image": "/assets/products/tasarim-ayna-1.webp",
+      "description": "",
+      "parentId": "",
+      "menu": true,
+      "sort": 3,
+      "seoUrl": "objects",
+      "seoTitle": "Ayna",
+      "seoDesc": "",
+      "ogImage": "/assets/products/tasarim-ayna-1.webp"
+    }
+  ],
+  "products": [
+    {
+      "slug": "isikli-cam-blok-yan-sehpa",
+      "name": "Işıklı Cam Blok Yan Sehpa",
+      "latin": "Ahşap çerçeve · ışıklı cam blok",
+      "description": "Dört cam bloktan oluşan ışıklı yan sehpa. Ahşap çerçeve, sıcak LED ışık — gece lambası ve komodin olarak da durur.",
+      "content": "Işıklı Cam Blok Yan Sehpa, dalgalı cam blokların içinden geçen sıcak ışıkla odaya yumuşak bir ışıltı verir. Ahşap çerçeve içine oturtulmuş dört cam blok hem sehpa yüzeyi hem de gece lambası gibi çalışır. Kanepe kenarı, yatak başı veya giriş holü için kompakt bir parça.\n\nCam yüzeyi nemli yumuşak bezle siliniz. Aşındırıcı temizleyici kullanmayınız. Fişi çekerek temizleyin.\n\nTürkiye geneline kargo. Cam bloklar özel korumalı paketlenir.",
+      "images": [
+        "/assets/products/cam-blok-sehpa-1.webp",
+        "/assets/products/cam-blok-sehpa-2.webp",
+        "/assets/products/cam-blok-sehpa-3.webp"
+      ],
+      "video": "",
+      "categoryId": "tables",
+      "subcategoryId": "",
+      "price": 4900,
+      "salePrice": 0,
+      "sku": "prod-cam-blok-yan-sehpa",
+      "barcode": "",
+      "stock": 8,
+      "low": 2,
+      "stockMode": "in_stock",
+      "volume": "",
+      "variants": [],
+      "attrs": [
+        {
+          "k": "En",
+          "v": "yaklaşık 40 cm"
+        },
+        {
+          "k": "Boy",
+          "v": "yaklaşık 40 cm"
+        },
+        {
+          "k": "Derinlik",
+          "v": "yaklaşık 40 cm"
+        }
+      ],
+      "benefits": [
+        "Ahşap çerçeve",
+        "Dört adet dokulu cam blok",
+        "Sıcak ton LED aydınlatma"
+      ],
+      "method": "Cam yüzeyi nemli yumuşak bezle siliniz. Aşındırıcı temizleyici kullanmayınız. Fişi çekerek temizleyin.",
+      "use": [
+        "Cam blok",
+        "Işıklı sehpa",
+        "Yan sehpa",
+        "LED"
+      ],
+      "warnings": [],
+      "seoTitle": "Işıklı Cam Blok Yan Sehpa | Odd Nest",
+      "seoDesc": "Ahşap çerçeveli ışıklı cam blok yan sehpa. 4.900 TL. odd.net.tr",
+      "ogImage": "/assets/products/cam-blok-sehpa-1.webp",
+      "noindex": false,
+      "status": "published",
+      "featured": true,
+      "sort": 1,
+      "kind": ""
+    },
+    {
+      "slug": "mavi-ada-konsol",
+      "name": "Mavi Ada Konsol",
+      "latin": "Ceviz gövde · turkuaz çini kapak",
+      "description": "Ceviz gövdeli, turkuaz sırlı kare çini kapaklı konsol. Salon ve giriş için geniş bir ada.",
+      "content": "Mavi Ada Konsol, ceviz ahşap gövde üzerine turkuaz sırlı kare çinilerle kaplı kapaklardan oluşur. Pirinç kulplar ve konik ahşap ayaklar mid-century bir hat verir; her çini yüzey ışıkta farklı bir mavi ton yakalar. TV ünitesi, giriş holü veya yemek odası duvarı için duran bir parça.\n\nAhşabı kuru veya nemli yumuşak bezle siliniz. Çini yüzeyi aşındırıcı kullanmadan temizleyin.\n\nTürkiye geneline kargo. Çini kapaklar özel korumalı paketlenir.",
+      "images": [
+        "/assets/products/mavi-ada-konsol-1.webp",
+        "/assets/products/mavi-ada-konsol-2.webp",
+        "/assets/products/mavi-ada-konsol-3.webp"
+      ],
+      "video": "",
+      "categoryId": "tables",
+      "subcategoryId": "",
+      "price": 21900,
+      "salePrice": 0,
+      "sku": "prod-mavi-ada-konsol",
+      "barcode": "",
+      "stock": 4,
+      "low": 2,
+      "stockMode": "in_stock",
+      "volume": "",
+      "variants": [],
+      "attrs": [],
+      "benefits": [
+        "Ceviz ahşap gövde ve ayaklar",
+        "Turkuaz sırlı kare çini kapaklar",
+        "Pirinç kulplar"
+      ],
+      "method": "Ahşabı kuru veya nemli yumuşak bezle siliniz. Çini yüzeyi aşındırıcı kullanmadan temizleyin.",
+      "use": [
+        "Konsol",
+        "Çini",
+        "Turkuaz",
+        "Ceviz",
+        "Mavi Ada"
+      ],
+      "warnings": [],
+      "seoTitle": "Mavi Ada Konsol | Odd Nest",
+      "seoDesc": "Ceviz gövdeli turkuaz çini kapaklı Mavi Ada Konsol. 21.900 TL. odd.net.tr",
+      "ogImage": "/assets/products/mavi-ada-konsol-1.webp",
+      "noindex": false,
+      "status": "published",
+      "featured": true,
+      "sort": 2,
+      "kind": ""
+    },
+    {
+      "slug": "moduler-l-kose-koltuk",
+      "name": "Modüler L Köşe Koltuk",
+      "latin": "Düşük blok · kumaş döşeme",
+      "description": "Bej kumaş döşemeli, alçak sırtlı modüler L köşe koltuk. Salon için geniş, yumuşak bir oturum.",
+      "content": "Modüler L Köşe Koltuk, alçak blok formlu modüllerden oluşur. Bej kumaş döşeme, geniş oturum ve uzanan chaise ile salonu bir köşeye toplar. Modüller yer değiştirilebilir; yastıklarla renk ve ritim eklenir. Aile salonu veya açık yaşam alanı için duran bir parça.\n\nKumaşı kuru veya nemli yumuşak bezle siliniz. Aşındırıcı ve ağartıcı kullanmayınız.\n\nTürkiye geneline kargo. Modüller ayrı paketlenir.",
+      "images": [
+        "/assets/products/moduler-l-kose-koltuk-1.webp",
+        "/assets/products/moduler-l-kose-koltuk-2.webp",
+        "/assets/products/moduler-l-kose-koltuk-3.webp"
+      ],
+      "video": "",
+      "categoryId": "seating",
+      "subcategoryId": "",
+      "price": 34900,
+      "salePrice": 0,
+      "sku": "prod-moduler-l-kose-koltuk",
+      "barcode": "",
+      "stock": 3,
+      "low": 2,
+      "stockMode": "in_stock",
+      "volume": "",
+      "variants": [],
+      "attrs": [],
+      "benefits": [
+        "Kumaş döşeme",
+        "Modüler blok iskelet",
+        "Yüksek yoğunluklu sünger"
+      ],
+      "method": "Kumaşı kuru veya nemli yumuşak bezle siliniz. Aşındırıcı ve ağartıcı kullanmayınız.",
+      "use": [
+        "Köşe koltuk",
+        "Modüler",
+        "L koltuk",
+        "Kanepe"
+      ],
+      "warnings": [],
+      "seoTitle": "Modüler L Köşe Koltuk | Odd Nest",
+      "seoDesc": "Bej kumaş döşemeli modüler L köşe koltuk. 34.900 TL. odd.net.tr",
+      "ogImage": "/assets/products/moduler-l-kose-koltuk-1.webp",
+      "noindex": false,
+      "status": "published",
+      "featured": true,
+      "sort": 3,
+      "kind": ""
+    },
+    {
+      "slug": "karo-kaplamali-orta-sehpa",
+      "name": "Karo Kaplamalı Orta Sehpa",
+      "latin": "Yeşil mozaik karo · açık raf",
+      "description": "Yeşil mozaik karo kaplı orta sehpa. Alt rafta dergi ve obje için açık bir boşluk.",
+      "content": "Karo Kaplamalı Orta Sehpa, yeşil sırlı kare karolarla kaplı U formunda bir orta sehpa. Üst yüzey ve yanlar aynı ızgarayı sürdürür; alt raf dergi ve objelere yer açar. Kanepe önü için parlak, renkli bir parça.\n\nKaro yüzeyi nemli yumuşak bezle siliniz. Aşındırıcı kullanmayınız.\n\nTürkiye geneline kargo. Karo yüzeyler özel korumalı paketlenir.",
+      "images": [
+        "/assets/products/karo-orta-sehpa-1.webp",
+        "/assets/products/karo-orta-sehpa-2.webp",
+        "/assets/products/karo-orta-sehpa-3.webp"
+      ],
+      "video": "",
+      "categoryId": "tables",
+      "subcategoryId": "",
+      "price": 13900,
+      "salePrice": 0,
+      "sku": "prod-karo-kaplamali-orta-sehpa",
+      "barcode": "",
+      "stock": 5,
+      "low": 2,
+      "stockMode": "in_stock",
+      "volume": "",
+      "variants": [],
+      "attrs": [],
+      "benefits": [
+        "Yeşil sırlı mozaik karo kaplama",
+        "Ahşap iskelet",
+        "Açık alt raf"
+      ],
+      "method": "Karo yüzeyi nemli yumuşak bezle siliniz. Aşındırıcı kullanmayınız.",
+      "use": [
+        "Orta sehpa",
+        "Karo",
+        "Mozaik",
+        "Yeşil sehpa"
+      ],
+      "warnings": [],
+      "seoTitle": "Karo Kaplamalı Orta Sehpa | Odd Nest",
+      "seoDesc": "Yeşil mozaik karo kaplı orta sehpa. 13.900 TL. odd.net.tr",
+      "ogImage": "/assets/products/karo-orta-sehpa-1.webp",
+      "noindex": false,
+      "status": "published",
+      "featured": true,
+      "sort": 4,
+      "kind": ""
+    },
+    {
+      "slug": "mekana-karakter-katan-tasarim-ayna",
+      "name": "Mekana Karakter Katan Tasarım Ayna",
+      "latin": "Yeşil kabarcık çerçeve · boy ayna",
+      "description": "Yeşil kabarcık çerçeveli boy ayna. Hol, salon veya butik köşe için heykelsi bir duruş.",
+      "content": "Mekana Karakter Katan Tasarım Ayna, yuvarlak kabarcıklarla çevrili yeşil çerçeveye oturur. Tam boy ayna yüzeyi ışığı ve odayı çoğaltır; çerçeve duvarda bir heykel gibi durur. Giriş holü, oturma alanı veya vitrin köşesi için.\n\nAyna ve çerçeveyi nemli yumuşak bezle siliniz. Aşındırıcı kullanmayınız.\n\nTürkiye geneline kargo. Cam özel korumalı paketlenir.",
+      "images": [
+        "/assets/products/tasarim-ayna-1.webp",
+        "/assets/products/tasarim-ayna-2.webp"
+      ],
+      "video": "",
+      "categoryId": "objects",
+      "subcategoryId": "",
+      "price": 9900,
+      "salePrice": 0,
+      "sku": "prod-tasarim-ayna",
+      "barcode": "",
+      "stock": 6,
+      "low": 2,
+      "stockMode": "in_stock",
+      "volume": "",
+      "variants": [],
+      "attrs": [],
+      "benefits": [
+        "Yeşil lake kabarcık çerçeve",
+        "Tam boy ayna camı"
+      ],
+      "method": "Ayna ve çerçeveyi nemli yumuşak bezle siliniz. Aşındırıcı kullanmayınız.",
+      "use": [
+        "Ayna",
+        "Tasarım ayna",
+        "Yeşil çerçeve",
+        "Kabarcık"
+      ],
+      "warnings": [],
+      "seoTitle": "Mekana Karakter Katan Tasarım Ayna | Odd Nest",
+      "seoDesc": "Yeşil kabarcık çerçeveli tasarım boy ayna. 9.900 TL. odd.net.tr",
+      "ogImage": "/assets/products/tasarim-ayna-1.webp",
+      "noindex": false,
+      "status": "published",
+      "featured": true,
+      "sort": 5,
+      "kind": ""
+    },
+    {
+      "slug": "modern-kare-orta-sehpa",
+      "name": "Modern Kare Orta Sehpa",
+      "latin": "Beyaz karo · kırmızı ayak",
+      "description": "Beyaz karo ızgaralı kare orta sehpa, parlak kırmızı silindir ayaklar. Salonun merkezine duran bir parça.",
+      "content": "Modern Kare Orta Sehpa, beyaz karo ızgaralı kare tabla ve dört parlak kırmızı silindir ayaktan oluşur. Düşük profili kanepe önünde durur; karo yüzey fincan, kitap ve objeye net bir zemin verir. Renkli salonlar için grafik, neşeli bir orta sehpa.\n\nKaro yüzeyi nemli yumuşak bezle siliniz. Aşındırıcı kullanmayınız.\n\nTürkiye geneline kargo. Karo yüzeyler özel korumalı paketlenir.",
+      "images": [
+        "/assets/products/modern-kare-orta-sehpa-1.webp",
+        "/assets/products/modern-kare-orta-sehpa-2.webp"
+      ],
+      "video": "",
+      "categoryId": "tables",
+      "subcategoryId": "",
+      "price": 12900,
+      "salePrice": 0,
+      "sku": "prod-modern-kare-orta-sehpa",
+      "barcode": "",
+      "stock": 5,
+      "low": 2,
+      "stockMode": "in_stock",
+      "volume": "",
+      "variants": [],
+      "attrs": [],
+      "benefits": [
+        "Beyaz karo kaplı kare tabla",
+        "Parlak kırmızı silindir ayaklar"
+      ],
+      "method": "Karo yüzeyi nemli yumuşak bezle siliniz. Aşındırıcı kullanmayınız.",
+      "use": [
+        "Orta sehpa",
+        "Kare sehpa",
+        "Karo",
+        "Kırmızı ayak"
+      ],
+      "warnings": [],
+      "seoTitle": "Modern Kare Orta Sehpa | Odd Nest",
+      "seoDesc": "Beyaz karo ızgaralı, kırmızı ayaklı kare orta sehpa. 12.900 TL. odd.net.tr",
+      "ogImage": "/assets/products/modern-kare-orta-sehpa-1.webp",
+      "noindex": false,
+      "status": "published",
+      "featured": true,
+      "sort": 6,
+      "kind": ""
+    },
+    {
+      "slug": "aura-yan-sehpa",
+      "name": "Aura Yan Sehpa",
+      "latin": "8 farklı renk seçeneği",
+      "description": "Parlak lake, kum saati siluetli yan sehpa. Sekiz renk seçeneğiyle kanepe kenarı ve köşe için.",
+      "content": "Aura Yan Sehpa, üstte geniş yuvarlak tabla ve altta dolgun bir kaideden oluşan parlak lake bir yan sehpa. Kum saati silueti kanepe kenarında heykelsi durur; fincan, kitap ve vazo için kompakt bir yüzey verir. Sekiz parlak renk seçeneğiyle odanın paletine uyumlanır.\n\nParlak yüzeyi nemli yumuşak bezle siliniz. Aşındırıcı ve alkol bazlı temizleyici kullanmayınız.\n\nTürkiye geneline kargo. Lake yüzey özel korumalı paketlenir. Renk seçiminizi siparişte belirtin.",
+      "images": [
+        "/assets/products/aura-yan-sehpa-1.webp",
+        "/assets/products/aura-yan-sehpa-2.webp",
+        "/assets/products/aura-yan-sehpa-3.webp"
+      ],
+      "video": "",
+      "categoryId": "tables",
+      "subcategoryId": "",
+      "price": 8900,
+      "salePrice": 0,
+      "sku": "prod-aura-yan-sehpa",
+      "barcode": "",
+      "stock": 8,
+      "low": 2,
+      "stockMode": "in_stock",
+      "volume": "",
+      "variants": [
+        {
+          "name": "Renk",
+          "options": [
+            {
+              "id": "bordo",
+              "label": "Bordo",
+              "price": 0,
+              "sku": "",
+              "stock": 0
+            },
+            {
+              "id": "siyah",
+              "label": "Siyah",
+              "price": 0,
+              "sku": "",
+              "stock": 0
+            },
+            {
+              "id": "krem",
+              "label": "Krem",
+              "price": 0,
+              "sku": "",
+              "stock": 0
+            },
+            {
+              "id": "zumrut",
+              "label": "Zümrüt",
+              "price": 0,
+              "sku": "",
+              "stock": 0
+            },
+            {
+              "id": "mercan",
+              "label": "Mercan",
+              "price": 0,
+              "sku": "",
+              "stock": 0
+            },
+            {
+              "id": "hardal",
+              "label": "Hardal",
+              "price": 0,
+              "sku": "",
+              "stock": 0
+            },
+            {
+              "id": "lacivert",
+              "label": "Lacivert",
+              "price": 0,
+              "sku": "",
+              "stock": 0
+            },
+            {
+              "id": "pudra",
+              "label": "Pudra",
+              "price": 0,
+              "sku": "",
+              "stock": 0
+            }
+          ]
+        }
+      ],
+      "attrs": [],
+      "benefits": [
+        "Parlak lake gövde",
+        "Yuvarlak tabla",
+        "Kum saati siluet"
+      ],
+      "method": "Parlak yüzeyi nemli yumuşak bezle siliniz. Aşındırıcı ve alkol bazlı temizleyici kullanmayınız.",
+      "use": [
+        "Yan sehpa",
+        "Aura",
+        "Parlak lake",
+        "Renk seçenekli"
+      ],
+      "warnings": [],
+      "seoTitle": "Aura Yan Sehpa | Odd Nest",
+      "seoDesc": "Parlak lake Aura yan sehpa, 8 renk seçeneği. 8.900 TL. odd.net.tr",
+      "ogImage": "/assets/products/aura-yan-sehpa-1.webp",
+      "noindex": false,
+      "status": "published",
+      "featured": true,
+      "sort": 7,
+      "kind": ""
+    }
+  ]
+}

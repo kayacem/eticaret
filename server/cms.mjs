@@ -138,7 +138,7 @@ export function ensureCms(root) {
   const file = cmsPath(root);
   if (!fs.existsSync(file)) {
     fs.mkdirSync(path.join(root, "data"), { recursive: true });
-    fs.writeFileSync(file, JSON.stringify(normalize(seed()), null, 2) + "\n");
+    fs.writeFileSync(file, JSON.stringify(normalize(process.env.SEED_MODE === "empty" ? {} : seed()), null, 2) + "\n");
   }
   return file;
 }

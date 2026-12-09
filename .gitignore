@@ -1,6 +1,8 @@
 node_modules
 dist
+dist-admin
 server/.admin-pass
+tenants/*.pass
 .env
 .env.*
 *.pem
