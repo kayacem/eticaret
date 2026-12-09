@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import { ArrowLeft, FileText } from "lucide-react";
 import { useShop } from "../shop/ShopProvider";
 import { CARGO_FIRMS, day, histLabel, STATUS, STATUS_FLOW, tl } from "./format";
 import type { ShopOrder } from "./orderTypes";
@@ -13,6 +13,7 @@ export default function OrderDetail() {
   const [note, setNote] = useState("");
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
+  const [shot, setShot] = useState("");
 
   function load() {
     fetch(`/api/orders/${id}`, { credentials: "include" })
@@ -120,17 +121,30 @@ export default function OrderDetail() {
             <h2>Ödeme</h2>
             <p className="ps-sub">{o.payment}</p>
             <p>
-              <span className={o.paid ? "ps-paid yes" : "ps-paid no"}>{o.paid ? "Ödendi" : "Ödenmedi"}</span>
+              <span className={o.paid ? "ps-paid yes" : "ps-paid no"}>
+                {o.paid ? "Ödendi" : o.payment === "Havale" ? "Havale geldi mi? Eki kontrol et" : "Ödenmedi"}
+              </span>
             </p>
             {o.receipt && (
-              <div style={{ marginTop: 10 }}>
-                {/\.(png|jpe?g|webp)$/i.test(o.receipt) ? (
-                  <a href={o.receipt} target="_blank" rel="noreferrer">
-                    <img src={o.receipt} alt="Havale dekontu" className="ps-receipt-thumb" style={{ width: 160, height: 160 }} />
-                  </a>
+              <button
+                type="button"
+                className="ps-receipt-card"
+                onClick={() => {
+                  if (/\.(png|jpe?g|webp)(\?|$)/i.test(o.receipt || "")) setShot(o.receipt || "");
+                  else window.open(o.receipt, "_blank", "noopener,noreferrer");
+                }}
+              >
+                {/\.(png|jpe?g|webp)(\?|$)/i.test(o.receipt) ? (
+                  <img src={o.receipt} alt="" />
                 ) : (
-                  <a className="ps-more" href={o.receipt} target="_blank" rel="noreferrer">Havale dekontu</a>
+                  <span className="ps-receipt-file"><FileText size={28} /></span>
                 )}
+                <span>Dekont · bas, büyüt</span>
+              </button>
+            )}
+            {shot && (
+              <div className="ps-lightbox" onClick={() => setShot("")} role="presentation">
+                <img src={shot} alt="Havale dekontu" />
               </div>
             )}
             <p className="ps-sub" style={{ marginTop: 8 }}>Kart numarası saklanmaz.</p>

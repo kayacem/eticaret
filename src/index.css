@@ -347,6 +347,28 @@ button.ps-nav-a { width: 100%; border: 0; background: none; font: inherit; text-
   width: 56px; height: 56px; object-fit: cover; border-radius: 10px;
   border: 1px solid #eceff2; display: block; background: #f4f6f8;
 }
+.ps-receipt-card {
+  margin-top: 12px; width: 100%; border: 1.5px solid #d5dbe3; background: #f7f8fa;
+  border-radius: 16px; padding: 10px; cursor: pointer; text-align: left;
+  font: inherit; display: grid; gap: 8px;
+}
+.ps-receipt-card:hover { border-color: #111; background: #fff; }
+.ps-receipt-card img {
+  width: 100%; height: 140px; object-fit: cover; border-radius: 12px; display: block; background: #eceff2;
+}
+.ps-receipt-card span { font-size: 12px; font-weight: 600; color: #111; }
+.ps-receipt-file {
+  height: 88px; border-radius: 12px; background: #eceff2; color: #111;
+  display: grid; place-items: center;
+}
+.ps-lightbox {
+  position: fixed; inset: 0; z-index: 80; background: rgba(17,24,39,.72);
+  display: grid; place-items: center; padding: 24px; cursor: zoom-out;
+}
+.ps-lightbox img {
+  max-width: min(920px, 100%); max-height: 90vh; border-radius: 16px;
+  box-shadow: 0 20px 50px rgba(0,0,0,.35); background: #fff;
+}
 .ps-icon-btn {
   width: 32px; height: 32px; border: 0; background: #f4f6f8; border-radius: 10px;
   display: grid; place-items: center; cursor: pointer; color: #111; text-decoration: none;
