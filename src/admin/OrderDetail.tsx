@@ -123,9 +123,15 @@ export default function OrderDetail() {
               <span className={o.paid ? "ps-paid yes" : "ps-paid no"}>{o.paid ? "Ödendi" : "Ödenmedi"}</span>
             </p>
             {o.receipt && (
-              <p style={{ marginTop: 8 }}>
-                <a className="ps-more" href={o.receipt} target="_blank" rel="noreferrer">Havale dekontu</a>
-              </p>
+              <div style={{ marginTop: 10 }}>
+                {/\.(png|jpe?g|webp)$/i.test(o.receipt) ? (
+                  <a href={o.receipt} target="_blank" rel="noreferrer">
+                    <img src={o.receipt} alt="Havale dekontu" className="ps-receipt-thumb" style={{ width: 160, height: 160 }} />
+                  </a>
+                ) : (
+                  <a className="ps-more" href={o.receipt} target="_blank" rel="noreferrer">Havale dekontu</a>
+                )}
+              </div>
             )}
             <p className="ps-sub" style={{ marginTop: 8 }}>Kart numarası saklanmaz.</p>
             <div className="ps-quick">

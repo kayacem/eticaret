@@ -49,6 +49,10 @@ type Tx = {
   error: string;
   note: string;
   by: string;
+  customer?: string;
+  phone?: string;
+  address?: string;
+  receipt?: string;
 };
 
 type Report = {
@@ -194,7 +198,10 @@ export default function Payments() {
         x.id.toLowerCase().includes(s) ||
         (x.providerRef || "").toLowerCase().includes(s) ||
         (x.last4 || "").includes(s) ||
-        (x.error || "").toLocaleLowerCase("tr").includes(s)
+        (x.error || "").toLocaleLowerCase("tr").includes(s) ||
+        (x.customer || "").toLocaleLowerCase("tr").includes(s) ||
+        (x.phone || "").includes(s) ||
+        (x.address || "").toLocaleLowerCase("tr").includes(s)
       );
     });
   }, [txs, tab, q]);
@@ -487,7 +494,7 @@ export default function Payments() {
         <>
           <div className="ps-toolbar" style={{ marginBottom: 12 }}>
             <label className="ps-search">
-              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Sipariş, işlem veya son 4 hane…" />
+              <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Sipariş, müşteri, telefon…" />
             </label>
           </div>
           {refund && (
@@ -522,32 +529,53 @@ export default function Payments() {
                   <tr>
                     <th>Tarih</th>
                     <th>Sipariş</th>
-                    <th>Yöntem</th>
-                    <th>Sağlayıcı</th>
+                    <th>Müşteri</th>
                     <th>Tutar</th>
-                    <th>Komisyon</th>
                     <th>Durum</th>
+                    <th>Dekont</th>
                     <th />
                   </tr>
                 </thead>
                 <tbody>
                   {filtered.map((x) => {
                     const st = ST_L[x.status] || ST_L.pending;
+                    const rec = x.receipt || "";
+                    const recImg = /\.(png|jpe?g|webp)$/i.test(rec);
                     return (
                       <tr key={x.id}>
                         <td>{when(x.at)}</td>
                         <td>
                           <Link to={`/ps-admin/siparisler/${x.orderId}`}>#{x.orderId}</Link>
+                          <div className="ps-sub">{METHOD_L[x.method] || x.method}{x.provider && x.provider !== "manual" ? ` · ${PROV_L[x.provider] || x.provider}` : ""}</div>
                           {x.last4 ? <div className="ps-sub">•••• {x.last4}{x.brand ? ` · ${x.brand}` : ""}</div> : null}
                           {x.error ? <div className="ps-sub is-warn">{x.error}</div> : null}
                         </td>
-                        <td>{METHOD_L[x.method] || x.method}</td>
-                        <td>{PROV_L[x.provider] || x.provider}</td>
+                        <td>
+                          <div>{x.customer || "—"}</div>
+                          {x.phone ? <div className="ps-sub">{x.phone}</div> : null}
+                          {x.address ? <div className="ps-sub">{x.address}</div> : null}
+                        </td>
                         <td>{tl(x.amount)}</td>
-                        <td>{x.fee ? tl(x.fee) : "—"}</td>
-                        <td><span className={st.cls}>{st.label}</span></td>
+                        <td>
+                          <span className={st.cls}>{st.label}</span>
+                          {x.status === "pending" && x.method === "transfer" ? <div className="ps-sub">Dekontu kontrol et</div> : null}
+                        </td>
+                        <td>
+                          {rec ? (
+                            recImg ? (
+                              <a href={rec} target="_blank" rel="noreferrer" title="Dekontu aç">
+                                <img src={rec} alt="Dekont" className="ps-receipt-thumb" />
+                              </a>
+                            ) : (
+                              <a className="ps-more" href={rec} target="_blank" rel="noreferrer">PDF</a>
+                            )
+                          ) : (
+                            <span className="ps-sub">—</span>
+                          )}
+                        </td>
                         <td>
                           <div className="ps-row-act">
+                            <Link to={`/ps-admin/siparisler/${x.orderId}`} className="ps-btn">Git</Link>
                             {x.status === "pending" && (
                               <button type="button" className="ps-btn" disabled={busy} onClick={() => post("/api/payments/confirm", "POST", { txId: x.id })}>
                                 Onayla

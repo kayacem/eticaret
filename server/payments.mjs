@@ -406,6 +406,24 @@ function reportOf(cfg) {
   };
 }
 
+function withOrderInfo(root, txs) {
+  const orders = loadOps(root).orders || [];
+  const byId = Object.fromEntries(orders.map((o) => [String(o.id), o]));
+  return txs.map((t) => {
+    const o = byId[String(t.orderId)];
+    if (!o) return t;
+    const line = str(o.address?.line, 80);
+    const city = str(o.address?.city, 40);
+    return {
+      ...t,
+      customer: str(o.customer?.name, 80),
+      phone: str(o.customer?.phone, 20),
+      address: [line, city].filter(Boolean).join(" · "),
+      receipt: str(o.receipt, 160),
+    };
+  });
+}
+
 export function viewPayments(root) {
   const cfg = loadPayments(root);
   const methods = {
@@ -415,7 +433,7 @@ export function viewPayments(root) {
   return {
     providers: Object.fromEntries(PROVIDERS.map((id) => [id, publicProvider(cfg.providers[id])])),
     methods,
-    txs: [...cfg.txs].sort((a, b) => String(b.at).localeCompare(String(a.at))),
+    txs: withOrderInfo(root, [...cfg.txs].sort((a, b) => String(b.at).localeCompare(String(a.at)))),
     report: reportOf(cfg),
   };
 }
