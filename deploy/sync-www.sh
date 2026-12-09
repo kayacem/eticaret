@@ -1,7 +1,7 @@
 #!/bin/bash
 # Vitrini kopyala; tenant config.json ve uploads silinmez.
 set -euo pipefail
-ROOT="${SHOP_ROOT:-/var/www/eticaret.biointense.com.tr}"
+ROOT="${SHOP_ROOT:-/var/www/biointense.com.tr}"
 DIR="$(cd "$(dirname "$0")/.." && pwd)"
 cd "$DIR"
 npm run build

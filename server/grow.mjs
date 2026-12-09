@@ -275,7 +275,8 @@ export async function remindCart(root, id) {
   if (!cart) return { error: "yok" };
   const name = shopName(root);
   const lines = cart.items.map((i) => `${i.qty}× ${i.name}`).join("\n");
-  const text = `${name} sepetinde ürünlerin bekliyor:\n${lines}\nToplam ${Math.round(cart.total)} ₺\nhttps://eticaret.biointense.com.tr/sepet`;
+  const origin = (process.env.SHOP_ORIGIN || "https://www.biointense.com.tr").replace(/\/$/, "");
+  const text = `${name} sepetinde ürünlerin bekliyor:\n${lines}\nToplam ${Math.round(cart.total)} ₺\n${origin}/sepet`;
   let sent = false;
   if (cart.email) {
     const r = await sendEmail(loadSettings(root), {
@@ -311,7 +312,8 @@ export async function fireStockAlerts(root, slugs) {
     if (!inStock) continue;
     for (const a of g.alerts) {
       if (a.slug !== slug || a.sent) continue;
-      const text = `${name}: ${p.name} tekrar stokta. https://eticaret.biointense.com.tr/urun/${slug}`;
+      const origin = (process.env.SHOP_ORIGIN || "https://www.biointense.com.tr").replace(/\/$/, "");
+      const text = `${name}: ${p.name} tekrar stokta. ${origin}/urun/${slug}`;
       if (a.email) await sendEmail(cfg, { to: a.email, subject: `${p.name} stokta`, text });
       else if (a.phone) await sendSms(cfg, { to: a.phone, text: text.slice(0, 240) });
       a.sent = true;

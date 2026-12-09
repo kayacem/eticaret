@@ -144,6 +144,7 @@ export default function App() {
         <Route path="/magaza" element={<Shop />} />
         <Route path="/magaza/:catUrl" element={<Shop />} />
         <Route path="/urun/:slug" element={<Product />} />
+        <Route path="/product/:slug" element={<Product />} />
         <Route path="/sepet" element={<Cart />} />
         <Route path="/favoriler" element={<Favorites />} />
         <Route path="/siparis-takip" element={<TrackOrder />} />

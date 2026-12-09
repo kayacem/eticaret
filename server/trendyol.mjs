@@ -6,7 +6,7 @@ import { maybeNewCustomerFromOrder, onOrder } from "./notify.mjs";
 import { addOrder, getOrder, patchOrder } from "./ops.mjs";
 import { applyOrderStatusStock, applyOrderStock, availableOf } from "./stock.mjs";
 
-const ORIGIN = process.env.SHOP_ORIGIN || "https://eticaret.biointense.com.tr";
+const ORIGIN = process.env.SHOP_ORIGIN || "https://www.biointense.com.tr";
 const BASE = "https://apigw.trendyol.com";
 const UA_NAME = "SelfIntegration";
 

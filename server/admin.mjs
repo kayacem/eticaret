@@ -236,7 +236,7 @@ import {
 } from "./einvoice.mjs";
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = process.env.SHOP_ROOT || "/var/www/eticaret.biointense.com.tr";
+const ROOT = process.env.SHOP_ROOT || "/var/www/biointense.com.tr";
 const PORT = Number(process.env.ADMIN_PORT || 3024);
 const PASS_FILE = process.env.ADMIN_PASS_FILE || path.join(DIR, ".admin-pass");
 
