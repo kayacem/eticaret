@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from "react";
 import { useLocation } from "react-router-dom";
-import { CATS, SHOP, type ShopProduct } from "../data/shop";
+import { type ShopProduct } from "../data/shop";
 import { sellPrice, type CatalogProduct, type Cat } from "./types";
 
 type Ctx = {
@@ -15,22 +15,6 @@ type Ctx = {
 };
 
 const Ctx = createContext<Ctx | null>(null);
-
-function fallbackCats(): Cat[] {
-  return CATS.map((c, i) => ({
-    id: c.id,
-    title: c.title,
-    image: c.image,
-    description: c.hint,
-    parentId: "",
-    menu: true,
-    sort: i + 1,
-    seoUrl: c.id,
-    seoTitle: c.title,
-    seoDesc: c.hint,
-    ogImage: c.image,
-  }));
-}
 
 function toShop(p: CatalogProduct): ShopProduct {
   return {
@@ -56,7 +40,7 @@ function toShop(p: CatalogProduct): ShopProduct {
 
 export function CatalogProvider({ children }: { children: ReactNode }) {
   const loc = useLocation();
-  const [cats, setCats] = useState<Cat[]>(fallbackCats);
+  const [cats, setCats] = useState<Cat[]>([]);
   const [products, setProducts] = useState<CatalogProduct[]>([]);
   const [ready, setReady] = useState(false);
   const shopPath = loc.pathname.startsWith("/ps-admin") ? "admin" : loc.pathname;
@@ -73,7 +57,7 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
   }, [shopPath]);
 
   const value = useMemo<Ctx>(() => {
-    const shop = products.length ? products.map(toShop) : SHOP;
+    const shop = products.map(toShop);
     return {
       ready,
       cats,

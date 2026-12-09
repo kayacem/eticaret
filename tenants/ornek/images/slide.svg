@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+  <rect width="1600" height="900" fill="#1a1c16"/>
+  <rect x="0" y="0" width="640" height="900" fill="#c8f542"/>
+  <text x="80" y="480" fill="#111" font-size="72" font-family="Outfit,system-ui,sans-serif" font-weight="800">EV</text>
+  <text x="720" y="480" fill="#f4f5f0" font-size="72" font-family="Outfit,system-ui,sans-serif" font-weight="800">&amp; YAŞAM</text>
+</svg>

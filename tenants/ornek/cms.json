@@ -1,0 +1,130 @@
+{
+  "hero": {
+    "kicker": "POSA360 örnek vitrin",
+    "title": "BİR MAĞAZA.\nBİR PANEL.\nBÜTÜN SİTELER.",
+    "text": "Bu sayfa POSA360 e-ticaret motorunun örnek vitrini. Ürün, sepet, ödeme ve yönetim panelini burada dene — biointense ve odd’a dokunmadan.",
+    "cta": "Mağazayı aç",
+    "ctaHref": "/magaza",
+    "secondary": "Yönetim paneli",
+    "secondaryHref": "/ps-admin",
+    "image": "/images/demo/hero.svg",
+    "badgeImage": "/images/demo/p-sehpa.svg",
+    "badgeTitle": "Meşe sehpa",
+    "badgeSub": "Örnek ürün",
+    "customers": "Demo katalog · 8 ürün",
+    "trust1Title": "Aynı motor",
+    "trust1Text": "Kod değişince bütün kiracılar alır",
+    "trust2Title": "Kendi datası",
+    "trust2Text": "Biointense ve Odd ayrı durur"
+  },
+  "slides": [
+    {
+      "id": "s1",
+      "enabled": true,
+      "kicker": "Örnek koleksiyon",
+      "title": "EV & YAŞAM",
+      "text": "Oturma, aydınlatma, dekor, tekstil — panelden değiştirebileceğin demo kayıtlar.",
+      "image": "/images/demo/slide.svg",
+      "href": "/magaza",
+      "cta": "Koleksiyonu aç"
+    }
+  ],
+  "sections": {
+    "tiles": true,
+    "slider": true,
+    "values": true,
+    "categories": true,
+    "campaign": true,
+    "arrivals": true,
+    "valuesTitle": "",
+    "catsTitle": "Kategoriye göre",
+    "arrivalsTitle": "Öne çıkanlar"
+  },
+  "values": [
+    { "t": "Tek kod", "d": "Bütün mağazalar aynı motor" },
+    { "t": "Ayrı data", "d": "Her kiracı kendi kataloğu" },
+    { "t": "Hazır panel", "d": "Sipariş, stok, ödeme, SEO" },
+    { "t": "Demo", "d": "Siparişler gerçek değildir" }
+  ],
+  "banners": [
+    {
+      "id": "b1",
+      "enabled": true,
+      "kicker": "Yönetim paneli",
+      "title": "/ps-admin ile dene",
+      "cta": "Panele gir",
+      "href": "/ps-admin",
+      "image": "/images/demo/slide.svg"
+    }
+  ],
+  "about": {
+    "kicker": "Kurumsal",
+    "title": "POSA SHOP",
+    "body": "Bu mağaza bir müşteri sitesi değil. POSA360 e-ticaret ürününün örnek vitrini.\n\nBurada ürün ekler, stok düşer, sepet ve ödeme akışını görürsün. Biointense ve ODD NEST kendi datalarıyla durur; bu ortam onlara karışmaz.",
+    "image": "/images/demo/logo.svg",
+    "valuesTitle": "Ne işe yarar",
+    "missionTitle": "Amaç",
+    "mission": "Yeni özelliği müşteri sitelerine basmadan önce burada denemek.",
+    "visionTitle": "Yapı",
+    "vision": "Tek repo, kiracı başına env + data. Kod bir kez yazılır.",
+    "socialTitle": "Not",
+    "social": "Sipariş, ödeme ve kargo bu vitrinde demodur.",
+    "founderTitle": "",
+    "founderLead": "",
+    "founderBody": "",
+    "founderName": "",
+    "founderRole": "",
+    "founderImage": "",
+    "marketTitle": ""
+  },
+  "contact": {
+    "kicker": "İletişim",
+    "title": "Demo",
+    "text": "Bu bir örnek vitrin. Gerçek sipariş ve destek biointense / odd üzerinden yürür.",
+    "address": "POSA360 · Bursa",
+    "hours": "Demo"
+  },
+  "faq": [
+    {
+      "q": "Bu site gerçek satış yapıyor mu?",
+      "a": "Hayır. POSA360 örnek vitrinidir. Siparişler gerçek teslimat üretmez."
+    },
+    {
+      "q": "Biointense veya Odd değişir mi?",
+      "a": "Hayır. Bu kiracı ayrı klasör ve portta çalışır."
+    },
+    {
+      "q": "Paneli nereden açarım?",
+      "a": "https://ornek.posa360.com/ps-admin"
+    }
+  ],
+  "terms": { "title": "Kullanım koşulları", "body": "" },
+  "privacy": { "title": "Gizlilik", "body": "" },
+  "kvkk": { "title": "KVKK aydınlatma", "body": "" },
+  "distance": { "title": "Mesafeli satış sözleşmesi", "body": "" },
+  "shipping": { "title": "Teslimat ve kargo", "body": "" },
+  "returns": { "title": "İptal ve iade", "body": "" },
+  "posts": [],
+  "menu": [
+    { "to": "/", "label": "Anasayfa", "enabled": true },
+    { "to": "/magaza", "label": "Mağaza", "enabled": true },
+    { "to": "/kurumsal", "label": "Kurumsal", "enabled": true },
+    { "to": "/iletisim", "label": "İletişim", "enabled": true }
+  ],
+  "footer": {
+    "col1Title": "Demo",
+    "col1Text": "POSA360 örnek e-ticaret vitrini.\nSiparişler gerçek değildir.",
+    "col2Title": "Panel",
+    "col2Text": "Ürün, sipariş ve ayarlar /ps-admin altında.",
+    "col3Title": "POSA360",
+    "col3Text": "Tek motor, çok mağaza.",
+    "col3Href": "/ps-admin",
+    "col3Cta": "Panele gir",
+    "links": [
+      { "to": "/kurumsal", "label": "Kurumsal" },
+      { "to": "/iletisim", "label": "İletişim" },
+      { "to": "/magaza", "label": "Mağaza" },
+      { "to": "/ps-admin", "label": "Panel" }
+    ]
+  }
+}

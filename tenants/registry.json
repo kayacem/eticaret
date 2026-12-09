@@ -19,6 +19,15 @@
       "port": 3078,
       "storefront": "external",
       "adminPath": "/ps-admin"
+    },
+    {
+      "id": "ornek",
+      "name": "POSA Shop",
+      "origin": "https://ornek.posa360.com",
+      "shopRoot": "/var/www/ornek.posa360.com",
+      "port": 3080,
+      "storefront": "owned",
+      "adminPath": "/ps-admin"
     }
   ]
 }

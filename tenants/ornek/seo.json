@@ -1,0 +1,19 @@
+{
+  "title": "{page} | {brand}",
+  "description": "POSA360 örnek e-ticaret vitrini. Ürün, sepet, ödeme ve yönetim paneli denemesi.",
+  "ogImage": "/images/demo/hero.svg",
+  "canonical": "https://ornek.posa360.com",
+  "index": false,
+  "gsc": "",
+  "gscFile": "",
+  "gscFileBody": "",
+  "robots": "User-agent: *\nDisallow: /\n",
+  "include": {
+    "products": true,
+    "categories": true,
+    "blog": true,
+    "pages": true
+  },
+  "pages": [],
+  "redirects": []
+}

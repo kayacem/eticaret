@@ -1,0 +1,68 @@
+{
+  "theme": "posa",
+  "brand": {
+    "name": "POSA Shop",
+    "tagline": "örnek vitrin",
+    "email": "hello@posa360.com",
+    "whatsapp": "",
+    "promoBar": "POSA360 örnek mağaza · Siparişler gerçek değildir"
+  },
+  "campaign": {
+    "enabled": true,
+    "kicker": "Demo vitrin",
+    "title": "Panelden her şeyi değiştir",
+    "cta": "Mağazayı aç",
+    "href": "/magaza",
+    "image": "/images/demo/hero.svg"
+  },
+  "shop": {
+    "logo": "/images/demo/logo.svg",
+    "favicon": "/images/demo/logo.svg",
+    "currency": "TRY",
+    "vatDefault": 20,
+    "vatRates": [0, 1, 10, 20],
+    "pricesIncludeVat": true,
+    "locale": "tr",
+    "languages": [
+      { "id": "tr", "label": "Türkçe", "enabled": true },
+      { "id": "en", "label": "English", "enabled": true }
+    ],
+    "maintenance": false,
+    "maintenanceMsg": "Mağaza kısa süreliğine bakımda.",
+    "social": {
+      "instagram": "",
+      "facebook": "",
+      "twitter": "",
+      "youtube": "",
+      "tiktok": "",
+      "linkedin": ""
+    },
+    "contact": {
+      "phone": "",
+      "email": "hello@posa360.com",
+      "whatsapp": "",
+      "address": "Bursa",
+      "hours": "Demo vitrin",
+      "map": ""
+    },
+    "invoice": {
+      "title": "POSA360",
+      "taxOffice": "",
+      "taxNo": "",
+      "mersis": "",
+      "tradeReg": "",
+      "address": "",
+      "city": "Bursa",
+      "email": "hello@posa360.com",
+      "phone": ""
+    },
+    "colors": {
+      "forest": "#111111",
+      "sage": "#5c6b32",
+      "clay": "#171717",
+      "cream": "#f3f4ef",
+      "paper": "#fbfcf8",
+      "ink": "#111111"
+    }
+  }
+}

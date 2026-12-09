@@ -37,7 +37,7 @@ export default function Shop() {
         }
       />
       <p className="text-[11px] tracking-[0.2em] uppercase text-sage">Mağaza</p>
-      <h1 className="font-display text-4xl md:text-5xl mt-1 uppercase">{cat?.title || "Tüm yağlar"}</h1>
+      <h1 className="font-display text-4xl md:text-5xl mt-1 uppercase">{cat?.title || "Tüm ürünler"}</h1>
       {cat?.seoDesc || cat?.description ? (
         <p className="text-mute mt-3 max-w-2xl">{cat.seoDesc || cat.description}</p>
       ) : null}

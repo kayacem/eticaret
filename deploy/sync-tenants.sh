@@ -15,12 +15,29 @@ for id in "${IDS[@]}"; do
   set -a
   source "$DIR/tenants/${id}.env"
   set +a
+  mkdir -p "${SHOP_ROOT}/uploads" "${SHOP_ROOT}/data"
   if [ "${STOREFRONT:-}" = "owned" ]; then
     SHOP_ROOT="$SHOP_ROOT" bash "$DIR/deploy/sync-www.sh" --no-build
   else
-    mkdir -p "${SHOP_ROOT}/ps-admin" "${SHOP_ROOT}/uploads" "${SHOP_ROOT}/data"
+    mkdir -p "${SHOP_ROOT}/ps-admin"
     rsync -a --delete "$DIR/dist-admin/" "${SHOP_ROOT}/ps-admin/"
   fi
+  TENANT_DIR="$DIR/tenants/${id}"
+  if [ -d "$TENANT_DIR" ]; then
+    if [ -f "$TENANT_DIR/config.json" ] && [ ! -f "${SHOP_ROOT}/config.json" ]; then
+      cp "$TENANT_DIR/config.json" "${SHOP_ROOT}/config.json"
+    fi
+    for f in catalog.json cms.json seo.json; do
+      if [ -f "$TENANT_DIR/$f" ] && [ ! -f "${SHOP_ROOT}/data/$f" ]; then
+        cp "$TENANT_DIR/$f" "${SHOP_ROOT}/data/$f"
+      fi
+    done
+    if [ -d "$TENANT_DIR/images" ]; then
+      mkdir -p "${SHOP_ROOT}/images/demo"
+      rsync -a "$TENANT_DIR/images/" "${SHOP_ROOT}/images/demo/"
+    fi
+  fi
+  touch "${SHOP_ROOT}/data/seo-redirects.conf"
   systemctl restart "eticaret-admin@${id}"
   echo "tenant ok → ${id} ${SHOP_ORIGIN} ${ADMIN_PORT}"
 done

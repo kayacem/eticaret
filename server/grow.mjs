@@ -61,18 +61,19 @@ export function emptyFeatures() {
 }
 
 function emptyGrow() {
+  const empty = process.env.SEED_MODE === "empty";
   return {
     newsletter: [],
     alerts: [],
     carts: [],
     popup: {
-      enabled: true,
-      title: "İlk siparişe özel",
-      text: "Bültene katıl, yeni yağlar ve indirim kodları gelsin.",
-      coupon: "PURE20",
+      enabled: !empty,
+      title: empty ? "" : "İlk siparişe özel",
+      text: empty ? "" : "Bültene katıl, yeni yağlar ve indirim kodları gelsin.",
+      coupon: empty ? "" : "PURE20",
       delaySec: 8,
     },
-    features: emptyFeatures(),
+    features: { ...emptyFeatures(), popup: !empty },
   };
 }
 
