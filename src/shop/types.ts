@@ -72,10 +72,22 @@ export type ShopConfig = {
   shop: ShopSettings;
 };
 
+export type ThemeHome = "biointense" | "hearth" | "lumen" | "simply" | "velvet" | "market";
+export type ThemeHeader = "classic" | "cta" | "editorial" | "mark" | "search";
+export type ThemeCard = "outline" | "solid" | "quiet";
+
 export type ThemeTokens = {
   id: string;
   name: string;
   hint: string;
   layout: "full" | "framed";
+  home: ThemeHome;
+  header: ThemeHeader;
+  card: ThemeCard;
+  picker?: boolean;
+  fontDisplay: string;
+  fontSerif: string;
+  fontSans?: string;
+  btnRadius: string;
   vars: Record<string, string>;
 };

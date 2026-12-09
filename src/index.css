@@ -31,12 +31,26 @@ body {
 ::selection { background: #c5d4c0; color: #1c1814; }
 .font-serif { font-family: var(--font-serif); }
 .font-display {
-  font-family: var(--font-sans);
+  font-family: var(--font-display, var(--font-sans));
   font-weight: 800;
   color: var(--color-ink);
   letter-spacing: -0.015em;
   line-height: 1.08;
 }
+html:not([data-home="biointense"]) .font-display {
+  text-transform: none !important;
+}
+.th-btn { border-radius: var(--btn-radius, 9999px); }
+.hearth-orb {
+  width: min(100%, 420px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 10px solid var(--color-forest);
+  box-shadow: 0 0 0 7px #c9a84c, 0 24px 60px rgba(40, 24, 8, 0.18);
+  background: var(--color-sand);
+}
+.hearth-orb img { width: 100%; height: 100%; object-fit: cover; }
 .field {
   width: 100%;
   border-radius: 9999px;
@@ -274,11 +288,44 @@ button.ps-nav-a { width: 100%; border: 0; background: none; font: inherit; text-
 .ps-stock li { display: grid; grid-template-columns: 36px 1fr auto; gap: 10px; align-items: center; font-size: 13px; }
 .ps-stock img { width: 36px; height: 36px; border-radius: 10px; object-fit: cover; }
 .ps-stock em { font-style: normal; color: #e11d48; font-weight: 700; font-size: 12px; }
-.ps-theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-.ps-theme { text-align: left; border: 1px solid #eceff2; border-radius: 16px; padding: 14px; background: #fafbfc; cursor: pointer; }
-.ps-theme.is-on { border-color: #111; background: #fff; }
+.ps-theme-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.ps-theme { text-align: left; border: 1px solid #eceff2; border-radius: 16px; padding: 12px; background: #fafbfc; cursor: pointer; }
+.ps-theme.is-on { border-color: #111; background: #fff; box-shadow: 0 8px 24px rgba(17,24,39,.06); }
 .ps-swatches { display: flex; gap: 4px; margin-bottom: 8px; }
 .ps-swatches span { width: 22px; height: 22px; border-radius: 99px; border: 1px solid rgba(0,0,0,.08); }
+.th-mini { border-radius: 12px; overflow: hidden; background: #f7f1e8; border: 1px solid rgba(0,0,0,.06); }
+.th-mini-bar { display: block; height: 8px; background: #1e3d2f; }
+.th-mini-hero { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 8px; padding: 10px; min-height: 72px; align-items: center; }
+.th-mini-copy { display: grid; gap: 5px; }
+.th-mini-copy b { display: block; height: 7px; width: 78%; background: #1a1a1a; border-radius: 4px; }
+.th-mini-copy b:nth-child(2) { width: 55%; }
+.th-mini-copy em { display: block; height: 14px; width: 42%; background: #c47a4a; border-radius: 99px; font-style: normal; }
+.th-mini-pic { display: block; height: 52px; border-radius: 10px; background: #d7c4a8; }
+.th-mini-row { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 0 10px 10px; }
+.th-mini-row span { height: 28px; border-radius: 8px; background: #e8ddd0; }
+.th-mini--sage-earth { background: #fcfaf6; }
+.th-mini--sage-earth .th-mini-bar { background: #1e3d2f; }
+.th-mini--hearth { background: #fffdf9; }
+.th-mini--hearth .th-mini-bar { background: #faf6f0; }
+.th-mini--hearth .th-mini-pic { border-radius: 99px; background: #c9a84c; }
+.th-mini--hearth .th-mini-copy em { background: #c45c26; }
+.th-mini--lumen { background: #faf8f4; }
+.th-mini--lumen .th-mini-bar { background: #1c2a22; }
+.th-mini--lumen .th-mini-hero { grid-template-columns: 1fr; }
+.th-mini--lumen .th-mini-pic { height: 36px; }
+.th-mini--lumen .th-mini-copy em { background: #1c2a22; }
+.th-mini--simply { background: #8a9a72; }
+.th-mini--simply .th-mini-bar { background: #f7f3ea; }
+.th-mini--simply .th-mini-copy b, .th-mini--simply .th-mini-copy em { background: #f7f3ea; }
+.th-mini--simply .th-mini-pic { background: #5c6b48; }
+.th-mini--velvet { background: #fffafb; }
+.th-mini--velvet .th-mini-bar { background: #5c2a3a; }
+.th-mini--velvet .th-mini-copy em { background: #b84a68; }
+.th-mini--velvet .th-mini-pic { border-radius: 99px; background: #e8d0d8; }
+.th-mini--velvet .th-mini-row span { border-radius: 99px; background: #f4e4ea; }
+.th-mini--market { background: #fffdf8; }
+.th-mini--market .th-mini-bar { background: #2a241c; }
+.th-mini--market .th-mini-copy em { background: #b86a28; border-radius: 6px; }
 .ps-check { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 12px; }
 .ps-camp-img { width: 100%; max-height: 180px; object-fit: cover; border-radius: 16px; margin-bottom: 12px; }
 .ps-fields { display: grid; gap: 12px; margin-top: 12px; }

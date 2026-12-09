@@ -6,12 +6,16 @@ import { money, type ShopProduct } from "../data/shop";
 import { useFav } from "../fav";
 import { useGrow } from "../grow/GrowProvider";
 import { useReviews } from "../reviews/ReviewsProvider";
+import { useShop } from "../shop/ShopProvider";
+import { themeById } from "../shop/themes";
 import Stars from "./Stars";
 
 export default function ProductCard({ p }: { p: ShopProduct }) {
   const { add } = useCart();
   const { has, toggle } = useFav();
   const { favorites } = useGrow();
+  const { theme } = useShop();
+  const card = themeById(theme).card;
   const rating = useReviews().of(p.slug);
   const on = has(p.slug);
   const [added, setAdded] = useState(false);
@@ -53,7 +57,7 @@ export default function ProductCard({ p }: { p: ShopProduct }) {
       )}
       {p.stockMode === "out" || (p.stockMode !== "preorder" && (p.stock ?? 1) <= 0) ? (
         <p className="mt-3 text-[11px] tracking-[0.16em] uppercase text-earth">Stokta yok</p>
-      ) : (
+      ) : card !== "quiet" ? (
         <button
           type="button"
           onClick={() => {
@@ -61,15 +65,21 @@ export default function ProductCard({ p }: { p: ShopProduct }) {
             setAdded(true);
             window.setTimeout(() => setAdded(false), 1800);
           }}
-          className={`mt-3 w-full rounded-full py-2 text-[11px] tracking-[0.16em] uppercase transition ${
-            added
-              ? "bg-forest text-cream border border-forest"
-              : "border border-forest/25 hover:bg-forest hover:text-cream"
-          }`}
+          className={
+            card === "solid"
+              ? `th-btn mt-3 w-full py-2.5 text-[12px] font-semibold transition ${
+                  added ? "bg-forest text-cream" : "bg-clay text-white hover:opacity-90"
+                }`
+              : `mt-3 w-full rounded-full py-2 text-[11px] tracking-[0.16em] uppercase transition ${
+                  added
+                    ? "bg-forest text-cream border border-forest"
+                    : "border border-forest/25 hover:bg-forest hover:text-cream"
+                }`
+          }
         >
           {added ? "Eklendi" : p.stockMode === "preorder" ? "Ön sipariş" : "Sepete ekle"}
         </button>
-      )}
+      ) : null}
     </article>
   );
 }

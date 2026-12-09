@@ -58,7 +58,7 @@ const NAV: { to: string; label: string; icon: typeof LayoutDashboard; page: stri
 
 const SET_NAV = [
   { to: "/ps-admin/ayarlar/sistem", label: "Sistem" },
-  { to: "/ps-admin/ayarlar", end: true, label: "Site teması" },
+  { to: "/ps-admin/ayarlar", end: true, label: "Site temaları" },
   { to: "/ps-admin/ayarlar/marka", label: "Marka" },
   { to: "/ps-admin/ayarlar/kampanya", label: "Kampanya" },
 ];

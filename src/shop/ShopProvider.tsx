@@ -5,6 +5,7 @@ import { applyColors, applyTheme } from "./themes";
 import type { ShopConfig } from "./types";
 
 const Ctx = createContext<ShopConfig>(DEFAULT_CONFIG);
+const ReadyCtx = createContext(false);
 
 function merge(data: Partial<ShopConfig> | null): ShopConfig {
   if (!data) return DEFAULT_CONFIG;
@@ -59,6 +60,7 @@ function applyShop(cfg: ShopConfig) {
 
 export function ShopProvider({ children }: { children: ReactNode }) {
   const [cfg, setCfg] = useState<ShopConfig>(DEFAULT_CONFIG);
+  const [ready, setReady] = useState(false);
 
   useEffect(() => {
     fetch(`/config.json?t=${Date.now()}`)
@@ -67,16 +69,25 @@ export function ShopProvider({ children }: { children: ReactNode }) {
         const next = withLocale(merge(data));
         setCfg(next);
       })
-      .catch(() => {});
+      .catch(() => {})
+      .finally(() => setReady(true));
   }, []);
 
   useEffect(() => {
     applyShop(cfg);
   }, [cfg]);
 
-  return <Ctx.Provider value={cfg}>{children}</Ctx.Provider>;
+  return (
+    <Ctx.Provider value={cfg}>
+      <ReadyCtx.Provider value={ready}>{children}</ReadyCtx.Provider>
+    </Ctx.Provider>
+  );
 }
 
 export function useShop() {
   return useContext(Ctx);
+}
+
+export function useShopReady() {
+  return useContext(ReadyCtx);
 }
