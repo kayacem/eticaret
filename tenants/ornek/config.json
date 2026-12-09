@@ -1,36 +1,48 @@
 {
-  "theme": "posa",
+  "theme": "velvet",
   "brand": {
-    "name": "POSA Shop",
-    "tagline": "örnek vitrin",
-    "email": "hello@posa360.com",
-    "whatsapp": "",
-    "promoBar": "POSA360 örnek mağaza · Siparişler gerçek değildir"
+    "name": "NARA",
+    "tagline": "Kadın butiği",
+    "email": "merhaba@ornek.posa360.com",
+    "whatsapp": "905551112233",
+    "promoBar": "1500 ₺ üzeri kargo bedava · 14 gün iade"
   },
   "campaign": {
     "enabled": true,
-    "kicker": "Demo vitrin",
-    "title": "Panelden her şeyi değiştir",
-    "cta": "Mağazayı aç",
-    "href": "/magaza",
-    "image": "/images/demo/hero.svg"
+    "kicker": "Sezon sonu",
+    "title": "Siyah elbisede %20",
+    "cta": "Elbiseyi gör",
+    "href": "/urun/siyah-kayik-elbise",
+    "image": "/images/demo/p-siyah-elbise.jpg"
   },
   "shop": {
     "logo": "/images/demo/logo.svg",
     "favicon": "/images/demo/logo.svg",
     "currency": "TRY",
     "vatDefault": 20,
-    "vatRates": [0, 1, 10, 20],
+    "vatRates": [
+      0,
+      10,
+      20
+    ],
     "pricesIncludeVat": true,
     "locale": "tr",
     "languages": [
-      { "id": "tr", "label": "Türkçe", "enabled": true },
-      { "id": "en", "label": "English", "enabled": true }
+      {
+        "id": "tr",
+        "label": "Türkçe",
+        "enabled": true
+      },
+      {
+        "id": "en",
+        "label": "English",
+        "enabled": true
+      }
     ],
     "maintenance": false,
     "maintenanceMsg": "Mağaza kısa süreliğine bakımda.",
     "social": {
-      "instagram": "",
+      "instagram": "https://instagram.com/",
       "facebook": "",
       "twitter": "",
       "youtube": "",
@@ -38,31 +50,31 @@
       "linkedin": ""
     },
     "contact": {
-      "phone": "",
-      "email": "hello@posa360.com",
-      "whatsapp": "",
-      "address": "Bursa",
-      "hours": "Demo vitrin",
+      "phone": "0212 236 40 10",
+      "email": "merhaba@ornek.posa360.com",
+      "whatsapp": "905551112233",
+      "address": "Abdi İpekçi Cd. No: 18, Nişantaşı / İstanbul",
+      "hours": "Salı–Pazar 11:00–19:30",
       "map": ""
     },
     "invoice": {
-      "title": "POSA360",
-      "taxOffice": "",
-      "taxNo": "",
+      "title": "Nara Atelier Tekstil Ltd. Şti.",
+      "taxOffice": "Şişli",
+      "taxNo": "6120345678",
       "mersis": "",
-      "tradeReg": "",
-      "address": "",
-      "city": "Bursa",
-      "email": "hello@posa360.com",
-      "phone": ""
+      "tradeReg": "İstanbul 384221",
+      "address": "Abdi İpekçi Cd. No: 18",
+      "city": "İstanbul",
+      "email": "merhaba@ornek.posa360.com",
+      "phone": "0212 236 40 10"
     },
     "colors": {
-      "forest": "#111111",
-      "sage": "#5c6b32",
-      "clay": "#171717",
-      "cream": "#f3f4ef",
-      "paper": "#fbfcf8",
-      "ink": "#111111"
+      "forest": "#5c2a3a",
+      "sage": "#a85a72",
+      "clay": "#b84a68",
+      "cream": "#f8eef2",
+      "paper": "#fffafb",
+      "ink": "#2a1820"
     }
   }
 }

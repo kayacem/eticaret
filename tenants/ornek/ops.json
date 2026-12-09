@@ -1,0 +1,757 @@
+{
+  "orders": [
+    {
+      "id": "N-2418",
+      "createdAt": "2026-12-09T16:10:00+03:00",
+      "customer": {
+        "name": "Ayşe Yılmaz",
+        "phone": "5324411020",
+        "email": "ayse.yilmaz@example.com"
+      },
+      "address": {
+        "line": "Vali Konağı Cd. No: 42 D: 6",
+        "city": "Şişli / İstanbul",
+        "zip": "34365"
+      },
+      "invoice": {
+        "name": "Ayşe Yılmaz",
+        "type": "bireysel",
+        "taxNo": "",
+        "taxOffice": "",
+        "address": "Vali Konağı Cd. No: 42 D: 6, Şişli / İstanbul"
+      },
+      "items": [
+        {
+          "slug": "siyah-kayik-elbise",
+          "name": "Siyah kayık yaka elbise",
+          "qty": 1,
+          "price": 1990,
+          "image": "/images/demo/p-siyah-elbise.jpg",
+          "kind": "elbise"
+        },
+        {
+          "slug": "inci-kupe",
+          "name": "İnci küpe",
+          "qty": 1,
+          "price": 490,
+          "image": "/images/demo/p-inci.jpg",
+          "kind": "aksesuar"
+        }
+      ],
+      "payment": "Kart",
+      "paid": true,
+      "cargo": {
+        "company": "",
+        "tracking": ""
+      },
+      "notes": [
+        {
+          "at": "2026-12-09T16:10:00+03:00",
+          "text": "Akşam kargo olmasın.",
+          "by": "Ayşe Yılmaz"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-09T16:10:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "pending"
+        }
+      ],
+      "status": "pending",
+      "total": 2480
+    },
+    {
+      "id": "N-2417",
+      "createdAt": "2026-12-08T11:11:00+03:00",
+      "customer": {
+        "name": "Elif Demir",
+        "phone": "5332201987",
+        "email": "elif.demir@example.com"
+      },
+      "address": {
+        "line": "Moda Cd. No: 88/3",
+        "city": "Kadıköy / İstanbul",
+        "zip": "34710"
+      },
+      "invoice": {
+        "name": "Elif Demir",
+        "type": "bireysel",
+        "taxNo": "",
+        "taxOffice": "",
+        "address": "Moda Cd. No: 88/3, Kadıköy / İstanbul"
+      },
+      "items": [
+        {
+          "slug": "keten-midi-elbise",
+          "name": "Keten midi elbise",
+          "qty": 1,
+          "price": 2890,
+          "image": "/images/demo/p-keten-midi.jpg",
+          "kind": "elbise"
+        },
+        {
+          "slug": "keten-oversize-gomlek",
+          "name": "Keten oversize gömlek",
+          "qty": 1,
+          "price": 1290,
+          "image": "/images/demo/p-keten-gomlek.jpg",
+          "kind": "ust"
+        }
+      ],
+      "payment": "Kart",
+      "paid": true,
+      "cargo": {
+        "company": "Yurtiçi Kargo",
+        "tracking": ""
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-12-08T11:11:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "pending"
+        },
+        {
+          "at": "2026-12-09T13:20:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "packing",
+          "by": "NARA"
+        }
+      ],
+      "status": "packing",
+      "total": 4180
+    },
+    {
+      "id": "N-2416",
+      "createdAt": "2026-12-07T19:12:00+03:00",
+      "customer": {
+        "name": "Zeynep Kaya",
+        "phone": "5421183344",
+        "email": "zeynep.kaya@example.com"
+      },
+      "address": {
+        "line": "Fevzi Çakmak Cd. 15/2",
+        "city": "Nilüfer / Bursa",
+        "zip": "16110"
+      },
+      "invoice": {
+        "name": "Zeynep Kaya",
+        "type": "bireysel",
+        "taxNo": "",
+        "taxOffice": "",
+        "address": "Fevzi Çakmak Cd. 15/2, Nilüfer / Bursa"
+      },
+      "items": [
+        {
+          "slug": "deri-tote",
+          "name": "Deri tote çanta",
+          "qty": 1,
+          "price": 2490,
+          "image": "/images/demo/p-tote.jpg",
+          "kind": "canta"
+        }
+      ],
+      "payment": "Havale / EFT",
+      "paid": true,
+      "cargo": {
+        "company": "Aras Kargo",
+        "tracking": "AR23881122",
+        "status": "yolda"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-12-07T19:12:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "pending"
+        },
+        {
+          "at": "2026-12-08T21:20:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "shipping",
+          "by": "NARA"
+        }
+      ],
+      "status": "shipping",
+      "total": 2490
+    },
+    {
+      "id": "N-2415",
+      "createdAt": "2026-12-06T13:13:00+03:00",
+      "customer": {
+        "name": "Melis Arslan",
+        "phone": "5056672211",
+        "email": "melis.arslan@example.com"
+      },
+      "address": {
+        "line": "Kıbrıs Şehitleri Cd. 120/4",
+        "city": "Konak / İzmir",
+        "zip": "35220"
+      },
+      "invoice": {
+        "name": "Melis Arslan",
+        "type": "bireysel",
+        "taxNo": "",
+        "taxOffice": "",
+        "address": "Kıbrıs Şehitleri Cd. 120/4, Konak / İzmir"
+      },
+      "items": [
+        {
+          "slug": "kasmer-triko",
+          "name": "Kaşmir triko",
+          "qty": 1,
+          "price": 2190,
+          "image": "/images/demo/p-kasmer.jpg",
+          "kind": "triko"
+        },
+        {
+          "slug": "ipek-esarp",
+          "name": "İpek eşarp",
+          "qty": 1,
+          "price": 590,
+          "image": "/images/demo/p-esarp.jpg",
+          "kind": "aksesuar"
+        }
+      ],
+      "payment": "Kart",
+      "paid": true,
+      "cargo": {
+        "company": "MNG Kargo",
+        "tracking": "MNG904412",
+        "status": "teslim"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-12-06T13:13:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "pending"
+        },
+        {
+          "at": "2026-12-07T15:20:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "complete",
+          "by": "NARA"
+        }
+      ],
+      "status": "complete",
+      "total": 2780
+    },
+    {
+      "id": "N-2414",
+      "createdAt": "2026-12-05T10:14:00+03:00",
+      "customer": {
+        "name": "Deniz Aksoy",
+        "phone": "5369901122",
+        "email": "deniz.aksoy@example.com"
+      },
+      "address": {
+        "line": "Tunalı Hilmi Cd. 96/8",
+        "city": "Çankaya / Ankara",
+        "zip": "06680"
+      },
+      "invoice": {
+        "name": "Deniz Aksoy",
+        "type": "bireysel",
+        "taxNo": "",
+        "taxOffice": "",
+        "address": "Tunalı Hilmi Cd. 96/8, Çankaya / Ankara"
+      },
+      "items": [
+        {
+          "slug": "cicekli-yazlik-elbise",
+          "name": "Çiçekli yazlık elbise",
+          "qty": 1,
+          "price": 1790,
+          "image": "/images/demo/p-cicekli.jpg",
+          "kind": "elbise"
+        },
+        {
+          "slug": "hasir-canta",
+          "name": "Hasır çanta",
+          "qty": 1,
+          "price": 790,
+          "image": "/images/demo/p-hasir.jpg",
+          "kind": "canta"
+        }
+      ],
+      "payment": "Kapıda",
+      "paid": false,
+      "cargo": {
+        "company": "PTT Kargo",
+        "tracking": "PTT661209"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-12-05T10:14:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "pending"
+        },
+        {
+          "at": "2026-12-06T12:20:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "shipping",
+          "by": "NARA"
+        }
+      ],
+      "status": "shipping",
+      "total": 2580
+    },
+    {
+      "id": "N-2413",
+      "createdAt": "2026-12-04T15:15:00+03:00",
+      "customer": {
+        "name": "Selin Koç",
+        "phone": "5443317788",
+        "email": "selin.koc@example.com"
+      },
+      "address": {
+        "line": "Vali Konağı Cd. No: 42 D: 6",
+        "city": "Şişli / İstanbul",
+        "zip": "34365"
+      },
+      "invoice": {
+        "name": "Selin Koç",
+        "type": "bireysel",
+        "taxNo": "",
+        "taxOffice": "",
+        "address": "Vali Konağı Cd. No: 42 D: 6, Şişli / İstanbul"
+      },
+      "items": [
+        {
+          "slug": "mini-capraz-canta",
+          "name": "Mini çapraz çanta",
+          "qty": 1,
+          "price": 1290,
+          "image": "/images/demo/p-capraz.jpg",
+          "kind": "canta"
+        },
+        {
+          "slug": "altin-zincir-kolye",
+          "name": "Altın zincir kolye",
+          "qty": 1,
+          "price": 690,
+          "image": "/images/demo/p-zincir.jpg",
+          "kind": "aksesuar"
+        }
+      ],
+      "payment": "Kart",
+      "paid": true,
+      "cargo": {
+        "company": "Yurtiçi Kargo",
+        "tracking": "YK5521903",
+        "status": "teslim"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-12-04T15:15:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "pending"
+        },
+        {
+          "at": "2026-12-05T17:20:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "complete",
+          "by": "NARA"
+        }
+      ],
+      "status": "complete",
+      "total": 1980
+    },
+    {
+      "id": "N-2412",
+      "createdAt": "2026-12-03T09:16:00+03:00",
+      "customer": {
+        "name": "İrem Şahin",
+        "phone": "5302256677",
+        "email": "irem.sahin@example.com"
+      },
+      "address": {
+        "line": "Moda Cd. No: 88/3",
+        "city": "Kadıköy / İstanbul",
+        "zip": "34710"
+      },
+      "invoice": {
+        "name": "İrem Şahin",
+        "type": "bireysel",
+        "taxNo": "",
+        "taxOffice": "",
+        "address": "Moda Cd. No: 88/3, Kadıköy / İstanbul"
+      },
+      "items": [
+        {
+          "slug": "beyaz-poplin-gomlek",
+          "name": "Beyaz poplin gömlek",
+          "qty": 1,
+          "price": 990,
+          "image": "/images/demo/p-poplin.jpg",
+          "kind": "ust"
+        },
+        {
+          "slug": "fig-soya-mum",
+          "name": "İncir soya mum",
+          "qty": 2,
+          "price": 420,
+          "image": "/images/demo/p-mum.jpg",
+          "kind": "ev"
+        }
+      ],
+      "payment": "Kart",
+      "paid": true,
+      "cargo": {
+        "company": "HepsiJet",
+        "tracking": "HJ100288"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-12-03T09:16:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "pending"
+        },
+        {
+          "at": "2026-12-04T11:20:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "complete",
+          "by": "NARA"
+        }
+      ],
+      "status": "complete",
+      "total": 1830
+    },
+    {
+      "id": "N-2411",
+      "createdAt": "2026-12-02T18:17:00+03:00",
+      "customer": {
+        "name": "Pınar Çelik",
+        "phone": "5551189900",
+        "email": "pinar.celik@example.com"
+      },
+      "address": {
+        "line": "Fevzi Çakmak Cd. 15/2",
+        "city": "Nilüfer / Bursa",
+        "zip": "16110"
+      },
+      "invoice": {
+        "name": "Pınar Çelik",
+        "type": "bireysel",
+        "taxNo": "",
+        "taxOffice": "",
+        "address": "Fevzi Çakmak Cd. 15/2, Nilüfer / Bursa"
+      },
+      "items": [
+        {
+          "slug": "ipek-bluz",
+          "name": "İpek bluz",
+          "qty": 1,
+          "price": 1590,
+          "image": "/images/demo/p-ipek-bluz.jpg",
+          "kind": "ust"
+        }
+      ],
+      "payment": "Havale / EFT",
+      "paid": false,
+      "cargo": {
+        "company": "",
+        "tracking": ""
+      },
+      "notes": [
+        {
+          "at": "2026-12-02T18:17:00+03:00",
+          "text": "Yanlış beden, iptal.",
+          "by": "Pınar Çelik"
+        }
+      ],
+      "history": [
+        {
+          "at": "2026-12-02T18:17:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "pending"
+        },
+        {
+          "at": "2026-12-03T20:20:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "cancel",
+          "by": "NARA"
+        }
+      ],
+      "status": "cancel",
+      "total": 1590
+    },
+    {
+      "id": "N-2410",
+      "createdAt": "2026-12-01T12:18:00+03:00",
+      "customer": {
+        "name": "Ceren Aydın",
+        "phone": "5327784455",
+        "email": "ceren.aydin@example.com"
+      },
+      "address": {
+        "line": "Vali Konağı Cd. No: 42 D: 6",
+        "city": "Şişli / İstanbul",
+        "zip": "34365"
+      },
+      "invoice": {
+        "name": "Ceren Aydın",
+        "type": "bireysel",
+        "taxNo": "",
+        "taxOffice": "",
+        "address": "Vali Konağı Cd. No: 42 D: 6, Şişli / İstanbul"
+      },
+      "items": [
+        {
+          "slug": "keten-midi-elbise",
+          "name": "Keten midi elbise",
+          "qty": 1,
+          "price": 2890,
+          "image": "/images/demo/p-keten-midi.jpg",
+          "kind": "elbise"
+        },
+        {
+          "slug": "deri-tote",
+          "name": "Deri tote çanta",
+          "qty": 1,
+          "price": 2490,
+          "image": "/images/demo/p-tote.jpg",
+          "kind": "canta"
+        }
+      ],
+      "payment": "Kart",
+      "paid": true,
+      "cargo": {
+        "company": "Yurtiçi Kargo",
+        "tracking": "YK441002"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-12-01T12:18:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "pending"
+        },
+        {
+          "at": "2026-12-02T14:20:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "return",
+          "by": "NARA"
+        }
+      ],
+      "status": "return",
+      "total": 5380
+    },
+    {
+      "id": "N-2409",
+      "createdAt": "2026-11-29T17:20:00+03:00",
+      "customer": {
+        "name": "Merve Öz",
+        "phone": "5412231100",
+        "email": "merve.oz@example.com"
+      },
+      "address": {
+        "line": "Kıbrıs Şehitleri Cd. 120/4",
+        "city": "Konak / İzmir",
+        "zip": "35220"
+      },
+      "invoice": {
+        "name": "Merve Öz",
+        "type": "bireysel",
+        "taxNo": "",
+        "taxOffice": "",
+        "address": "Kıbrıs Şehitleri Cd. 120/4, Konak / İzmir"
+      },
+      "items": [
+        {
+          "slug": "el-yapimi-kase",
+          "name": "El yapımı seramik kase",
+          "qty": 2,
+          "price": 380,
+          "image": "/images/demo/p-kase.jpg",
+          "kind": "ev"
+        },
+        {
+          "slug": "fig-soya-mum",
+          "name": "İncir soya mum",
+          "qty": 1,
+          "price": 420,
+          "image": "/images/demo/p-mum.jpg",
+          "kind": "ev"
+        }
+      ],
+      "payment": "Kart",
+      "paid": true,
+      "cargo": {
+        "company": "Aras Kargo",
+        "tracking": "AR220044",
+        "status": "teslim"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-11-29T17:20:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "pending"
+        },
+        {
+          "at": "2026-11-30T19:20:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "complete",
+          "by": "NARA"
+        }
+      ],
+      "status": "complete",
+      "total": 1180
+    },
+    {
+      "id": "N-2408",
+      "createdAt": "2026-11-27T14:22:00+03:00",
+      "customer": {
+        "name": "Ayşe Yılmaz",
+        "phone": "5324411020",
+        "email": "ayse.yilmaz@example.com"
+      },
+      "address": {
+        "line": "Vali Konağı Cd. No: 42 D: 6",
+        "city": "Şişli / İstanbul",
+        "zip": "34365"
+      },
+      "invoice": {
+        "name": "Ayşe Yılmaz",
+        "type": "kurumsal",
+        "taxNo": "1234567890",
+        "taxOffice": "Şişli",
+        "address": "Vali Konağı Cd. No: 42 D: 6, Şişli / İstanbul"
+      },
+      "items": [
+        {
+          "slug": "kasmer-triko",
+          "name": "Kaşmir triko",
+          "qty": 1,
+          "price": 2190,
+          "image": "/images/demo/p-kasmer.jpg",
+          "kind": "triko"
+        }
+      ],
+      "payment": "Kart",
+      "paid": true,
+      "cargo": {
+        "company": "Yurtiçi Kargo",
+        "tracking": "YK338821",
+        "status": "teslim"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-11-27T14:22:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "pending"
+        },
+        {
+          "at": "2026-11-28T16:20:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "complete",
+          "by": "NARA"
+        }
+      ],
+      "status": "complete",
+      "total": 2190
+    },
+    {
+      "id": "N-2407",
+      "createdAt": "2026-11-25T11:24:00+03:00",
+      "customer": {
+        "name": "Elif Demir",
+        "phone": "5332201987",
+        "email": "elif.demir@example.com"
+      },
+      "address": {
+        "line": "Moda Cd. No: 88/3",
+        "city": "Kadıköy / İstanbul",
+        "zip": "34710"
+      },
+      "invoice": {
+        "name": "Elif Demir",
+        "type": "bireysel",
+        "taxNo": "",
+        "taxOffice": "",
+        "address": "Moda Cd. No: 88/3, Kadıköy / İstanbul"
+      },
+      "items": [
+        {
+          "slug": "siyah-kayik-elbise",
+          "name": "Siyah kayık yaka elbise",
+          "qty": 1,
+          "price": 1990,
+          "image": "/images/demo/p-siyah-elbise.jpg",
+          "kind": "elbise"
+        },
+        {
+          "slug": "mini-capraz-canta",
+          "name": "Mini çapraz çanta",
+          "qty": 1,
+          "price": 1290,
+          "image": "/images/demo/p-capraz.jpg",
+          "kind": "canta"
+        },
+        {
+          "slug": "inci-kupe",
+          "name": "İnci küpe",
+          "qty": 1,
+          "price": 490,
+          "image": "/images/demo/p-inci.jpg",
+          "kind": "aksesuar"
+        }
+      ],
+      "payment": "Kart",
+      "paid": true,
+      "cargo": {
+        "company": "MNG Kargo",
+        "tracking": "MNG771200",
+        "status": "teslim"
+      },
+      "notes": [],
+      "history": [
+        {
+          "at": "2026-11-25T11:24:00+03:00",
+          "action": "created",
+          "by": "sistem",
+          "to": "pending"
+        },
+        {
+          "at": "2026-11-26T13:20:00+03:00",
+          "action": "status",
+          "from": "pending",
+          "to": "complete",
+          "by": "NARA"
+        }
+      ],
+      "status": "complete",
+      "total": 3770
+    }
+  ],
+  "inventory": [],
+  "lowStock": 3
+}

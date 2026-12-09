@@ -1,32 +1,42 @@
 {
   "hero": {
-    "kicker": "POSA360 örnek vitrin",
-    "title": "BİR MAĞAZA.\nBİR PANEL.\nBÜTÜN SİTELER.",
-    "text": "Bu sayfa POSA360 e-ticaret motorunun örnek vitrini. Ürün, sepet, ödeme ve yönetim panelini burada dene — biointense ve odd’a dokunmadan.",
-    "cta": "Mağazayı aç",
+    "kicker": "Yeni sezon",
+    "title": "Sade formlar.\nRahat kumaşlar.",
+    "text": "Nişantaşı’nda bir kadın butiği: keten elbise, ipek bluz, deri çanta. Az parça, net kesim.",
+    "cta": "Koleksiyonu aç",
     "ctaHref": "/magaza",
-    "secondary": "Yönetim paneli",
-    "secondaryHref": "/ps-admin",
-    "image": "/images/demo/hero.svg",
-    "badgeImage": "/images/demo/p-sehpa.svg",
-    "badgeTitle": "Meşe sehpa",
-    "badgeSub": "Örnek ürün",
-    "customers": "Demo katalog · 8 ürün",
-    "trust1Title": "Aynı motor",
-    "trust1Text": "Kod değişince bütün kiracılar alır",
-    "trust2Title": "Kendi datası",
-    "trust2Text": "Biointense ve Odd ayrı durur"
+    "secondary": "Elbiseler",
+    "secondaryHref": "/magaza/elbise",
+    "image": "/images/demo/hero.jpg",
+    "badgeImage": "/images/demo/p-keten-midi.jpg",
+    "badgeTitle": "Keten midi",
+    "badgeSub": "2.890 ₺",
+    "customers": "12.000+ sipariş · Nişantaşı",
+    "trust1Title": "Ücretsiz kargo",
+    "trust1Text": "1.500 ₺ üzeri",
+    "trust2Title": "14 gün iade",
+    "trust2Text": "Etiketli ürün"
   },
   "slides": [
     {
       "id": "s1",
       "enabled": true,
-      "kicker": "Örnek koleksiyon",
-      "title": "EV & YAŞAM",
-      "text": "Oturma, aydınlatma, dekor, tekstil — panelden değiştirebileceğin demo kayıtlar.",
-      "image": "/images/demo/slide.svg",
-      "href": "/magaza",
-      "cta": "Koleksiyonu aç"
+      "kicker": "Elbise",
+      "title": "Yaz akşamı",
+      "text": "Keten ve viskon elbiseler. Midi boy, kayık yaka, çiçekli.",
+      "image": "/images/demo/slide-1.jpg",
+      "href": "/magaza/elbise",
+      "cta": "Elbiseleri gör"
+    },
+    {
+      "id": "s2",
+      "enabled": true,
+      "kicker": "Çanta",
+      "title": "Günlük deri",
+      "text": "Tote, çapraz ve hasır. Şehir ve yaz için.",
+      "image": "/images/demo/slide-2.jpg",
+      "href": "/magaza/canta",
+      "cta": "Çantaları gör"
     }
   ],
   "sections": {
@@ -38,93 +48,188 @@
     "arrivals": true,
     "valuesTitle": "",
     "catsTitle": "Kategoriye göre",
-    "arrivalsTitle": "Öne çıkanlar"
+    "arrivalsTitle": "Bu hafta öne çıkanlar"
   },
   "values": [
-    { "t": "Tek kod", "d": "Bütün mağazalar aynı motor" },
-    { "t": "Ayrı data", "d": "Her kiracı kendi kataloğu" },
-    { "t": "Hazır panel", "d": "Sipariş, stok, ödeme, SEO" },
-    { "t": "Demo", "d": "Siparişler gerçek değildir" }
+    {
+      "t": "Türkiye’den kargo",
+      "d": "1–3 iş günü"
+    },
+    {
+      "t": "Kolay iade",
+      "d": "14 gün, etiketli"
+    },
+    {
+      "t": "Özenli paket",
+      "d": "Butik kutusu"
+    },
+    {
+      "t": "Danışma",
+      "d": "Beden ve kumaş"
+    }
   ],
   "banners": [
     {
       "id": "b1",
       "enabled": true,
-      "kicker": "Yönetim paneli",
-      "title": "/ps-admin ile dene",
-      "cta": "Panele gir",
-      "href": "/ps-admin",
-      "image": "/images/demo/slide.svg"
+      "kicker": "Siyah klasik",
+      "title": "Kayık yaka elbise\nşimdi 1.990 ₺",
+      "cta": "İncele",
+      "href": "/urun/siyah-kayik-elbise",
+      "image": "/images/demo/p-siyah-elbise.jpg"
     }
   ],
   "about": {
-    "kicker": "Kurumsal",
-    "title": "POSA SHOP",
-    "body": "Bu mağaza bir müşteri sitesi değil. POSA360 e-ticaret ürününün örnek vitrini.\n\nBurada ürün ekler, stok düşer, sepet ve ödeme akışını görürsün. Biointense ve ODD NEST kendi datalarıyla durur; bu ortam onlara karışmaz.",
-    "image": "/images/demo/logo.svg",
-    "valuesTitle": "Ne işe yarar",
-    "missionTitle": "Amaç",
-    "mission": "Yeni özelliği müşteri sitelerine basmadan önce burada denemek.",
-    "visionTitle": "Yapı",
-    "vision": "Tek repo, kiracı başına env + data. Kod bir kez yazılır.",
-    "socialTitle": "Not",
-    "social": "Sipariş, ödeme ve kargo bu vitrinde demodur.",
-    "founderTitle": "",
-    "founderLead": "",
-    "founderBody": "",
-    "founderName": "",
-    "founderRole": "",
+    "kicker": "Butik",
+    "title": "NARA",
+    "body": "NARA, Nişantaşı’nda küçük bir kadın butiğidir. Az stok, seçilmiş kumaş, sade kesim.\n\nBu vitrin POSA360 örnek mağazasıdır; siparişler test içindir.",
+    "image": "/images/demo/blog-1.jpg",
+    "valuesTitle": "Nasıl seçiyoruz",
+    "missionTitle": "Misyon",
+    "mission": "Gardıropta uzun duran parçalar. Trend değil, kumaş ve kesim.",
+    "visionTitle": "Atölye",
+    "vision": "Küçük parti, dikkatli dikim, şeffaf stok.",
+    "socialTitle": "Mağaza",
+    "social": "Nişantaşı’nda deneme kabini ve tadilat. Online sipariş 1–3 günde kargoda.",
+    "founderTitle": "Kurucudan",
+    "founderLead": "Az parça, doğru kumaş.",
+    "founderBody": "Her sezon 40 parça geçmiyoruz. Denemeden fotoğraf çekmiyoruz.",
+    "founderName": "Deniz Kara",
+    "founderRole": "Kurucu",
     "founderImage": "",
     "marketTitle": ""
   },
   "contact": {
     "kicker": "İletişim",
-    "title": "Demo",
-    "text": "Bu bir örnek vitrin. Gerçek sipariş ve destek biointense / odd üzerinden yürür.",
-    "address": "POSA360 · Bursa",
-    "hours": "Demo"
+    "title": "Mağazaya gelin",
+    "text": "Beden, kumaş ve tadilat için yazın veya Nişantaşı’na uğrayın.",
+    "address": "Abdi İpekçi Cd. No: 18, Nişantaşı / İstanbul",
+    "hours": "Salı–Pazar 11:00–19:30"
   },
   "faq": [
     {
-      "q": "Bu site gerçek satış yapıyor mu?",
-      "a": "Hayır. POSA360 örnek vitrinidir. Siparişler gerçek teslimat üretmez."
+      "q": "Kargo ne kadar sürer?",
+      "a": "İstanbul 1 iş günü, diğer iller 2–3 iş günü. 1.500 ₺ üzeri ücretsiz."
     },
     {
-      "q": "Biointense veya Odd değişir mi?",
-      "a": "Hayır. Bu kiracı ayrı klasör ve portta çalışır."
+      "q": "İade nasıl?",
+      "a": "14 gün içinde etiketli ve giyilmemiş ürünleri iade edebilirsiniz."
     },
     {
-      "q": "Paneli nereden açarım?",
-      "a": "https://ornek.posa360.com/ps-admin"
+      "q": "Beden tablosu var mı?",
+      "a": "Ürün sayfasında ölçü yazıyor. Emin değilseniz WhatsApp’tan sorun."
+    },
+    {
+      "q": "Bu site gerçek satış mı?",
+      "a": "POSA360 örnek vitrinidir. Siparişler test kaydıdır, kargo çıkmaz."
     }
   ],
-  "terms": { "title": "Kullanım koşulları", "body": "" },
-  "privacy": { "title": "Gizlilik", "body": "" },
-  "kvkk": { "title": "KVKK aydınlatma", "body": "" },
-  "distance": { "title": "Mesafeli satış sözleşmesi", "body": "" },
-  "shipping": { "title": "Teslimat ve kargo", "body": "" },
-  "returns": { "title": "İptal ve iade", "body": "" },
-  "posts": [],
+  "terms": {
+    "title": "Kullanım koşulları",
+    "body": "Bu metin örnek vitrin içindir. NARA, POSA360 test mağazasıdır; siparişler gerçek teslimat üretmez."
+  },
+  "privacy": {
+    "title": "Gizlilik",
+    "body": "Bu metin örnek vitrin içindir. NARA, POSA360 test mağazasıdır; siparişler gerçek teslimat üretmez."
+  },
+  "kvkk": {
+    "title": "KVKK aydınlatma",
+    "body": "Bu metin örnek vitrin içindir. NARA, POSA360 test mağazasıdır; siparişler gerçek teslimat üretmez."
+  },
+  "distance": {
+    "title": "Mesafeli satış sözleşmesi",
+    "body": "Bu metin örnek vitrin içindir. NARA, POSA360 test mağazasıdır; siparişler gerçek teslimat üretmez."
+  },
+  "shipping": {
+    "title": "Teslimat ve kargo",
+    "body": "1.500 ₺ üzeri kargo ücretsiz. Yurtiçi, Aras ve MNG."
+  },
+  "returns": {
+    "title": "İptal ve iade",
+    "body": "14 gün cayma. Etiketli ürün, orijinal paket."
+  },
+  "posts": [
+    {
+      "slug": "keten-nasil-yikanir",
+      "title": "Keten nasıl yıkanır",
+      "excerpt": "Soğuk su, ters çevir, asarak kurut.",
+      "body": "Keteni makinede hassas programda, 30 derecede yıkayın. Kurutma makinesi kumaşı bozar. Hâlâ nemliyken asın, kırışık azalır.",
+      "image": "/images/demo/blog-1.jpg",
+      "at": "2026-11-18",
+      "published": true
+    },
+    {
+      "slug": "siyah-elbise-ne-ile-kombinlenir",
+      "title": "Siyah elbise, üç kombin",
+      "excerpt": "Gündüz keten gömlek, akşam zincir, kış kaşmir.",
+      "body": "Kayık yaka siyah elbise tek başına durur. Üstüne oversize keten gömlek; akşam mini çapraz ve inci; kışın kaşmir triko omuzda.",
+      "image": "/images/demo/blog-3.jpg",
+      "at": "2026-11-28",
+      "published": true
+    },
+    {
+      "slug": "canta-secimi",
+      "title": "Günlük çanta nasıl seçilir",
+      "excerpt": "Tote işe, çapraz akşama, hasır yaza.",
+      "body": "Laptop varsa tote. Eller serbest olsun diyorsanız çapraz. Tatil ve pazar için hasır yeter.",
+      "image": "/images/demo/blog-2.jpg",
+      "at": "2026-12-02",
+      "published": true
+    }
+  ],
   "menu": [
-    { "to": "/", "label": "Anasayfa", "enabled": true },
-    { "to": "/magaza", "label": "Mağaza", "enabled": true },
-    { "to": "/kurumsal", "label": "Kurumsal", "enabled": true },
-    { "to": "/iletisim", "label": "İletişim", "enabled": true }
+    {
+      "to": "/",
+      "label": "Anasayfa",
+      "enabled": true
+    },
+    {
+      "to": "/magaza",
+      "label": "Mağaza",
+      "enabled": true
+    },
+    {
+      "to": "/magaza/elbise",
+      "label": "Elbise",
+      "enabled": true
+    },
+    {
+      "to": "/kurumsal",
+      "label": "Butik",
+      "enabled": true
+    },
+    {
+      "to": "/iletisim",
+      "label": "İletişim",
+      "enabled": true
+    }
   ],
   "footer": {
-    "col1Title": "Demo",
-    "col1Text": "POSA360 örnek e-ticaret vitrini.\nSiparişler gerçek değildir.",
-    "col2Title": "Panel",
-    "col2Text": "Ürün, sipariş ve ayarlar /ps-admin altında.",
-    "col3Title": "POSA360",
-    "col3Text": "Tek motor, çok mağaza.",
-    "col3Href": "/ps-admin",
-    "col3Cta": "Panele gir",
+    "col1Title": "Kargo",
+    "col1Text": "1.500 ₺ üzeri ücretsiz.\n1–3 iş günü teslimat.",
+    "col2Title": "Bülten",
+    "col2Text": "Yeni sezon ve özel kesimler.",
+    "col3Title": "NARA",
+    "col3Text": "Nişantaşı kadın butiği.\nSalı–Pazar 11:00–19:30",
+    "col3Href": "/kurumsal",
+    "col3Cta": "Hikâyemiz",
     "links": [
-      { "to": "/kurumsal", "label": "Kurumsal" },
-      { "to": "/iletisim", "label": "İletişim" },
-      { "to": "/magaza", "label": "Mağaza" },
-      { "to": "/ps-admin", "label": "Panel" }
+      {
+        "to": "/kurumsal",
+        "label": "Butik"
+      },
+      {
+        "to": "/iletisim",
+        "label": "İletişim"
+      },
+      {
+        "to": "/magaza",
+        "label": "Mağaza"
+      },
+      {
+        "to": "/iade-iptal",
+        "label": "İade"
+      }
     ]
   }
 }

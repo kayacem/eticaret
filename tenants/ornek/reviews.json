@@ -1,0 +1,82 @@
+{
+  "reviews": [
+    {
+      "id": "r-n1",
+      "slug": "keten-midi-elbise",
+      "product": "Keten midi elbise",
+      "name": "Ayşe Y.",
+      "rating": 5,
+      "title": "Kumaş çok iyi",
+      "body": "Terletmedi, ütü az istedi. Midi boy tam oturdu.",
+      "photos": [],
+      "at": "2026-11-28T14:20:00+03:00",
+      "status": "approved",
+      "reported": false,
+      "reply": {
+        "text": "Sevindik Ayşe Hanım.",
+        "at": "2026-11-29T14:20:00+03:00",
+        "by": "NARA"
+      }
+    },
+    {
+      "id": "r-n2",
+      "slug": "siyah-kayik-elbise",
+      "product": "Siyah kayık yaka elbise",
+      "name": "Elif D.",
+      "rating": 5,
+      "title": "Davette giydim",
+      "body": "Kalıp düzgün, dekolte abartısız. 38 aldım, tam oldu.",
+      "photos": [],
+      "at": "2026-11-30T14:20:00+03:00",
+      "status": "approved"
+    },
+    {
+      "id": "r-n3",
+      "slug": "deri-tote",
+      "product": "Deri tote çanta",
+      "name": "Zeynep K.",
+      "rating": 4,
+      "title": "Laptop sığdı",
+      "body": "13 inç MacBook rahat girdi. Deri kokusu ilk gün yoğundu, geçti.",
+      "photos": [],
+      "at": "2026-12-03T14:20:00+03:00",
+      "status": "approved"
+    },
+    {
+      "id": "r-n4",
+      "slug": "kasmer-triko",
+      "product": "Kaşmir triko",
+      "name": "Melis A.",
+      "rating": 5,
+      "title": "Yumuşak",
+      "body": "Tüylenmedi henüz. Siyah elbisenin üstüne de güzel duruyor.",
+      "photos": [],
+      "at": "2026-12-05T14:20:00+03:00",
+      "status": "approved"
+    },
+    {
+      "id": "r-n5",
+      "slug": "fig-soya-mum",
+      "product": "İncir soya mum",
+      "name": "Merve Ö.",
+      "rating": 5,
+      "title": "Koku evde kaldı",
+      "body": "Ağır değil. 3 saatte oda doluyor.",
+      "photos": [],
+      "at": "2026-12-06T14:20:00+03:00",
+      "status": "approved"
+    },
+    {
+      "id": "r-n6",
+      "slug": "hasir-canta",
+      "product": "Hasır çanta",
+      "name": "Deniz A.",
+      "rating": 3,
+      "title": "Sap biraz sert",
+      "body": "Görünüş güzel, omuz sapı ilk kullanımda batıyor.",
+      "photos": [],
+      "at": "2026-12-07T14:20:00+03:00",
+      "status": "pending"
+    }
+  ]
+}
