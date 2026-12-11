@@ -121,33 +121,9 @@ export default function Members() {
       <div className="ps-head">
         <div>
           <h1>Üyeler</h1>
-          <p className="ps-sub">Vitrin kaydı, Google girişi ve hesap aktivasyonu</p>
+          <p className="ps-sub">Kayıt, bakiye yükleme, aktivasyon ve Google girişi</p>
         </div>
       </div>
-
-      <article className="ps-card" style={{ marginBottom: 14 }}>
-        <h2>Google ile giriş</h2>
-        <p className="ps-sub">
-          Google Cloud → APIs &amp; Services → Credentials. Yetkili JavaScript kaynağı site adresi, yönlendirme URI{" "}
-          <code>/api/member/google/callback</code>. Client ID yeter; sunucu yönlendirmesi için Client Secret de kaydedin.
-        </p>
-        <label className="ps-lab">Client ID</label>
-        <input className="ps-input" value={google.clientId} onChange={(e) => setGoogle({ ...google, clientId: e.target.value })} autoComplete="off" />
-        <label className="ps-lab">Client Secret</label>
-        <input
-          className="ps-input"
-          type="password"
-          value={google.clientSecret}
-          onChange={(e) => setGoogle({ ...google, clientSecret: e.target.value })}
-          autoComplete="new-password"
-        />
-        <div className="ps-head-actions" style={{ marginTop: 14 }}>
-          <button type="button" className="ps-btn ps-btn-dark" disabled={busy} onClick={saveGoogle}>
-            Kaydet
-          </button>
-          <Link className="ps-btn" to="/ps-admin/ayarlar/sistem">SMTP (aktivasyon maili)</Link>
-        </div>
-      </article>
 
       {msg && <p className="ps-sub" style={{ marginBottom: 10 }}>{msg}</p>}
 
@@ -235,6 +211,30 @@ export default function Members() {
             </table>
           </div>
         )}
+      </article>
+
+      <article className="ps-card" style={{ marginTop: 14 }}>
+        <h2>Google ile giriş</h2>
+        <p className="ps-sub">
+          Google Cloud → APIs &amp; Services → Credentials. Yetkili JavaScript kaynağı site adresi, yönlendirme URI{" "}
+          <code>/api/member/google/callback</code>. Client ID yeter; sunucu yönlendirmesi için Client Secret de kaydedin.
+        </p>
+        <label className="ps-lab">Client ID</label>
+        <input className="ps-input" value={google.clientId} onChange={(e) => setGoogle({ ...google, clientId: e.target.value })} autoComplete="off" />
+        <label className="ps-lab">Client Secret</label>
+        <input
+          className="ps-input"
+          type="password"
+          value={google.clientSecret}
+          onChange={(e) => setGoogle({ ...google, clientSecret: e.target.value })}
+          autoComplete="new-password"
+        />
+        <div className="ps-head-actions" style={{ marginTop: 14 }}>
+          <button type="button" className="ps-btn ps-btn-dark" disabled={busy} onClick={saveGoogle}>
+            Kaydet
+          </button>
+          <Link className="ps-btn" to="/ps-admin/ayarlar/sistem">SMTP (aktivasyon maili)</Link>
+        </div>
       </article>
     </div>
   );

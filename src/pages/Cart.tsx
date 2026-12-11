@@ -129,7 +129,10 @@ export default function Cart() {
   useEffect(() => {
     if (!openPays.length) return;
     if (pay && openPays.some((m) => m.id === pay)) return;
-    const prefer = !member ? openPays.find((m) => m.id !== "wallet") : openPays.find((m) => m.id === "wallet");
+    const prefer =
+      member && (member.credit || 0) > 0
+        ? openPays.find((m) => m.id === "wallet")
+        : openPays.find((m) => m.id !== "wallet");
     setPay((prefer || openPays[0]).id);
   }, [openPays, pay, member]);
 
