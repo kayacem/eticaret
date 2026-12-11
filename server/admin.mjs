@@ -52,6 +52,7 @@ import {
   publicQuestions,
 } from "./questions.mjs";
 import {
+  bulkProducts,
   deleteCategory,
   deleteProduct,
   ensureCatalog,
@@ -1461,6 +1462,18 @@ const server = http.createServer(async (req, res) => {
       if (!ok) return json(res, 404, { error: "not found" });
       removeStockItem(ROOT, slug);
       return json(res, 200, { ok: true });
+    }
+    if (req.method === "POST" && url.pathname === "/api/catalog/bulk") {
+      const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+      const out = bulkProducts(ROOT, body);
+      if (out.error) return json(res, 400, out);
+      for (const p of out.products) {
+        syncProductInventory(ROOT, p, p.slug);
+        tyAfterProductSave(ROOT, p);
+        hbAfterLocalChange(ROOT, p.slug);
+      }
+      fireStockAlerts(ROOT, out.products.map((p) => p.slug)).catch(() => {});
+      return json(res, 200, { ok: true, count: out.count, slugs: out.products.map((p) => p.slug) });
     }
 
     if (req.method === "PUT" && url.pathname === "/api/catalog/category") {

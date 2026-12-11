@@ -526,6 +526,13 @@ button.ps-nav-a { width: 100%; border: 0; background: none; font: inherit; text-
 .ps-bulk > span { margin-right: auto; font-weight: 600; }
 .ps-bulk .ps-btn { background: #fff; color: #111; border-color: #fff; }
 .ps-bulk .ps-btn-dark { background: #fff; color: #111; }
+.ps-bulk-edit { align-items: flex-end; }
+.ps-bulk-edit label { display: grid; gap: 4px; font-size: 11px; color: #d1d5db; }
+.ps-bulk-in {
+  width: 84px; border: 1px solid #eceff2; background: #fff; border-radius: 10px;
+  padding: 6px 8px; font: inherit; font-size: 13px; outline: none;
+}
+.ps-bulk-edit .ps-bulk-in { border-color: #333; }
 .ps-ocards { display: grid; gap: 12px; margin-top: 8px; }
 .ps-ocard {
   border: 1px solid #eceff2; border-radius: 18px; padding: 16px 18px; background: #fff;

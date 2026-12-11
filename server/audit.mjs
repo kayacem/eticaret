@@ -49,6 +49,7 @@ export function actionOf(method, pathname) {
     "PATCH /api/campaigns/:id": "Kampanya güncelleme",
     "DELETE /api/campaigns/:id": "Kampanya silme",
     "PUT /api/catalog/product": "Ürün kaydı",
+    "POST /api/catalog/bulk": "Toplu ürün güncelleme",
     "PUT /api/catalog/category": "Kategori kaydı",
     "PATCH /api/orders/:id": "Sipariş güncelleme",
     "PUT /api/cms": "İçerik kaydı",

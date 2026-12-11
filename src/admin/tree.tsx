@@ -18,6 +18,7 @@ import Notify from "./Notify";
 import OrderDetail from "./OrderDetail";
 import Orders from "./Orders";
 import Payments from "./Payments";
+import Bulk from "./Bulk";
 import ProductEdit from "./ProductEdit";
 import Products from "./Products";
 import Reports from "./Reports";
@@ -55,6 +56,7 @@ export const adminRoute = (
       <Route path="ilan" element={<Ilan />} />
       <Route path="e-fatura" element={<Einvoice />} />
       <Route path="urunler" element={<Products />} />
+      <Route path="urunler/toplu" element={<Bulk />} />
       <Route path="urunler/:slug" element={<ProductEdit />} />
       <Route path="kategoriler" element={<Categories />} />
       <Route path="musteriler" element={<Customers />} />

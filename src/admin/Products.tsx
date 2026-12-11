@@ -102,6 +102,9 @@ export default function Products() {
               </button>
             </>
           )}
+          <Link to={picked.length ? `/ps-admin/urunler/toplu?slugs=${encodeURIComponent(picked.join(","))}` : "/ps-admin/urunler/toplu"} className="ps-btn">
+            Toplu işlem
+          </Link>
           <Link to="/ps-admin/urunler/yeni" className="ps-btn ps-btn-dark">
             <Plus size={15} /> Yeni ürün
           </Link>

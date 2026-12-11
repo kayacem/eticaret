@@ -261,6 +261,82 @@ export function patchProduct(root, slug, patch) {
   return catalog.products[i];
 }
 
+function applyBulkPatch(p, patch, cats) {
+  const out = { ...p };
+  if (patch.price != null && patch.price !== "") out.price = Math.max(0, num(patch.price));
+  if (patch.salePrice != null && patch.salePrice !== "") out.salePrice = Math.max(0, num(patch.salePrice));
+  if (patch.pricePercent != null && patch.pricePercent !== "") {
+    const f = 1 + num(patch.pricePercent) / 100;
+    out.price = Math.max(0, Math.round(out.price * f * 100) / 100);
+    if (out.salePrice > 0) out.salePrice = Math.max(0, Math.round(out.salePrice * f * 100) / 100);
+  }
+  if (patch.stock != null && patch.stock !== "") out.stock = Math.max(0, Math.round(num(patch.stock)));
+  if (patch.stockDelta != null && patch.stockDelta !== "") {
+    out.stock = Math.max(0, Math.round(num(out.stock) + num(patch.stockDelta)));
+  }
+  if (patch.categoryId != null) {
+    const id = str(patch.categoryId, 64);
+    const cat = (cats || []).find((c) => c.id === id);
+    if (!id) {
+      out.categoryId = "";
+      out.subcategoryId = "";
+    } else if (cat?.parentId) {
+      out.subcategoryId = cat.id;
+      out.categoryId = cat.parentId;
+    } else if (cat) {
+      out.categoryId = cat.id;
+      out.subcategoryId = "";
+    }
+  }
+  if (patch.status === "published" || patch.status === "draft") out.status = patch.status;
+  if (patch.name != null && patch.name !== "") out.name = str(patch.name, 120);
+  if (patch.description != null) out.description = str(patch.description, 800);
+  if (patch.content != null) out.content = str(patch.content, 4000);
+  if (patch.namePrefix) out.name = str(String(patch.namePrefix) + out.name, 120);
+  if (patch.nameSuffix) out.name = str(out.name + String(patch.nameSuffix), 120);
+  const find = String(patch.textReplace ?? "");
+  if (find) {
+    const withT = String(patch.textWith ?? "");
+    out.name = String(out.name || "").split(find).join(withT);
+    out.description = String(out.description || "").split(find).join(withT);
+  }
+  return out;
+}
+
+export function bulkProducts(root, body) {
+  const catalog = loadCatalog(root);
+  const items = Array.isArray(body?.items) ? body.items.slice(0, 500) : [];
+  const patch = body?.patch && typeof body.patch === "object" && !Array.isArray(body.patch) ? body.patch : {};
+  let slugs = Array.isArray(body?.slugs) ? body.slugs : [];
+  const rowOf = new Map();
+  for (const it of items) {
+    const s = String(it?.slug || "").trim();
+    if (!s) continue;
+    rowOf.set(s, it);
+    slugs.push(s);
+  }
+  const seen = new Set();
+  const uniq = [];
+  for (const x of slugs) {
+    const s = String(x || "").trim().slice(0, 80);
+    if (!s || seen.has(s)) continue;
+    seen.add(s);
+    uniq.push(s);
+    if (uniq.length >= 500) break;
+  }
+  if (!uniq.length) return { ok: false, error: "secim", count: 0, products: [] };
+  const updated = [];
+  for (const slug of uniq) {
+    const i = catalog.products.findIndex((p) => p.slug === slug);
+    if (i < 0) continue;
+    const row = rowOf.get(slug) || {};
+    catalog.products[i] = normalizeProduct(applyBulkPatch(catalog.products[i], { ...patch, ...row }, catalog.categories), i);
+    updated.push(catalog.products[i]);
+  }
+  if (updated.length) saveCatalog(root, catalog);
+  return { ok: true, count: updated.length, products: updated };
+}
+
 export function deleteProduct(root, slug) {
   const catalog = loadCatalog(root);
   const n = catalog.products.length;
