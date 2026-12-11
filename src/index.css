@@ -357,11 +357,12 @@ button.ps-nav-a { width: 100%; border: 0; background: none; font: inherit; text-
 .ps-share-field {
   display: flex; gap: 10px; align-items: flex-start; margin: 8px 0 0; padding: 12px;
   border: 1px solid #eceff2; border-radius: 14px; background: #fafbfc; cursor: pointer;
+  width: 100%; font: inherit; color: inherit; text-align: left;
 }
 .ps-share-field.is-on { border-color: #111; background: #fff; }
 .ps-share-field strong { display: block; font-size: 14px; }
 .ps-share-field em { display: block; font-style: normal; color: #6b7280; font-size: 12px; margin-top: 2px; }
-.ps-share-field input { margin-top: 3px; }
+.ps-share-field .ps-share-tick { position: static; flex: 0 0 22px; margin-top: 1px; }
 .ps-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
 .ps-filters { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: #8b9299; font-size: 13px; }
 .ps-filters select, .ps-select, .ps-input {
