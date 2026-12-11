@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ExternalLink, ImagePlus, Plus, Trash2, Upload } from "lucide-react";
+import { ExternalLink, ImagePlus, Plus, Printer, Trash2, Upload } from "lucide-react";
 import { emptyProduct, type CatalogProduct, type Cat } from "../catalog/types";
 import { uploadMedia } from "./upload";
 import ImportUrl from "./ImportUrl";
@@ -108,9 +108,18 @@ export default function ProductEdit() {
         </div>
         <div className="ps-head-actions">
           {!isNew && p.slug && (
-            <a href={`/urun/${p.slug}`} target="_blank" rel="noopener noreferrer" className="ps-btn">
-              <ExternalLink size={15} /> Sitede gör
-            </a>
+            <>
+              <button
+                type="button"
+                className="ps-btn"
+                onClick={() => window.open(`/api/labels/products?slugs=${encodeURIComponent(p.slug)}&qty=1`, "_blank", "noopener")}
+              >
+                <Printer size={15} /> Etiket
+              </button>
+              <a href={`/urun/${p.slug}`} target="_blank" rel="noopener noreferrer" className="ps-btn">
+                <ExternalLink size={15} /> Sitede gör
+              </a>
+            </>
           )}
           {!isNew && (
             <button type="button" className="ps-btn" onClick={remove}>

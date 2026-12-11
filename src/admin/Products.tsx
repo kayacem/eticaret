@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { ChevronLeft, ChevronRight, ExternalLink, Pencil, Plus, Search, Star, Trash2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, ExternalLink, Pencil, Plus, Printer, Search, Star, Trash2 } from "lucide-react";
 import { sellPrice, type CatalogProduct, type Cat } from "../catalog/types";
 import { tl } from "./format";
 import ImportUrl from "./ImportUrl";
@@ -16,6 +16,7 @@ export default function Products() {
   const [cat, setCat] = useState("all");
   const [sort, setSort] = useState("sort");
   const [page, setPage] = useState(1);
+  const [picked, setPicked] = useState<string[]>([]);
 
   function load() {
     fetch("/api/catalog/admin", { credentials: "include" })
@@ -87,6 +88,15 @@ export default function Products() {
           <p className="ps-sub">Stok, fiyat, varyant ve yayın durumu</p>
         </div>
         <div className="ps-head-actions">
+          {picked.length > 0 && (
+            <button
+              type="button"
+              className="ps-btn"
+              onClick={() => window.open(`/api/labels/products?slugs=${encodeURIComponent(picked.join(","))}&qty=1`, "_blank", "noopener")}
+            >
+              <Printer size={15} /> {picked.length} etiket bas
+            </button>
+          )}
           <Link to="/ps-admin/urunler/yeni" className="ps-btn ps-btn-dark">
             <Plus size={15} /> Yeni ürün
           </Link>
@@ -156,6 +166,7 @@ export default function Products() {
           <table className="ps-table ps-table-click">
             <thead>
               <tr>
+                <th />
                 <th>Ürün</th>
                 <th>Durum</th>
                 <th>Fiyat</th>
@@ -172,6 +183,13 @@ export default function Products() {
                 const disc = p.salePrice > 0 && p.salePrice < p.price;
                 return (
                   <tr key={p.slug} onClick={() => nav(`/ps-admin/urunler/${p.slug}`)}>
+                    <td onClick={(e) => e.stopPropagation()}>
+                      <input
+                        type="checkbox"
+                        checked={picked.includes(p.slug)}
+                        onChange={() => setPicked((x) => (x.includes(p.slug) ? x.filter((s) => s !== p.slug) : [...x, p.slug]))}
+                      />
+                    </td>
                     <td>
                       <div className="ps-prod">
                         {p.images[0] ? <img src={p.images[0]} alt="" /> : <span className="ps-thumb-empty" />}

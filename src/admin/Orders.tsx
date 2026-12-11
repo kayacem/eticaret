@@ -7,6 +7,7 @@ import {
   LayoutList,
   List,
   MoreHorizontal,
+  Printer,
   Search,
   SlidersHorizontal,
   Truck,
@@ -111,6 +112,16 @@ export default function Orders() {
     setPicked(allPicked ? picked.filter((id) => !sliceIds.includes(id)) : [...new Set([...picked, ...sliceIds])]);
   }
 
+  function pickFiltered() {
+    setPicked(filtered.slice(0, 80).map((o) => o.id));
+  }
+
+  function printLabels(kind: "order" | "items" | "slip") {
+    const ids = picked.length ? picked : sliceIds;
+    if (!ids.length) return;
+    window.open(`/api/labels/orders?ids=${encodeURIComponent(ids.join(","))}&kind=${kind}`, "_blank", "noopener");
+  }
+
   return (
     <div className="ps-page" onClick={() => setMenu(null)}>
       <div className="ps-head">
@@ -127,6 +138,9 @@ export default function Orders() {
               <LayoutList size={15} /> Genişletilmiş
             </button>
           </div>
+          <button type="button" className="ps-btn" disabled={!picked.length && !slice.length} onClick={() => printLabels("order")}>
+            <Printer size={15} /> Barkod bas
+          </button>
           <button type="button" className="ps-btn" onClick={() => exportFile("csv")}>
             <Download size={15} /> CSV
           </button>
@@ -187,13 +201,28 @@ export default function Orders() {
           </div>
         </div>
 
-        {view === "cards" && (
-          <div className="ps-ocard-bar">
-            <label className="ps-check" style={{ margin: 0 }}>
-              <input type="checkbox" checked={allPicked} onChange={toggleAll} />
-              Tümünü seç
-            </label>
-            {picked.length > 0 && <span className="ps-sub">{picked.length} seçili</span>}
+        <div className="ps-ocard-bar">
+          <label className="ps-check" style={{ margin: 0 }}>
+            <input type="checkbox" checked={allPicked} onChange={toggleAll} />
+            Sayfadakiler
+          </label>
+          <button type="button" className="ps-btn" onClick={pickFiltered}>
+            Filtrelenenleri seç
+          </button>
+          {picked.length > 0 && <span className="ps-sub">{picked.length} seçili</span>}
+        </div>
+        {picked.length > 0 && (
+          <div className="ps-bulk">
+            <span>{picked.length} sipariş · yazıcıya gönder</span>
+            <button type="button" className="ps-btn ps-btn-dark" onClick={() => printLabels("order")}>
+              <Printer size={14} /> Sipariş barkodu
+            </button>
+            <button type="button" className="ps-btn" onClick={() => printLabels("items")}>
+              Ürün etiketleri
+            </button>
+            <button type="button" className="ps-btn" onClick={() => printLabels("slip")}>
+              Paket fişi
+            </button>
           </div>
         )}
 
@@ -202,6 +231,7 @@ export default function Orders() {
             <table className="ps-table ps-table-click">
               <thead>
                 <tr>
+                  <th />
                   <th>#</th>
                   <th>Sipariş</th>
                   <th>Tarih</th>
@@ -216,7 +246,7 @@ export default function Orders() {
               <tbody>
                 {slice.length === 0 && (
                   <tr>
-                    <td colSpan={9} className="ps-empty">
+                    <td colSpan={10} className="ps-empty">
                       Kayıt yok
                     </td>
                   </tr>
@@ -225,6 +255,9 @@ export default function Orders() {
                   const st = STATUS[o.status] || STATUS.pending;
                   return (
                     <tr key={o.id} onClick={() => nav(`/ps-admin/siparisler/${o.id}`)}>
+                      <td onClick={(e) => e.stopPropagation()}>
+                        <input type="checkbox" checked={picked.includes(o.id)} onChange={() => togglePick(o.id)} />
+                      </td>
                       <td className="ps-mute">{(safePage - 1) * PAGE + i + 1}</td>
                       <td className="ps-mono">
                         #{o.id}
@@ -337,6 +370,13 @@ export default function Orders() {
                   )}
 
                   <div className="ps-ocard-actions">
+                    <button
+                      type="button"
+                      className="ps-btn"
+                      onClick={() => window.open(`/api/labels/orders?ids=${encodeURIComponent(o.id)}&kind=order`, "_blank", "noopener")}
+                    >
+                      Barkod
+                    </button>
                     <Link to={`/ps-admin/siparisler/${o.id}`} className="ps-btn">
                       Detay
                     </Link>

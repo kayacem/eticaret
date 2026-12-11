@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, FileText } from "lucide-react";
+import { ArrowLeft, FileText, Printer } from "lucide-react";
 import { useShop } from "../shop/ShopProvider";
 import { CARGO_FIRMS, day, histLabel, STATUS, STATUS_FLOW, tl } from "./format";
 import type { ShopOrder } from "./orderTypes";
@@ -67,7 +67,18 @@ export default function OrderDetail() {
           <h1>#{o.id}</h1>
           <p className="ps-sub">{day(o.createdAt)} · {o.customer?.name} · {st.label}</p>
         </div>
-        <span className={st.cls}>{st.label}</span>
+        <div className="ps-head-actions">
+          <button type="button" className="ps-btn" onClick={() => window.open(`/api/labels/orders?ids=${encodeURIComponent(o.id)}&kind=order`, "_blank", "noopener")}>
+            <Printer size={15} /> Barkod
+          </button>
+          <button type="button" className="ps-btn" onClick={() => window.open(`/api/labels/orders?ids=${encodeURIComponent(o.id)}&kind=items`, "_blank", "noopener")}>
+            Ürün etiketleri
+          </button>
+          <button type="button" className="ps-btn ps-btn-dark" onClick={() => window.open(`/api/labels/orders?ids=${encodeURIComponent(o.id)}&kind=slip`, "_blank", "noopener")}>
+            Paket fişi
+          </button>
+          <span className={st.cls}>{st.label}</span>
+        </div>
       </div>
       {msg && <p className="ps-sub" style={{ marginBottom: 12 }}>{msg}</p>}
 

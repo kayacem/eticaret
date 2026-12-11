@@ -270,6 +270,14 @@ import {
   resetPassword,
   saveGoogle,
 } from "./members.mjs";
+import {
+  ensureLabels,
+  loadLabelTpl,
+  renderOrderLabels,
+  renderProductLabels,
+  saveLabelTpl,
+  SIZES,
+} from "./labels.mjs";
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = process.env.SHOP_ROOT || "/var/www/biointense.com.tr";
@@ -429,6 +437,7 @@ function allowedApi(user, path, method) {
   }
   if (path.startsWith("/api/reports")) return canPage(user, "reports") || canPage(user, "home");
   if (path.startsWith("/api/orders") || path.startsWith("/api/returns")) return canPage(user, "orders") || canPage(user, "reports");
+  if (path.startsWith("/api/labels")) return canPage(user, "orders") || canPage(user, "products");
   if (path === "/api/catalog/admin" && method === "GET") {
     return canPage(user, "products") || canPage(user, "stock") || canPage(user, "campaigns") || canPage(user, "settings") || canPage(user, "shipping");
   }
@@ -540,6 +549,7 @@ function ensureDirs() {
   ensureGrow(ROOT);
   ensureReturns(ROOT);
   ensureMembers(ROOT);
+  ensureLabels(ROOT);
 }
 
 function tyStock(slugs) {
@@ -1328,6 +1338,36 @@ const server = http.createServer(async (req, res) => {
       if (out.error === "missing") return json(res, 404, out);
       if (out.error) return json(res, 400, out);
       return json(res, 200, { ok: true });
+    }
+
+    if (req.method === "GET" && url.pathname === "/api/labels") {
+      return json(res, 200, { ok: true, template: loadLabelTpl(ROOT), sizes: Object.keys(SIZES).filter((k) => k !== "slip") });
+    }
+    if (req.method === "PUT" && url.pathname === "/api/labels") {
+      const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+      return json(res, 200, saveLabelTpl(ROOT, body));
+    }
+    if (req.method === "GET" && url.pathname === "/api/labels/orders") {
+      const out = renderOrderLabels(ROOT, {
+        ids: url.searchParams.get("ids"),
+        kind: url.searchParams.get("kind"),
+        size: url.searchParams.get("size"),
+      });
+      if (out.error) return json(res, 400, out);
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+      res.end(out.html);
+      return;
+    }
+    if (req.method === "GET" && url.pathname === "/api/labels/products") {
+      const out = renderProductLabels(ROOT, {
+        slugs: url.searchParams.get("slugs"),
+        qty: url.searchParams.get("qty"),
+        size: url.searchParams.get("size"),
+      });
+      if (out.error) return json(res, 400, out);
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+      res.end(out.html);
+      return;
     }
 
     if (req.method === "GET" && url.pathname === "/api/orders.csv") {

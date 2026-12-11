@@ -10,6 +10,7 @@ import Dashboard from "./Dashboard";
 import Einvoice from "./Einvoice";
 import Grow from "./Grow";
 import Hepsiburada from "./Hepsiburada";
+import Labels from "./Labels";
 import LegalPages from "./LegalPages";
 import Members from "./Members";
 import Notify from "./Notify";
@@ -41,6 +42,7 @@ export const adminRoute = (
       <Route path="raporlar" element={<Reports />} />
       <Route path="siparisler" element={<Orders />} />
       <Route path="siparisler/:id" element={<OrderDetail />} />
+      <Route path="etiketler" element={<Labels />} />
       <Route path="iadeler" element={<Returns />} />
       <Route path="odemeler" element={<Payments />} />
       <Route path="kullanicilar" element={<SettingsUsers />} />

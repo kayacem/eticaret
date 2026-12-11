@@ -73,7 +73,7 @@ export function roleLabel(id: string) {
 }
 
 export function pageOf(pathname: string): PageId {
-  if (pathname.startsWith("/ps-admin/siparisler") || pathname.startsWith("/ps-admin/iadeler")) return "orders";
+  if (pathname.startsWith("/ps-admin/siparisler") || pathname.startsWith("/ps-admin/iadeler") || pathname.startsWith("/ps-admin/etiketler")) return "orders";
   if (pathname.startsWith("/ps-admin/odemeler") || pathname.startsWith("/ps-admin/ayarlar/odemeler")) return "payments";
   if (pathname.startsWith("/ps-admin/kargo") || pathname.startsWith("/ps-admin/gonderiler")) return "shipping";
   if (pathname.startsWith("/ps-admin/trendyol")) return "trendyol";
@@ -81,7 +81,7 @@ export function pageOf(pathname: string): PageId {
   if (pathname.startsWith("/ps-admin/e-fatura")) return "einvoice";
   if (pathname.startsWith("/ps-admin/urunler") || pathname.startsWith("/ps-admin/kategoriler")) return "products";
   if (pathname.startsWith("/ps-admin/stok")) return "stock";
-  if (pathname.startsWith("/ps-admin/musteriler")) return "customers";
+  if (pathname.startsWith("/ps-admin/musteriler") || pathname.startsWith("/ps-admin/uyeler")) return "customers";
   if (pathname.startsWith("/ps-admin/yorumlar")) return "reviews";
   if (pathname.startsWith("/ps-admin/kampanyalar") || pathname.startsWith("/ps-admin/pazarlama")) return "campaigns";
   if (pathname.startsWith("/ps-admin/icerik") || pathname.startsWith("/ps-admin/yasal")) return "content";
