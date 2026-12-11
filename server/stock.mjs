@@ -605,11 +605,30 @@ export function applyOrderStock(root, order, kind) {
 }
 
 export function applyOrderStatusStock(root, prev, next) {
-  if (!next) return;
+  if (!next) return { kind: "none", slugs: [], lines: [] };
   const was = COUNTED.has(prev?.status);
   const now = COUNTED.has(next.status);
-  if (!was && now) applyOrderStock(root, next, "sale");
-  if (was && !now) applyOrderStock(root, next, "return");
+  if (was === now) return { kind: "none", slugs: [], lines: [] };
+  const kind = !was && now ? "sale" : "return";
+  const before = {};
+  const qtyBy = {};
+  const nameBy = {};
+  for (const it of next.items || []) {
+    const slug = String(it.slug || "").trim();
+    if (!slug) continue;
+    if (!(slug in before)) before[slug] = availableOf(root, slug).stock | 0;
+    qtyBy[slug] = (qtyBy[slug] || 0) + Math.max(1, Math.round(Number(it.qty) || 1));
+    if (!nameBy[slug]) nameBy[slug] = String(it.name || slug).slice(0, 80);
+  }
+  const slugs = [...new Set(applyOrderStock(root, next, kind))];
+  const lines = slugs.map((slug) => ({
+    slug,
+    name: nameBy[slug] || slug,
+    qty: qtyBy[slug] || 0,
+    from: before[slug] ?? 0,
+    to: availableOf(root, slug).stock | 0,
+  }));
+  return { kind, slugs, lines };
 }
 
 export function syncProductInventory(root, product, oldSlug) {

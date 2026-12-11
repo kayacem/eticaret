@@ -1,6 +1,6 @@
 import { loadCatalog } from "./catalog.mjs";
-import { includeHbShare, publicHb, pushInventory as pushHb } from "./hepsiburada.mjs";
-import { includeTyShare, publicTy, pushProduct } from "./trendyol.mjs";
+import { cancelHbOrder, includeHbShare, publicHb, pushInventory as pushHb } from "./hepsiburada.mjs";
+import { cancelTyPackage, includeTyShare, publicTy, pushInventory as pushTyStock, pushProduct } from "./trendyol.mjs";
 
 const CHANNELS = [
   { id: "trendyol", label: "Trendyol" },
@@ -83,4 +83,73 @@ export async function pushMarkets(root, body) {
     }
   }
   return { ok: results.some((r) => r.ok), results };
+}
+
+async function pushStockChannel(fn, slugs) {
+  let sent = 0;
+  let skipped = 0;
+  let err = "";
+  for (const slug of slugs) {
+    try {
+      const r = await fn(slug);
+      if (r?.ok) sent += 1;
+      else if (r?.error === "secim" || r?.error === "kapalı" || r?.error === "alan") skipped += 1;
+      else err = r?.error || err;
+    } catch (e) {
+      err = e.message || err;
+    }
+  }
+  if (sent) return { ok: true, skipped: false, error: "" };
+  if (err) return { ok: false, skipped: false, error: String(err).slice(0, 160) };
+  if (skipped) return { ok: true, skipped: false, error: "" };
+  return { ok: true, skipped: false, error: "" };
+}
+
+export async function notifyOrderCancel(root, order) {
+  const slugs = [...new Set((order.items || []).map((i) => String(i.slug || "").trim()).filter(Boolean))];
+  const ty = publicTy(root);
+  const hb = publicHb(root);
+  const tyOn = !!(ty.hasKey && ty.enabled);
+  const hbOn = !!(hb.hasKey && hb.enabled);
+  const channels = [];
+  if (tyOn) {
+    const stock = await pushStockChannel((slug) => pushTyStock(root, slug), slugs);
+    channels.push({ channel: "trendyol", kind: "stok", ...stock });
+    if (order.source === "trendyol" || order.trendyol?.packageId) {
+      try {
+        const r = await cancelTyPackage(root, order);
+        channels.push({
+          channel: "trendyol",
+          kind: "sipariş",
+          ok: !!r.ok,
+          skipped: !!r.skipped,
+          error: r.error || "",
+        });
+      } catch (e) {
+        channels.push({ channel: "trendyol", kind: "sipariş", ok: false, skipped: false, error: e.message || "api" });
+      }
+    }
+  }
+  if (hbOn) {
+    const stock = await pushStockChannel((slug) => pushHb(root, slug), slugs);
+    channels.push({ channel: "hepsiburada", kind: "stok", ...stock });
+    if (order.source === "hepsiburada" || order.hepsiburada?.orderNumber) {
+      try {
+        const r = await cancelHbOrder(root, order);
+        channels.push({
+          channel: "hepsiburada",
+          kind: "sipariş",
+          ok: !!r.ok,
+          skipped: !!r.skipped,
+          error: r.error || "",
+        });
+      } catch (e) {
+        channels.push({ channel: "hepsiburada", kind: "sipariş", ok: false, skipped: false, error: e.message || "api" });
+      }
+    }
+  }
+  if (!tyOn && !hbOn) {
+    channels.push({ channel: "pazaryeri", kind: "durum", ok: true, skipped: true, error: "" });
+  }
+  return channels;
 }

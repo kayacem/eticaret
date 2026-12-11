@@ -17,6 +17,7 @@ import {
   ordersCsv,
   ordersExcel,
   patchOrder,
+  saveCancelMeta,
 } from "./ops.mjs";
 import { computeReports, reportsCsv, reportsExcel, reportsPdf, reportsPrintHtml } from "./reports.mjs";
 import { addCash, deleteCash, ensureCash } from "./cash.mjs";
@@ -254,7 +255,7 @@ import {
   startHbPoll,
   testHb,
 } from "./hepsiburada.mjs";
-import { publicMarkets, pushMarkets } from "./marketplaces.mjs";
+import { notifyOrderCancel, publicMarkets, pushMarkets } from "./marketplaces.mjs";
 import {
   ensureEinvoice,
   issueInvoice,
@@ -1574,15 +1575,20 @@ const server = http.createServer(async (req, res) => {
       const o = patchOrder(ROOT, id, body);
       if (!o) return json(res, 404, { error: "not found" });
       if (o.error) return json(res, 400, o);
-      applyOrderStatusStock(ROOT, prev, o);
+      const stock = applyOrderStatusStock(ROOT, prev, o);
       onOrderPatched(ROOT, prev, o);
       onOrderCargo(ROOT, prev, o);
       if (o.status === "return" && prev?.status !== "return") {
         onReturn(ROOT, { orderId: o.id, amount: o.total, customer: o.customer, note: "İade durumu" });
       }
       onStock(ROOT, (o.items || []).map((i) => i.slug));
+      if (prev?.status !== "cancel" && o.status === "cancel") {
+        const marketNotify = await notifyOrderCancel(ROOT, o);
+        const saved = saveCancelMeta(ROOT, o.id, stock, marketNotify);
+        return json(res, 200, saved || { ...o, stockRestore: stock, marketNotify });
+      }
       tyStock((o.items || []).map((i) => i.slug));
-      return json(res, 200, o);
+      return json(res, 200, { ...o, stockRestore: stock });
     }
 
     if (req.method === "GET" && url.pathname === "/api/cms/admin") {

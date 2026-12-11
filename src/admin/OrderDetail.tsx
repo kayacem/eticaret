@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Link, useParams } from "react-router-dom";
-import { ArrowLeft, FileText, Printer } from "lucide-react";
+import { ArrowLeft, Check, FileText, Package, Printer, Store } from "lucide-react";
 import { useShop } from "../shop/ShopProvider";
 import { CARGO_FIRMS, day, histLabel, STATUS, STATUS_FLOW, tl } from "./format";
 import type { ShopOrder } from "./orderTypes";
@@ -58,7 +58,11 @@ export default function OrderDetail() {
       return;
     }
     setO(d);
-    setMsg("Kaydedildi");
+    if (body.status === "cancel") {
+      setMsg(d.stockRestore?.kind === "return" ? "İptal edildi · stok iade edildi" : "Sipariş iptal edildi");
+    } else {
+      setMsg("Kaydedildi");
+    }
   }
 
   if (err) {
@@ -146,6 +150,7 @@ export default function OrderDetail() {
               <button type="button" className="ps-btn" disabled={busy || o.status === "return"} onClick={() => patch({ status: "return" })}>İade kapat</button>
               <button type="button" className="ps-btn" disabled={busy || o.status === "exchange"} onClick={() => patch({ status: "exchange" })}>Değişim</button>
             </div>
+            {o.status === "cancel" && (o.stockRestore || o.marketNotify) ? <CancelResult o={o} /> : null}
             <p className="ps-sub" style={{ marginTop: 8 }}>Siteden gelen talepler <Link to="/ps-admin/iadeler">İadeler</Link> sürecinde onaylanır; mal gelmeden siparişi iadeye çekmeyin.</p>
           </article>
 
@@ -460,6 +465,65 @@ export default function OrderDetail() {
             ))}
           </ol>
         </article>
+      </div>
+    </div>
+  );
+}
+
+const MARKET_NAME: Record<string, string> = {
+  trendyol: "Trendyol",
+  hepsiburada: "Hepsiburada",
+  pazaryeri: "Pazaryeri",
+};
+
+function CancelResult({ o }: { o: ShopOrder }) {
+  const lines = o.stockRestore?.lines || [];
+  const markets = o.marketNotify || [];
+  const ok = markets.some((m) => m.ok && !m.skipped);
+  const skip = markets.length > 0 && markets.every((m) => m.skipped);
+  const err = markets.find((m) => !m.ok && !m.skipped);
+  return (
+    <div className="ps-cancel-flow">
+      {lines.length ? (
+        lines.map((l) => (
+          <div key={l.slug} className="ps-cancel-card">
+            <span className="ps-cancel-ico"><Package size={18} /></span>
+            <div>
+              <b>Stok güncellendi</b>
+              <p className="ps-sub">{l.name}</p>
+              <p className="ps-cancel-delta">
+                {l.from} → {l.to} <em>+{l.qty} adet</em>
+              </p>
+            </div>
+          </div>
+        ))
+      ) : (
+        <div className="ps-cancel-card">
+          <span className="ps-cancel-ico"><Package size={18} /></span>
+          <div>
+            <b>Stok</b>
+            <p className="ps-sub">Bu sipariş stoğu zaten iade edilmiş veya düşülmemişti</p>
+          </div>
+        </div>
+      )}
+      <div className="ps-cancel-card">
+        <span className="ps-cancel-ico"><Store size={18} /></span>
+        <div>
+          <b>
+            {ok ? "Pazaryeri bilgilendirildi" : skip ? "Pazaryeri bağlı değil" : "Pazaryeri bildirilemedi"}
+            {ok ? <Check size={14} /> : null}
+          </b>
+          <p className="ps-sub">
+            {ok
+              ? markets
+                  .filter((m) => m.ok && !m.skipped)
+                  .map((m) => `${MARKET_NAME[m.channel] || m.channel}${m.kind ? ` ${m.kind}` : ""}`)
+                  .join(" · ")
+              : skip
+                ? "Bağlı pazaryeri yok; stok sitede güncellendi"
+                : err?.error || "Bildirim gönderilemedi"}
+          </p>
+        </div>
       </div>
     </div>
   );

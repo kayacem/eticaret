@@ -414,6 +414,19 @@ button.ps-nav-a { width: 100%; border: 0; background: none; font: inherit; text-
 .ps-detail-grid { display: grid; grid-template-columns: 1.35fr .85fr; gap: 14px; }
 .ps-total { display: flex; justify-content: flex-end; gap: 12px; margin-top: 12px; font-size: 14px; }
 .ps-quick { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.ps-cancel-flow { display: grid; gap: 8px; margin-top: 12px; }
+.ps-cancel-card {
+  display: grid; grid-template-columns: 36px 1fr; gap: 10px; align-items: start;
+  border: 1px solid #eceff2; border-radius: 14px; padding: 10px 12px; background: #fafbfc;
+}
+.ps-cancel-ico {
+  width: 36px; height: 36px; border-radius: 10px; background: #fff; border: 1px solid #eceff2;
+  display: grid; place-items: center; color: #111;
+}
+.ps-cancel-card b { font-size: 13px; display: flex; align-items: center; gap: 6px; }
+.ps-cancel-card b svg { color: #15803d; }
+.ps-cancel-delta { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 14px; margin-top: 2px; }
+.ps-cancel-delta em { font-style: normal; color: #15803d; font-size: 12px; font-weight: 700; margin-left: 6px; }
 .ps-notes, .ps-hist { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 10px; }
 .ps-notes li, .ps-hist li { display: grid; gap: 2px; font-size: 13px; }
 .ps-notes em, .ps-hist em { font-style: normal; color: #8b9299; font-size: 11px; }

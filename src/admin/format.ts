@@ -20,6 +20,12 @@ export function histLabel(h: { action: string; from?: string; to?: string }) {
   if (h.action === "note") return `Not: ${h.to || ""}`;
   if (h.action === "invoice") return "Fatura güncellendi";
   if (h.action === "einvoice") return `Fatura: ${h.to || ""}`;
+  if (h.action === "stock") return h.to ? `Stok iade edildi (${h.to})` : "Stok iade edildi";
+  if (h.action === "market") {
+    if (h.to === "ok") return "Pazaryeri bilgilendirildi";
+    if (h.to === "skip") return "Pazaryeri bağlı değil";
+    return "Pazaryeri bildirilemedi";
+  }
   return h.action;
 }
 

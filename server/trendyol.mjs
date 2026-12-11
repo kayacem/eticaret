@@ -427,6 +427,7 @@ function ingestPackage(root, pkg) {
       image: local?.images?.[0] || "",
       kind: local?.kind || "",
       barcode,
+      lineId: Number(ln.id || ln.lineId || ln.orderLineId || 0) || "",
     };
   });
   const total = Number(pkg.totalPrice || pkg.packageTotalPrice || lines.reduce((s, i) => s + i.qty * i.price, 0));
@@ -463,7 +464,13 @@ function ingestPackage(root, pkg) {
     onOrder(root, order);
     maybeNewCustomerFromOrder(root, order);
     cfg.packages = cfg.packages || {};
-    cfg.packages[idn] = { orderId: localId, status, stock: counted(status), at: new Date().toISOString() };
+    cfg.packages[idn] = {
+      orderId: localId,
+      status,
+      stock: counted(status),
+      at: new Date().toISOString(),
+      lines: lines.map((ln) => ({ lineId: ln.lineId, quantity: ln.qty })).filter((l) => l.lineId),
+    };
     saveTy(root, cfg);
     for (const ln of lines) if (ln.slug && ln.slug !== "ty-urun") tyAfterLocalChange(root, ln.slug);
     return { created: true, id: localId };
@@ -473,10 +480,79 @@ function ingestPackage(root, pkg) {
     if (next && !next.error) applyOrderStatusStock(root, prev, next);
   }
   cfg.packages = cfg.packages || {};
-  cfg.packages[idn] = { ...seen, orderId: localId, status, at: new Date().toISOString() };
+  cfg.packages[idn] = {
+    ...seen,
+    orderId: localId,
+    status,
+    at: new Date().toISOString(),
+    lines: lines.map((ln) => ({ lineId: ln.lineId, quantity: ln.qty })).filter((l) => l.lineId),
+  };
   saveTy(root, cfg);
   for (const ln of lines) if (ln.slug && ln.slug !== "ty-urun") tyAfterLocalChange(root, ln.slug);
   return { updated: true, id: localId };
+}
+
+function alreadyGone(msg) {
+  return /cancel|unsuppli|already|iptal|önceki|onceki/i.test(String(msg || ""));
+}
+
+export async function cancelTyPackage(root, order) {
+  const cfg = loadTy(root);
+  if (!ready(cfg)) return { ok: false, skipped: true, error: "kapalı" };
+  const packageId = String(order.trendyol?.packageId || "").replace(/\D/g, "") || String(order.id || "").replace(/^TY-/i, "").replace(/\D/g, "");
+  if (!packageId) return { ok: false, skipped: true, error: "paket" };
+  let lines = (order.items || [])
+    .map((it) => ({
+      lineId: Number(it.lineId || it.tyLineId || 0),
+      quantity: Math.max(1, Math.round(Number(it.qty) || 1)),
+    }))
+    .filter((l) => l.lineId > 0);
+  if (!lines.length) {
+    const stored = cfg.packages?.[packageId]?.lines;
+    if (Array.isArray(stored)) {
+      lines = stored
+        .map((l) => ({ lineId: Number(l.lineId || 0), quantity: Math.max(1, Math.round(Number(l.quantity || l.qty || 1))) }))
+        .filter((l) => l.lineId > 0);
+    }
+  }
+  if (!lines.length) {
+    try {
+      const data = await tyFetch(
+        cfg,
+        "GET",
+        `/integration/order/sellers/${cfg.sellerId}/v2/orders?shipmentPackageIds=${packageId}&page=0&size=5`,
+      );
+      const pkg = (data?.content || []).find((p) => String(p.shipmentPackageId || p.id) === packageId) || (data?.content || [])[0];
+      lines = linesOf(pkg)
+        .map((ln) => ({
+          lineId: Number(ln.id || ln.lineId || ln.orderLineId || 0),
+          quantity: Math.max(1, Math.round(Number(ln.quantity || 1))),
+        }))
+        .filter((l) => l.lineId > 0);
+    } catch {
+      /* kalem yoksa iptal gidemez */
+    }
+  }
+  if (!lines.length) return { ok: false, error: "kalem" };
+  try {
+    await tyFetch(cfg, "PUT", `/integration/order/sellers/${cfg.sellerId}/shipment-packages/${packageId}/items/unsupplied`, {
+      lines,
+      reasonId: 500,
+    });
+  } catch (e) {
+    if (!alreadyGone(e.message)) {
+      cfg.lastError = e.message;
+      saveTy(root, cfg);
+      return { ok: false, error: e.message };
+    }
+  }
+  cfg.packages = cfg.packages || {};
+  if (cfg.packages[packageId]) {
+    cfg.packages[packageId] = { ...cfg.packages[packageId], status: "cancel", cancelledAt: new Date().toISOString() };
+  }
+  cfg.lastError = "";
+  saveTy(root, cfg);
+  return { ok: true };
 }
 
 export async function pullOrders(root) {

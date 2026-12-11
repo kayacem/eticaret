@@ -290,6 +290,7 @@ function ingestOrder(root, row) {
       image: local?.images?.[0] || "",
       kind: local?.kind || "",
       barcode: sku,
+      lineId: String(ln.id || ln.lineItemId || ln.lineId || ln.Id || "").trim(),
     };
   });
   const total = Number(row.totalPrice || row.orderTotalPrice || lines.reduce((s, i) => s + i.qty * i.price, 0));
@@ -326,7 +327,13 @@ function ingestOrder(root, row) {
     onOrder(root, order);
     maybeNewCustomerFromOrder(root, order);
     cfg.packages = cfg.packages || {};
-    cfg.packages[idn] = { orderId: localId, status, stock: counted(status), at: new Date().toISOString() };
+    cfg.packages[idn] = {
+      orderId: localId,
+      status,
+      stock: counted(status),
+      at: new Date().toISOString(),
+      lineIds: lines.map((ln) => ln.lineId).filter(Boolean),
+    };
     saveHb(root, cfg);
     for (const ln of lines) if (ln.slug && ln.slug !== "hb-urun") hbAfterLocalChange(root, ln.slug);
     return { created: true, id: localId };
@@ -336,10 +343,61 @@ function ingestOrder(root, row) {
     if (next && !next.error) applyOrderStatusStock(root, prev, next);
   }
   cfg.packages = cfg.packages || {};
-  cfg.packages[idn] = { ...seen, orderId: localId, status, at: new Date().toISOString() };
+  cfg.packages[idn] = {
+    ...seen,
+    orderId: localId,
+    status,
+    at: new Date().toISOString(),
+    lineIds: lines.map((ln) => ln.lineId).filter(Boolean),
+  };
   saveHb(root, cfg);
   for (const ln of lines) if (ln.slug && ln.slug !== "hb-urun") hbAfterLocalChange(root, ln.slug);
   return { updated: true, id: localId };
+}
+
+function alreadyGone(msg) {
+  return /cancel|iptal|already|önceki|onceki/i.test(String(msg || ""));
+}
+
+export async function cancelHbOrder(root, order) {
+  const cfg = loadHb(root);
+  if (!ready(root, cfg)) return { ok: false, skipped: true, error: "kapalı" };
+  const orderNumber = String(order.hepsiburada?.orderNumber || "").trim() || String(order.id || "").replace(/^HB-/i, "");
+  const ids = [];
+  for (const it of order.items || []) {
+    const id = String(it.lineId || it.hbLineId || "").trim();
+    if (id) ids.push(id);
+  }
+  if (!ids.length && orderNumber) {
+    const stored = cfg.packages?.[orderNumber]?.lineIds;
+    if (Array.isArray(stored)) ids.push(...stored.map(String).filter(Boolean));
+  }
+  if (!ids.length) return { ok: false, error: "kalem" };
+  let ok = 0;
+  let err = "";
+  for (const lineId of ids) {
+    try {
+      await hbFetch(cfg, oms(cfg), "POST", `/lineitems/merchantid/${cfg.merchantId}/id/${encodeURIComponent(lineId)}/cancelbymerchant`, {
+        reasonId: 1,
+      });
+      ok += 1;
+    } catch (e) {
+      if (alreadyGone(e.message)) ok += 1;
+      else err = e.message;
+    }
+  }
+  if (!ok) {
+    cfg.lastError = err || "iptal";
+    saveHb(root, cfg);
+    return { ok: false, error: err || "iptal" };
+  }
+  cfg.packages = cfg.packages || {};
+  if (cfg.packages[orderNumber]) {
+    cfg.packages[orderNumber] = { ...cfg.packages[orderNumber], status: "cancel", cancelledAt: new Date().toISOString() };
+  }
+  cfg.lastError = "";
+  saveHb(root, cfg);
+  return { ok: true };
 }
 
 function groupRows(rows) {

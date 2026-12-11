@@ -42,6 +42,13 @@ export type ShopOrder = {
   history: { at: string; action: string; from?: string; to?: string; by: string }[];
   status: string;
   total: number;
+  source?: string;
+  stockRestore?: {
+    kind?: string;
+    at?: string;
+    lines?: { slug: string; name: string; qty: number; from: number; to: number }[];
+  };
+  marketNotify?: { channel: string; kind?: string; ok: boolean; skipped?: boolean; error?: string }[];
   returns?: {
     id: string;
     status: string;

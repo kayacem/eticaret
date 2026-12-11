@@ -176,6 +176,55 @@ export function patchOrder(root, id, patch, by = "Yönetici") {
   return next;
 }
 
+export function saveCancelMeta(root, id, stockRestore, marketNotify) {
+  const ops = loadOps(root);
+  const i = ops.orders.findIndex((o) => o.id === id);
+  if (i < 0) return null;
+  const at = new Date().toISOString();
+  const o = { ...ops.orders[i] };
+  o.stockRestore = {
+    kind: stockRestore?.kind || "none",
+    at,
+    lines: Array.isArray(stockRestore?.lines)
+      ? stockRestore.lines.map((l) => ({
+          slug: String(l.slug || "").slice(0, 64),
+          name: String(l.name || l.slug || "").slice(0, 80),
+          qty: Math.max(0, Math.round(Number(l.qty) || 0)),
+          from: Math.max(0, Math.round(Number(l.from) || 0)),
+          to: Math.max(0, Math.round(Number(l.to) || 0)),
+        }))
+      : [],
+  };
+  o.marketNotify = Array.isArray(marketNotify)
+    ? marketNotify.slice(0, 8).map((m) => ({
+        channel: String(m.channel || "").slice(0, 24),
+        kind: String(m.kind || "").slice(0, 16),
+        ok: !!m.ok,
+        skipped: !!m.skipped,
+        error: String(m.error || "").slice(0, 160),
+      }))
+    : [];
+  const extra = [];
+  if (o.stockRestore.kind === "return" && o.stockRestore.lines.length) {
+    extra.push({
+      at,
+      action: "stock",
+      to: o.stockRestore.lines.map((l) => `${l.from} → ${l.to}`).join(", ").slice(0, 80),
+      by: "sistem",
+    });
+  }
+  extra.push({
+    at,
+    action: "market",
+    to: o.marketNotify.some((m) => m.ok && !m.skipped) ? "ok" : o.marketNotify.some((m) => m.skipped) ? "skip" : "fail",
+    by: "sistem",
+  });
+  o.history = [...(o.history || []), ...extra];
+  ops.orders[i] = o;
+  saveOps(root, ops);
+  return o;
+}
+
 export function nextOrderId(ops) {
   const ids = (ops.orders || []).map((o) => Number(String(o.id).replace(/\D/g, ""))).filter((n) => Number.isFinite(n) && n > 0);
   const max = ids.length ? Math.max(...ids) : 202600;
