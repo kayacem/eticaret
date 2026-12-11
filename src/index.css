@@ -585,6 +585,26 @@ button.ps-nav-a { width: 100%; border: 0; background: none; font: inherit; text-
 .ps-rep-prods i {
   display: block; height: 4px; border-radius: 99px; background: #22c55e; margin-top: 6px; max-width: 100%;
 }
+.ps-off-kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
+.ps-off-kind {
+  background: #fff; border: 1.5px solid transparent; border-radius: 20px; padding: 16px;
+  text-align: left; font: inherit; cursor: pointer; color: inherit;
+  box-shadow: 0 8px 24px rgba(17,24,39,.03); display: grid; gap: 4px;
+}
+.ps-off-kind.is-on { border-color: #111; }
+.ps-off-kind strong { font-size: 15px; }
+.ps-off-kind em { font-style: normal; font-size: 12px; color: #8b9299; }
+.ps-off-ico {
+  width: 42px; height: 42px; border-radius: 14px; display: grid; place-items: center; color: #fff; margin-bottom: 6px;
+}
+.ps-off-ico.is-sample { background: #6366f1; }
+.ps-off-ico.is-exchange { background: #ec4899; }
+.ps-off-ico.is-document { background: #f59e0b; }
+.ps-off-items { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 8px; }
+.ps-off-items li { display: grid; grid-template-columns: 1fr 72px auto; gap: 8px; align-items: center; }
+@media (max-width: 860px) {
+  .ps-off-kinds { grid-template-columns: 1fr; }
+}
 .ps-pay-rows { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 0; }
 .ps-pay-rows li {
   display: grid; grid-template-columns: 40px 1fr minmax(72px, 110px) auto;

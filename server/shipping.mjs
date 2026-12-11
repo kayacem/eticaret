@@ -3,11 +3,14 @@ import fs from "node:fs";
 import path from "node:path";
 import { loadOps, patchOrder } from "./ops.mjs";
 import { loadCatalog } from "./catalog.mjs";
+import { moveStock } from "./stock.mjs";
 
 const CARRIERS = ["yurtici", "aras", "mng", "surat", "ptt", "hepsijet"];
 const SECRET = ["apiKey", "apiSecret"];
 const MASK = "••••";
 const SHIP_ST = ["ready", "labeled", "shipped", "in_transit", "delivered", "returned", "error"];
+const OFF_KINDS = ["sample", "exchange", "document"];
+const KIND_LABEL = { sample: "Numune", exchange: "Değişim", document: "Evrak", order: "Sipariş" };
 
 const TRACK = {
   yurtici: "https://www.yurticikargo.com/tr/online-servisler/gonderi-sorgula?code={code}",
@@ -142,11 +145,43 @@ function normalizeZone(z, i = 0) {
   };
 }
 
-function normalizeShip(s) {
+function isOff(s) {
+  return OFF_KINDS.includes(s?.kind);
+}
+
+function normalizeItems(list) {
+  return (Array.isArray(list) ? list : [])
+    .map((it) => ({
+      slug: str(it?.slug, 80),
+      name: str(it?.name, 120),
+      qty: Math.max(1, Math.round(num(it?.qty, 1))),
+    }))
+    .filter((it) => it.slug || it.name);
+}
+
+function normalizeTo(s) {
+  const t = s?.to && typeof s.to === "object" ? s.to : {};
   return {
-    id: str(s?.id, 40) || nid("sh"),
+    name: str(t.name || s?.name, 80),
+    phone: str(t.phone || s?.phone, 40),
+    city: str(t.city || s?.city, 40),
+    address: str(t.address || s?.address, 240),
+    zip: str(t.zip || s?.zip, 12),
+  };
+}
+
+function normalizeShip(s) {
+  const kind = OFF_KINDS.includes(s?.kind) ? s.kind : "order";
+  return {
+    id: str(s?.id, 40) || nid(kind === "order" ? "sh" : "ex"),
     at: s?.at || new Date().toISOString(),
-    orderId: str(s?.orderId, 24),
+    kind,
+    orderId: kind === "order" ? str(s?.orderId, 24) : "",
+    relatedOrderId: str(s?.relatedOrderId, 24),
+    customerId: str(s?.customerId, 40),
+    to: normalizeTo(s),
+    items: normalizeItems(s?.items),
+    contents: str(s?.contents, 400),
     carrier: CARRIERS.includes(s?.carrier) ? s.carrier : "yurtici",
     company: str(s?.company, 40),
     tracking: str(s?.tracking, 40),
@@ -157,6 +192,7 @@ function normalizeShip(s) {
     trackUrl: str(s?.trackUrl, 240),
     zone: str(s?.zone, 40),
     note: str(s?.note, 240),
+    deduct: s?.deduct === true,
     by: str(s?.by, 40) || "sistem",
   };
 }
@@ -338,7 +374,7 @@ export function quoteShipping(root, { items = [], total = 0, city = "", freeShip
 }
 
 function reportOf(cfg, orders) {
-  const ships = cfg.shipments;
+  const ships = cfg.shipments.filter((s) => !isOff(s));
   const bySt = {};
   for (const s of SHIP_ST) bySt[s] = ships.filter((x) => x.status === s).length;
   const byCarrier = {};
@@ -383,9 +419,11 @@ export function viewShipping(root) {
     rates: cfg.rates,
     zones: cfg.zones,
     packs,
-    shipments: [...cfg.shipments].sort((a, b) => String(b.at).localeCompare(String(a.at))),
+    shipments: [...cfg.shipments].filter((s) => !isOff(s)).sort((a, b) => String(b.at).localeCompare(String(a.at))),
+    offShips: [...cfg.shipments].filter(isOff).sort((a, b) => String(b.at).localeCompare(String(a.at))),
     report: reportOf(cfg, orders),
     names: NAMES,
+    kinds: KIND_LABEL,
   };
 }
 
@@ -481,13 +519,57 @@ function syncOrderCargo(root, ship, by) {
   );
 }
 
-export function createLabel(root, { orderId, carrier, by = "Yönetici" }) {
+function stampTracking(cfg, ship, carrier) {
+  const cid = CARRIERS.includes(carrier) ? carrier : ship?.carrier || CARRIERS.find((id) => cfg.carriers[id].enabled) || "yurtici";
+  if (!cfg.carriers[cid]?.enabled) return { error: "carrier" };
+  const tracking = ship?.tracking || `${cfg.carriers[cid].prefix}${Date.now().toString(36).toUpperCase()}${randomBytes(2).toString("hex").toUpperCase()}`;
+  return {
+    cid,
+    tracking,
+    company: cfg.carriers[cid].name,
+    trackUrl: trackUrlOf(cfg, cid, tracking),
+  };
+}
+
+function putShip(cfg, prev, next) {
+  if (prev) {
+    const i = cfg.shipments.findIndex((s) => s.id === prev.id);
+    next.id = prev.id;
+    if (i >= 0) cfg.shipments[i] = next;
+    else cfg.shipments.unshift(next);
+  } else {
+    cfg.shipments.unshift(next);
+  }
+}
+
+export function createLabel(root, { orderId, id, carrier, by = "Yönetici" }) {
   const cfg = loadShipping(root);
+  if (id) {
+    const ship = cfg.shipments.find((s) => s.id === id);
+    if (!ship) return { error: "missing" };
+    if (isOff(ship)) {
+      const stamped = stampTracking(cfg, ship, carrier);
+      if (stamped.error) return stamped;
+      const next = normalizeShip({
+        ...ship,
+        carrier: stamped.cid,
+        company: stamped.company,
+        tracking: stamped.tracking,
+        status: "labeled",
+        trackUrl: stamped.trackUrl,
+        by: str(by, 40),
+      });
+      putShip(cfg, ship, next);
+      saveShipping(root, cfg);
+      return { ok: true, shipment: next };
+    }
+    orderId = ship.orderId || orderId;
+  }
   const order = loadOps(root).orders.find((o) => o.id === orderId);
   if (!order) return { error: "order" };
   const cid = CARRIERS.includes(carrier) ? carrier : CARRIERS.find((id) => cfg.carriers[id].enabled) || "yurtici";
   if (!cfg.carriers[cid]?.enabled) return { error: "carrier" };
-  let ship = cfg.shipments.find((s) => s.orderId === orderId);
+  let ship = cfg.shipments.find((s) => s.orderId === orderId && !isOff(s));
   const quote = quoteShipping(root, { items: order.items, total: order.total, city: order.address?.city });
   const tracking = ship?.tracking || `${cfg.carriers[cid].prefix}${orderId}${randomBytes(2).toString("hex").toUpperCase()}`;
   const next = normalizeShip({
@@ -505,16 +587,57 @@ export function createLabel(root, { orderId, carrier, by = "Yönetici" }) {
     by: str(by, 40),
     at: ship?.at || new Date().toISOString(),
   });
-  if (ship) {
-    const i = cfg.shipments.findIndex((s) => s.id === ship.id);
-    next.id = ship.id;
-    cfg.shipments[i] = next;
-  } else {
-    cfg.shipments.unshift(next);
-  }
+  putShip(cfg, ship, next);
   saveShipping(root, cfg);
   syncOrderCargo(root, next, by);
   return { ok: true, shipment: next };
+}
+
+export function createOffShip(root, body, by = "Yönetici") {
+  const cfg = loadShipping(root);
+  const kind = OFF_KINDS.includes(body?.kind) ? body.kind : "";
+  if (!kind) return { error: "kind" };
+  const to = normalizeTo(body);
+  if (!to.name) return { error: "name" };
+  if (!to.address && !to.city) return { error: "address" };
+  const cid = CARRIERS.includes(body?.carrier) ? body.carrier : CARRIERS.find((id) => cfg.carriers[id].enabled) || "yurtici";
+  if (!cfg.carriers[cid]?.enabled) return { error: "carrier" };
+  const cat = loadCatalog(root);
+  const rawItems = normalizeItems(body?.items);
+  const items = rawItems.map((it) => {
+    const p = cat.products.find((x) => x.slug === it.slug);
+    return { ...it, name: it.name || p?.name || it.slug };
+  });
+  const quote = quoteShipping(root, { items, total: 0, city: to.city });
+  const ship = normalizeShip({
+    kind,
+    relatedOrderId: body?.relatedOrderId,
+    customerId: body?.customerId,
+    to,
+    items,
+    contents: body?.contents,
+    carrier: cid,
+    company: cfg.carriers[cid].name,
+    status: "ready",
+    fee: money(body?.fee) || quote.fee,
+    desi: num(body?.desi) || quote.desi,
+    weight: num(body?.weight) || quote.weight,
+    zone: quote.zone?.id || "",
+    note: body?.note,
+    by: str(by, 40),
+  });
+  const warnings = [];
+  if (body?.deduct !== false && kind === "sample") {
+    for (const it of items) {
+      if (!it.slug) continue;
+      const r = moveStock(root, { type: "out", slug: it.slug, qty: it.qty, note: `Numune ${ship.id}` });
+      if (r?.error) warnings.push(`${it.name || it.slug}: stok düşülemedi`);
+      else ship.deduct = true;
+    }
+  }
+  cfg.shipments.unshift(ship);
+  saveShipping(root, cfg);
+  return { ok: true, shipment: ship, warnings };
 }
 
 export function setTracking(root, { id, orderId, tracking, carrier, by = "Yönetici" }) {
@@ -613,16 +736,22 @@ export function renderLabel(root, id) {
   const cfg = loadShipping(root);
   const ship = cfg.shipments.find((s) => s.id === id);
   if (!ship) return null;
-  const order = loadOps(root).orders.find((o) => o.id === ship.orderId);
-  if (!order) return null;
+  const order = ship.orderId ? loadOps(root).orders.find((o) => o.id === ship.orderId) : null;
+  if (!order && !isOff(ship)) return null;
   let brand = "Mağaza";
   try {
     brand = JSON.parse(fs.readFileSync(path.join(root, "config.json"), "utf8")).brand?.name || brand;
   } catch {
     /* ignore */
   }
-  const addr = [order.address?.line, order.address?.city, order.address?.zip].filter(Boolean).join(" · ");
-  const items = (order.items || []).map((i) => `${i.qty}× ${i.name}`).join("<br/>");
+  const kind = KIND_LABEL[ship.kind] || "Gönderi";
+  const name = order?.customer?.name || ship.to?.name || "";
+  const phone = order?.customer?.phone || ship.to?.phone || "";
+  const addr = order
+    ? [order.address?.line, order.address?.city, order.address?.zip].filter(Boolean).join(" · ")
+    : [ship.to?.address, ship.to?.city, ship.to?.zip].filter(Boolean).join(" · ");
+  const items = (order?.items || ship.items || []).map((i) => `${i.qty}× ${i.name}`).join("<br/>") || esc(ship.contents || "");
+  const ref = order ? `#${order.id}` : kind;
   const html = `<!doctype html><html lang="tr"><head><meta charset="utf-8"/><title>Etiket ${ship.tracking}</title>
 <style>
   body{font-family:Arial,sans-serif;margin:16px;color:#111}
@@ -635,10 +764,10 @@ export function renderLabel(root, id) {
 </style></head><body onload="window.print()">
 <div class="box">
   <h1>${esc(brand)}</h1>
-  <div class="m">${esc(ship.company)}</div>
+  <div class="m">${esc(ship.company)} · ${esc(kind)}</div>
   <div class="code">${esc(ship.tracking || "TAKİP YOK")}</div>
-  <div class="m"><b>#${esc(order.id)}</b> · ${esc(order.customer?.name || "")}</div>
-  <div class="m mute">${esc(order.customer?.phone || "")}</div>
+  <div class="m"><b>${esc(ref)}</b> · ${esc(name)}</div>
+  <div class="m mute">${esc(phone)}</div>
   <div class="m">${esc(addr || "Adres yok")}</div>
   <div class="m mute">Desi ${ship.desi} · ${ship.weight} kg</div>
   <div class="m" style="margin-top:10px">${items}</div>
@@ -654,4 +783,4 @@ function esc(s) {
     .replace(/"/g, "&quot;");
 }
 
-export { CARRIERS, NAMES, SHIP_ST };
+export { CARRIERS, NAMES, SHIP_ST, OFF_KINDS, KIND_LABEL };

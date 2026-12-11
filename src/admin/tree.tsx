@@ -27,6 +27,7 @@ import SettingsSystem from "./SettingsSystem";
 import SettingsTheme from "./SettingsTheme";
 import SettingsUsers from "./SettingsUsers";
 import Shipping from "./Shipping";
+import ExtraShips from "./ExtraShips";
 import Stock from "./Stock";
 import Trendyol from "./Trendyol";
 
@@ -41,6 +42,7 @@ export const adminRoute = (
       <Route path="odemeler" element={<Payments />} />
       <Route path="kullanicilar" element={<SettingsUsers />} />
       <Route path="kargo" element={<Shipping />} />
+      <Route path="gonderiler" element={<ExtraShips />} />
       <Route path="trendyol" element={<Trendyol />} />
       <Route path="hepsiburada" element={<Hepsiburada />} />
       <Route path="e-fatura" element={<Einvoice />} />

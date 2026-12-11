@@ -3,6 +3,7 @@ import { NavLink, Link, useLocation } from "react-router-dom";
 import {
   LayoutDashboard,
   Package,
+  PackagePlus,
   Layers,
   ShoppingBag,
   Users,
@@ -43,6 +44,7 @@ const NAV: { to: string; label: string; icon: typeof LayoutDashboard; page: stri
   { to: "/ps-admin/pazarlama", label: "Pazarlama", icon: Megaphone, page: "campaigns" },
   { to: "/ps-admin/odemeler", label: "Ödemeler", icon: CreditCard, page: "payments" },
   { to: "/ps-admin/kargo", label: "Kargo", icon: Truck, page: "shipping" },
+  { to: "/ps-admin/gonderiler", label: "Sipariş dışı", icon: PackagePlus, page: "shipping" },
   { to: "/ps-admin/trendyol", label: "Trendyol", icon: Store, page: "trendyol" },
   { to: "/ps-admin/hepsiburada", label: "Hepsiburada", icon: Building2, page: "hepsiburada" },
   { to: "/ps-admin/e-fatura", label: "E-fatura", icon: Receipt, page: "einvoice" },

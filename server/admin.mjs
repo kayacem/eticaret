@@ -143,6 +143,7 @@ import {
 import { setupAlerts } from "./setup.mjs";
 import {
   createLabel,
+  createOffShip,
   ensureShipping,
   publicShipping,
   quoteShipping,
@@ -398,7 +399,7 @@ function allowedApi(user, path, method) {
   if (path.startsWith("/api/reports")) return canPage(user, "reports") || canPage(user, "home");
   if (path.startsWith("/api/orders")) return canPage(user, "orders") || canPage(user, "reports");
   if (path === "/api/catalog/admin" && method === "GET") {
-    return canPage(user, "products") || canPage(user, "stock") || canPage(user, "campaigns") || canPage(user, "settings");
+    return canPage(user, "products") || canPage(user, "stock") || canPage(user, "campaigns") || canPage(user, "settings") || canPage(user, "shipping");
   }
   if (path.startsWith("/api/catalog")) return canPage(user, "products");
   if (path.startsWith("/api/stock")) return canPage(user, "stock");
@@ -1339,6 +1340,12 @@ const server = http.createServer(async (req, res) => {
       const out = setTracking(ROOT, { ...body, by: me.name || me.username });
       if (out.error) return json(res, 400, out);
       return json(res, 200, out);
+    }
+    if (req.method === "POST" && url.pathname === "/api/shipping/off") {
+      const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+      const out = createOffShip(ROOT, body, me.name || me.username);
+      if (out.error) return json(res, 400, out);
+      return json(res, 200, { ...out, ...viewShipping(ROOT) });
     }
     if (req.method === "POST" && url.pathname === "/api/shipping/status") {
       const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
