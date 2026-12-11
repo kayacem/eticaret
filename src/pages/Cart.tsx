@@ -4,6 +4,7 @@ import { useCart } from "../cart";
 import RelatedProducts from "../components/RelatedProducts";
 import { money } from "../data/shop";
 import { useGrow } from "../grow/GrowProvider";
+import { useMember } from "../member/MemberProvider";
 import { useShop } from "../shop/ShopProvider";
 
 const COUPON_ERR: Record<string, string> = {
@@ -56,7 +57,8 @@ function fileToB64(file: File) {
 export default function Cart() {
   const { items, total, setQty, remove, clear } = useCart();
   const { shop } = useShop();
-  const { abandonCart, orderTrack, bulkDiscount } = useGrow();
+  const { abandonCart, orderTrack, bulkDiscount, members } = useGrow();
+  const { member } = useMember();
   const [sp] = useSearchParams();
   const [code, setCode] = useState(sp.get("kupon") || "");
   const [deal, setDeal] = useState<Deal | null>(null);
@@ -91,6 +93,13 @@ export default function Cart() {
       .then(setMethods)
       .catch(() => {});
   }, []);
+
+  useEffect(() => {
+    if (!member) return;
+    if (!name) setName(member.name || "");
+    if (!email) setEmail(member.email || "");
+    if (!phone) setPhone(member.phone || "");
+  }, [member]);
 
   const openPays = useMemo(() => {
     if (!methods) return [] as { id: PayId; title: string }[];
@@ -316,6 +325,7 @@ export default function Cart() {
     setErr("");
     const r = await fetch("/api/checkout", {
       method: "POST",
+      credentials: "include",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
         items: items.map((i) => ({ slug: i.product.slug, qty: i.qty })),
@@ -518,6 +528,18 @@ export default function Cart() {
       </div>
 
       <div className="mt-8 space-y-2">
+        {members && !member && (
+          <p className="text-sm text-mute mb-3">
+            Kayıtlı müşteri misiniz? <Link to="/giris" className="underline text-sage">Giriş yapın</Link>
+            {" · "}
+            <Link to="/uye-ol" className="underline text-sage">Üye olun</Link>
+          </p>
+        )}
+        {members && member && (
+          <p className="text-sm text-sage mb-3">
+            {member.name || member.email} olarak alışveriş. <Link to="/hesap" className="underline">Hesabım</Link>
+          </p>
+        )}
         <p className="text-sm text-mute mb-3">Ödeme yöntemi</p>
         {!openPays.length && <p className="text-sm text-earth">Şu an açık ödeme yöntemi yok.</p>}
         {openPays.map((m) => (
@@ -535,9 +557,7 @@ export default function Cart() {
           <input value={phone} onChange={(e) => { setPhone(e.target.value); setOtpSent(false); setOtpOk(false); }} placeholder="Telefon" className="border border-sand rounded-full px-4 py-2.5 bg-paper outline-none text-sm" required />
           <input value={city} onChange={(e) => setCity(e.target.value)} placeholder="İl" className="border border-sand rounded-full px-4 py-2.5 bg-paper outline-none text-sm" />
           <input value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Adres" className="border border-sand rounded-full px-4 py-2.5 bg-paper outline-none text-sm sm:col-span-2" />
-          {pay === "card" && (
-            <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="E-posta" type="email" className="border border-sand rounded-full px-4 py-2.5 bg-paper outline-none text-sm sm:col-span-2" />
-          )}
+          <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="E-posta" type="email" className="border border-sand rounded-full px-4 py-2.5 bg-paper outline-none text-sm sm:col-span-2" />
         </div>
       )}
 

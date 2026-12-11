@@ -248,6 +248,28 @@ import {
   publicEi,
   saveEiSettings,
 } from "./einvoice.mjs";
+import {
+  actMember,
+  activateMember,
+  currentMember,
+  dropMemberSession,
+  ensureMembers,
+  forgotPassword,
+  googleCallback,
+  googleCredential,
+  googleStartUrl,
+  listMembersAdmin,
+  loginMember,
+  memberOrders,
+  membersOn,
+  patchMe,
+  publicMemberConfig,
+  publicOf,
+  registerMember,
+  resendActivation,
+  resetPassword,
+  saveGoogle,
+} from "./members.mjs";
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = process.env.SHOP_ROOT || "/var/www/biointense.com.tr";
@@ -400,7 +422,7 @@ function allowedApi(user, path, method) {
   if (path.startsWith("/api/me/")) return true;
   if (path.startsWith("/api/users")) return isAdmin(user);
   if (path === "/api/config") return canPage(user, "settings");
-  if (path.startsWith("/api/customers")) return canPage(user, "customers");
+  if (path.startsWith("/api/customers") || path.startsWith("/api/members")) return canPage(user, "customers");
   if (path.startsWith("/api/campaigns")) return canPage(user, "campaigns");
   if (path === "/api/dashboard") {
     return canPage(user, "home") || canPage(user, "orders") || canPage(user, "reports");
@@ -466,6 +488,17 @@ function readBody(req) {
   });
 }
 
+function redirect(res, loc, extra = {}) {
+  res.writeHead(302, { Location: loc, "Cache-Control": "no-store", ...extra });
+  res.end();
+}
+
+function memberReply(res, out, fail = 400) {
+  if (out?.cookie) return json(res, 200, out.body, { "Set-Cookie": out.cookie });
+  if (out?.error) return json(res, fail, out);
+  return json(res, 200, out);
+}
+
 function json(res, code, obj, extra = {}) {
   const meta = pendingAudit.get(res);
   if (meta && code < 400) {
@@ -506,6 +539,7 @@ function ensureDirs() {
   ensureEinvoice(ROOT);
   ensureGrow(ROOT);
   ensureReturns(ROOT);
+  ensureMembers(ROOT);
 }
 
 function tyStock(slugs) {
@@ -611,6 +645,84 @@ const server = http.createServer(async (req, res) => {
       const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
       const out = saveAbandonedCart(ROOT, body);
       return json(res, out.error ? 400 : 200, out);
+    }
+
+    if (req.method === "GET" && url.pathname === "/api/member/config") {
+      return json(res, 200, publicMemberConfig(ROOT));
+    }
+    if (req.method === "GET" && url.pathname === "/api/member/me") {
+      const m = currentMember(ROOT, req);
+      if (!m) return json(res, 200, { ok: false, member: null, members: membersOn(ROOT) });
+      return json(res, 200, { ok: true, member: publicOf(m), members: true });
+    }
+    if (req.method === "PUT" && url.pathname === "/api/member/me") {
+      const m = currentMember(ROOT, req);
+      if (!m) return json(res, 401, { error: "auth" });
+      const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+      const out = patchMe(ROOT, m, body);
+      return json(res, out.error ? 400 : 200, out);
+    }
+    if (req.method === "GET" && url.pathname === "/api/member/orders") {
+      const m = currentMember(ROOT, req);
+      if (!m) return json(res, 401, { error: "auth" });
+      return json(res, 200, { ok: true, orders: memberOrders(ROOT, m) });
+    }
+    if (req.method === "POST" && url.pathname === "/api/member/register") {
+      const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+      const out = await registerMember(ROOT, body, req);
+      return json(res, out.error ? 400 : 200, out);
+    }
+    if (req.method === "POST" && url.pathname === "/api/member/login") {
+      const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+      return memberReply(res, await loginMember(ROOT, body, req), 401);
+    }
+    if (req.method === "POST" && url.pathname === "/api/member/logout") {
+      return json(res, 200, { ok: true }, { "Set-Cookie": dropMemberSession(ROOT, req.headers.cookie) });
+    }
+    if (req.method === "POST" && url.pathname === "/api/member/activate") {
+      const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+      return memberReply(res, await activateMember(ROOT, body.token || url.searchParams.get("token"), req));
+    }
+    if (req.method === "GET" && url.pathname === "/api/member/activate") {
+      const out = await activateMember(ROOT, url.searchParams.get("token"), req);
+      if (out.cookie) {
+        return redirect(res, "/hesap?aktivasyon=ok", { "Set-Cookie": out.cookie });
+      }
+      return redirect(res, `/hesap/aktivasyon?hata=${encodeURIComponent(out.error || "token")}`);
+    }
+    if (req.method === "POST" && url.pathname === "/api/member/resend") {
+      const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+      const out = await resendActivation(ROOT, body.email, req);
+      return json(res, out.error ? 400 : 200, out);
+    }
+    if (req.method === "POST" && url.pathname === "/api/member/forgot") {
+      const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+      const out = await forgotPassword(ROOT, body.email, req);
+      return json(res, out.error ? 400 : 200, out);
+    }
+    if (req.method === "POST" && url.pathname === "/api/member/reset") {
+      const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+      return memberReply(res, await resetPassword(ROOT, body, req));
+    }
+    if (req.method === "GET" && url.pathname === "/api/member/google/start") {
+      const out = googleStartUrl(ROOT, req);
+      if (out.error) return redirect(res, `/giris?google=${encodeURIComponent(out.error)}`);
+      return redirect(res, out.url, { "Set-Cookie": out.cookie });
+    }
+    if (req.method === "GET" && url.pathname === "/api/member/google/callback") {
+      const out = await googleCallback(ROOT, req, {
+        code: url.searchParams.get("code"),
+        state: url.searchParams.get("state"),
+      });
+      const clear = "shop_gstate=; Path=/; HttpOnly; SameSite=Lax; Secure; Max-Age=0";
+      if (out.cookie) {
+        return redirect(res, "/hesap?google=ok", { "Set-Cookie": [out.cookie, clear] });
+      }
+      return redirect(res, `/giris?google=${encodeURIComponent(out.error || "google")}`, { "Set-Cookie": clear });
+    }
+    if (req.method === "POST" && url.pathname === "/api/member/google") {
+      const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+      return memberReply(res, await googleCredential(ROOT, req, body.credential), 401);
     }
     if (req.method === "GET" && url.pathname === "/api/order/track") {
       return json(res, 200, trackOrder(ROOT, { id: url.searchParams.get("id"), phone: url.searchParams.get("phone") }));
@@ -820,11 +932,13 @@ const server = http.createServer(async (req, res) => {
         coupon.ok ? `Kupon ${coupon.code} (−${discount} ₺)` : "",
         receipt ? "Havale dekontu yüklendi" : "",
       ].filter(Boolean);
+      const mem = currentMember(ROOT, req);
       const order = addOrder(ROOT, {
+        memberId: mem?.id || "",
         customer: {
-          name: nm.slice(0, 80),
-          phone: ph,
-          email: String(body.email || "").trim().slice(0, 80),
+          name: nm.slice(0, 80) || mem?.name || "",
+          phone: ph || mem?.phone || "",
+          email: String(body.email || mem?.email || "").trim().slice(0, 80),
         },
         address: { line: String(body.address || "").slice(0, 160), city: String(body.city || "").slice(0, 40), zip: "" },
         items,
@@ -1035,6 +1149,20 @@ const server = http.createServer(async (req, res) => {
       const out = deleteBackup(ROOT, decodeURIComponent(oneBackup[1]));
       if (out.error) return json(res, 400, out);
       return json(res, 200, out);
+    }
+
+    if (req.method === "GET" && url.pathname === "/api/members") {
+      return json(res, 200, listMembersAdmin(ROOT));
+    }
+    if (req.method === "PUT" && url.pathname === "/api/members/google") {
+      const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+      return json(res, 200, saveGoogle(ROOT, body));
+    }
+    const oneMem = url.pathname.match(/^\/api\/members\/([^/]+)\/action$/);
+    if (oneMem && req.method === "POST") {
+      const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+      const out = await actMember(ROOT, decodeURIComponent(oneMem[1]), body.action, req);
+      return json(res, out.error ? 400 : 200, out);
     }
 
     if (req.method === "GET" && url.pathname === "/api/customers") {

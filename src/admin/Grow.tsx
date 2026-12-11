@@ -19,6 +19,7 @@ const FEATS: { id: string; label: string; hint: string }[] = [
   { id: "bulkDiscount", label: "Katlı indirim", hint: "Çok al az öde kampanyaları" },
   { id: "hepsiburada", label: "Hepsiburada", hint: "Sipariş çek / stok gönder" },
   { id: "einvoice", label: "E-fatura / e-arşiv", hint: "Siparişten belge kes" },
+  { id: "members", label: "Üyelik", hint: "Kayıt, giriş, Google ve aktivasyon e-postası" },
 ];
 
 export default function Grow() {

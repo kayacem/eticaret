@@ -1,3 +1,4 @@
+import { randomBytes } from "node:crypto";
 import fs from "node:fs";
 import net from "node:net";
 import path from "node:path";
@@ -389,7 +390,37 @@ async function upgradeTls(sock, host) {
   });
 }
 
-export async function sendEmail(cfg, { to, subject, text }) {
+function mimePayload(text, html) {
+  const plain = String(text || "").replace(/^\./gm, "..");
+  if (!html) {
+    return [
+      "Content-Type: text/plain; charset=utf-8",
+      "Content-Transfer-Encoding: 8bit",
+      "",
+      plain,
+    ].join("\r\n");
+  }
+  const b = `b${randomBytes(8).toString("hex")}`;
+  const rich = String(html).replace(/^\./gm, "..");
+  return [
+    `Content-Type: multipart/alternative; boundary="${b}"`,
+    "",
+    `--${b}`,
+    "Content-Type: text/plain; charset=utf-8",
+    "Content-Transfer-Encoding: 8bit",
+    "",
+    plain,
+    `--${b}`,
+    "Content-Type: text/html; charset=utf-8",
+    "Content-Transfer-Encoding: 8bit",
+    "",
+    rich,
+    `--${b}--`,
+    "",
+  ].join("\r\n");
+}
+
+export async function sendEmail(cfg, { to, subject, text, html }) {
   const em = cfg.email || {};
   if (!em.enabled || !em.host || !to) return { skip: true, error: "smtp kapalı" };
   const from = em.from || em.user || cfg.adminEmail;
@@ -422,10 +453,7 @@ export async function sendEmail(cfg, { to, subject, text }) {
       `To: ${to}`,
       `Subject: ${encodeSubject(subject || "Bildirim")}`,
       "MIME-Version: 1.0",
-      "Content-Type: text/plain; charset=utf-8",
-      "Content-Transfer-Encoding: 8bit",
-      "",
-      String(text || "").replace(/^\./gm, ".."),
+      mimePayload(text, html),
       ".",
       "",
     ].join("\r\n");

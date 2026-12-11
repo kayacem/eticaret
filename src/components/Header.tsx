@@ -6,6 +6,7 @@ import { useCatalog } from "../catalog/CatalogProvider";
 import { useCms } from "../cms/CmsProvider";
 import { t } from "../shop/i18n";
 import { useGrow } from "../grow/GrowProvider";
+import { useMember } from "../member/MemberProvider";
 import { useShop } from "../shop/ShopProvider";
 import { themeById } from "../shop/themes";
 
@@ -13,7 +14,8 @@ export default function Header() {
   const { count, lastAdded } = useCart();
   const { brand, shop, theme } = useShop();
   const header = themeById(theme).header;
-  const { favorites, orderTrack } = useGrow();
+  const { favorites, orderTrack, members } = useGrow();
+  const { member } = useMember();
   const loc = shop.locale || "tr";
   const FALLBACK = [
     { to: "/", label: t(loc, "home") },
@@ -72,10 +74,16 @@ export default function Header() {
           <Search size={18} />
         </button>
       )}
-      {orderTrack && (
-        <Link to="/siparis-takip" className="hidden sm:block" aria-label="Sipariş takip">
+      {members ? (
+        <Link to={member ? "/hesap" : "/giris"} className="hidden sm:block" aria-label={member ? "Hesabım" : "Giriş"}>
           <User size={18} />
         </Link>
+      ) : (
+        orderTrack && (
+          <Link to="/siparis-takip" className="hidden sm:block" aria-label="Sipariş takip">
+            <User size={18} />
+          </Link>
+        )
       )}
       {favorites && (
         <Link to="/favoriler" className="hidden sm:block relative" aria-label="Favoriler">
@@ -220,6 +228,11 @@ export default function Header() {
               {NAV.map((n) => (
                 <Link key={n.to} to={n.to} onClick={() => setOpen(false)}>{n.label}</Link>
               ))}
+              {members && (
+                <Link to={member ? "/hesap" : "/giris"} onClick={() => setOpen(false)}>
+                  {member ? "Hesabım" : "Giriş / Üye ol"}
+                </Link>
+              )}
               {favorites && <Link to="/favoriler" onClick={() => setOpen(false)}>Favoriler</Link>}
               {orderTrack && <Link to="/siparis-takip" onClick={() => setOpen(false)}>Sipariş takip</Link>}
               <Link to="/iade" onClick={() => setOpen(false)}>İade talebi</Link>

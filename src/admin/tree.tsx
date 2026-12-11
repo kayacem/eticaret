@@ -11,6 +11,7 @@ import Einvoice from "./Einvoice";
 import Grow from "./Grow";
 import Hepsiburada from "./Hepsiburada";
 import LegalPages from "./LegalPages";
+import Members from "./Members";
 import Notify from "./Notify";
 import OrderDetail from "./OrderDetail";
 import Orders from "./Orders";
@@ -53,6 +54,7 @@ export const adminRoute = (
       <Route path="kategoriler" element={<Categories />} />
       <Route path="musteriler" element={<Customers />} />
       <Route path="musteriler/:id" element={<CustomerDetail />} />
+      <Route path="uyeler" element={<Members />} />
       <Route path="yorumlar" element={<Reviews />} />
       <Route path="kampanyalar" element={<Campaigns />} />
       <Route path="pazarlama" element={<Grow />} />

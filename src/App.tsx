@@ -17,6 +17,11 @@ import Product from "./pages/Product";
 import Shop from "./pages/Shop";
 import Iade from "./pages/Iade";
 import TrackOrder from "./pages/TrackOrder";
+import Giris from "./pages/Giris";
+import UyeOl from "./pages/UyeOl";
+import Hesap from "./pages/Hesap";
+import Aktivasyon from "./pages/Aktivasyon";
+import SifreSifirla from "./pages/SifreSifirla";
 import NewsletterPopup from "./components/NewsletterPopup";
 import WhatsAppDock from "./components/WhatsAppDock";
 import CartToast from "./components/CartToast";
@@ -90,6 +95,11 @@ export default function App() {
         <Route path="/favoriler" element={<Favorites />} />
         <Route path="/siparis-takip" element={<TrackOrder />} />
         <Route path="/iade" element={<Iade />} />
+        <Route path="/giris" element={<Giris />} />
+        <Route path="/uye-ol" element={<UyeOl />} />
+        <Route path="/hesap" element={<Hesap />} />
+        <Route path="/hesap/aktivasyon" element={<Aktivasyon />} />
+        <Route path="/sifre-sifirla" element={<SifreSifirla />} />
         <Route path="/kurumsal" element={<About />} />
         <Route path="/iletisim" element={<Contact />} />
         <Route path="/blog" element={<Blog />} />

@@ -43,6 +43,7 @@ export const FEATURE_KEYS = [
   "bulkDiscount",
   "hepsiburada",
   "einvoice",
+  "members",
 ];
 
 export function emptyFeatures() {
@@ -58,6 +59,7 @@ export function emptyFeatures() {
     bulkDiscount: true,
     hepsiburada: false,
     einvoice: true,
+    members: true,
   };
 }
 

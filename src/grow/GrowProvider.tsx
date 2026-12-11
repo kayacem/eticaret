@@ -12,6 +12,7 @@ export type GrowFeatures = {
   bulkDiscount: boolean;
   hepsiburada: boolean;
   einvoice: boolean;
+  members: boolean;
 };
 
 const DEFAULT: GrowFeatures = {
@@ -26,6 +27,7 @@ const DEFAULT: GrowFeatures = {
   bulkDiscount: true,
   hepsiburada: false,
   einvoice: true,
+  members: true,
 };
 
 const Ctx = createContext<GrowFeatures>(DEFAULT);

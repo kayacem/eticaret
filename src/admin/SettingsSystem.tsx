@@ -304,7 +304,7 @@ export default function SettingsSystem() {
             <input type="checkbox" checked={smtp.enabled} onChange={(e) => setSmtp({ ...smtp, enabled: e.target.checked })} />
             SMTP ile e-posta gönder
           </label>
-          <p className="ps-sub">Bildirimler de bu hesabı kullanır.</p>
+          <p className="ps-sub">Bildirimler ve üye hesap aktivasyon e-postaları bu hesaptan gider.</p>
           <div className="ps-split">
             <div>
               <label className="ps-lab">Sunucu</label>

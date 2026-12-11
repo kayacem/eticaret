@@ -9,6 +9,7 @@ import { CmsProvider } from "./cms/CmsProvider";
 import { ReviewsProvider } from "./reviews/ReviewsProvider";
 import { SeoProvider } from "./seo/SeoProvider";
 import { GrowProvider } from "./grow/GrowProvider";
+import { MemberProvider } from "./member/MemberProvider";
 import { ShopProvider } from "./shop/ShopProvider";
 import "./index.css";
 
@@ -23,7 +24,9 @@ createRoot(document.getElementById("root")!).render(
                 <CartProvider>
                   <FavProvider>
                     <GrowProvider>
-                      <App />
+                      <MemberProvider>
+                        <App />
+                      </MemberProvider>
                     </GrowProvider>
                   </FavProvider>
                 </CartProvider>

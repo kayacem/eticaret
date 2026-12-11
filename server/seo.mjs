@@ -202,7 +202,7 @@ function applyTitle(tpl, page, brand) {
   return out.replace(/^\s*\|\s*|\s*\|\s*$/g, "").trim() || b;
 }
 
-const PRIVATE = new Set(["/sepet", "/favoriler", "/siparis-takip", "/iade"]);
+const PRIVATE = new Set(["/sepet", "/favoriler", "/siparis-takip", "/iade", "/giris", "/uye-ol", "/hesap", "/hesap/aktivasyon", "/sifre-sifirla"]);
 
 function sellPrice(p) {
   const price = Number(p?.price) || 0;
