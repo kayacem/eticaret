@@ -4,6 +4,7 @@ import path from "node:path";
 import { loadCatalog } from "./catalog.mjs";
 import { loadSettings, sendEmail, sendSms } from "./notify.mjs";
 import { getOrder } from "./ops.mjs";
+import { publicTrack } from "./returns.mjs";
 
 function str(v, n = 120) {
   return String(v ?? "").trim().slice(0, n);
@@ -219,13 +220,14 @@ export function trackOrder(root, { id, phone }) {
     paid: !!order.paid,
     total: order.total,
     createdAt: order.createdAt,
-    items: (order.items || []).map((i) => ({ name: i.name, qty: i.qty })),
+    items: (order.items || []).map((i) => ({ slug: i.slug, name: i.name, qty: i.qty, price: i.price, image: i.image || "" })),
     cargo: {
       company: order.cargo?.company || "",
       tracking: order.cargo?.tracking || "",
       trackUrl: order.cargo?.trackUrl || "",
       fee: order.cargo?.fee || 0,
     },
+    return: publicTrack(root, order),
   };
 }
 

@@ -32,6 +32,15 @@ export type ShopOrder = {
   history: { at: string; action: string; from?: string; to?: string; by: string }[];
   status: string;
   total: number;
+  returns?: {
+    id: string;
+    status: string;
+    reasonLabel: string;
+    amount: number;
+    note?: string;
+    rejectReason?: string;
+    at: string;
+  }[];
 };
 
 export function itemCount(o: ShopOrder) {

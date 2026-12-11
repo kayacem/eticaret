@@ -591,7 +591,7 @@ export function onReturn(root, { orderId, amount, note, customer } = {}) {
     kind: "refund",
     title: orderId ? `İade talebi #${orderId}` : "İade talebi",
     body: [name, amount != null ? money(amount) : "", note].filter(Boolean).join(" · "),
-    href: orderId ? `/ps-admin/siparisler/${orderId}` : "/ps-admin/siparisler",
+    href: orderId ? `/ps-admin/iadeler` : "/ps-admin/iadeler",
     meta: { orderId: orderId || "" },
   });
 }

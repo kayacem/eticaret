@@ -25,8 +25,8 @@ if [ "${#IDS[@]}" -eq 0 ]; then
   exit 1
 fi
 
-SHOP_JS="$(python3 -c 'import re,pathlib; t=pathlib.Path("dist/index.html").read_text(); print(re.search(r"assets/index-[^\"\\s]+\.js", t).group(0))')"
-ADMIN_JS="$(python3 -c 'import re,pathlib; t=pathlib.Path("dist-admin/index.html").read_text(); print(re.search(r"assets/index\.admin-[^\"\\s]+\.js", t).group(0))')"
+SHOP_JS="$(python3 -c 'import re,pathlib; t=pathlib.Path("dist/index.html").read_text(); print(re.search(r"assets/index-[\w.-]+\.js", t).group(0))')"
+ADMIN_JS="$(python3 -c 'import re,pathlib; t=pathlib.Path("dist-admin/index.html").read_text(); print(re.search(r"assets/index\.admin-[\w.-]+\.js", t).group(0))')"
 
 for id in "${IDS[@]}"; do
   export PATH="${NODE_PATH}:/usr/sbin:/sbin:/usr/local/bin:/usr/bin:/bin"
@@ -39,7 +39,7 @@ for id in "${IDS[@]}"; do
   mkdir -p "${SHOP_ROOT}/uploads" "${SHOP_ROOT}/data"
   if [ "${STOREFRONT:-}" = "owned" ]; then
     SHOP_ROOT="$SHOP_ROOT" bash "$DIR/deploy/sync-www.sh" --no-build
-    live="$(python3 -c 'import re,pathlib,sys; t=pathlib.Path(sys.argv[1]).read_text(); print(re.search(r"assets/index-[^\"\\s]+\.js", t).group(0))' "${SHOP_ROOT}/index.html")"
+    live="$(python3 -c 'import re,pathlib,sys; t=pathlib.Path(sys.argv[1]).read_text(); print(re.search(r"assets/index-[\w.-]+\.js", t).group(0))' "${SHOP_ROOT}/index.html")"
     if [ "$live" != "$SHOP_JS" ]; then
       echo "HASH UYUŞMADI owned ${id}: live=${live} dist=${SHOP_JS}" >&2
       exit 1
@@ -47,7 +47,7 @@ for id in "${IDS[@]}"; do
   else
     mkdir -p "${SHOP_ROOT}/ps-admin"
     rsync -a --delete "$DIR/dist-admin/" "${SHOP_ROOT}/ps-admin/"
-    live="$(python3 -c 'import re,pathlib,sys; t=pathlib.Path(sys.argv[1]).read_text(); print(re.search(r"assets/index\.admin-[^\"\\s]+\.js", t).group(0))' "${SHOP_ROOT}/ps-admin/index.html")"
+    live="$(python3 -c 'import re,pathlib,sys; t=pathlib.Path(sys.argv[1]).read_text(); print(re.search(r"assets/index\.admin-[\w.-]+\.js", t).group(0))' "${SHOP_ROOT}/ps-admin/index.html")"
     if [ "$live" != "$ADMIN_JS" ]; then
       echo "HASH UYUŞMADI admin ${id}: live=${live} dist=${ADMIN_JS}" >&2
       exit 1

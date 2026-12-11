@@ -2,31 +2,14 @@ import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import { money } from "../data/shop";
 import { useGrow } from "../grow/GrowProvider";
-
-const ST: Record<string, string> = {
-  pending: "Bekliyor",
-  packing: "Hazırlanıyor",
-  shipping: "Kargoda",
-  complete: "Teslim edildi",
-  cancel: "İptal",
-  return: "İade",
-  exchange: "Değişim",
-};
+import { ORDER_ST, ReturnPanel, type OrderRow } from "./ReturnFlow";
 
 export default function TrackOrder() {
   const { orderTrack } = useGrow();
   const [id, setId] = useState("");
   const [phone, setPhone] = useState("");
   const [err, setErr] = useState("");
-  const [row, setRow] = useState<{
-    id: string;
-    status: string;
-    payment: string;
-    paid: boolean;
-    total: number;
-    items: { name: string; qty: number }[];
-    cargo: { company: string; tracking: string; trackUrl: string };
-  } | null>(null);
+  const [row, setRow] = useState<OrderRow | null>(null);
 
   async function lookup(e: FormEvent) {
     e.preventDefault();
@@ -64,19 +47,23 @@ export default function TrackOrder() {
       {err && <p className="text-sm text-earth mt-4">{err}</p>}
       {row && (
         <div className="mt-8 bg-cream rounded-2xl p-5 border border-sand space-y-2 text-sm">
-          <p className="font-medium text-forest">#{row.id} · {ST[row.status] || row.status}</p>
+          <p className="font-medium text-forest">#{row.id} · {ORDER_ST[row.status] || row.status}</p>
           <p className="text-mute">{row.payment} · {row.paid ? "Ödendi" : "Ödenmedi"} · {money(row.total)}</p>
           <ul className="mt-3 space-y-1">
             {row.items.map((i, n) => (
-              <li key={n}>{i.qty}× {i.name}</li>
+              <li key={i.slug || n}>{i.qty}× {i.name}</li>
             ))}
           </ul>
-          {row.cargo.company && <p className="mt-3">{row.cargo.company} {row.cargo.tracking}</p>}
-          {row.cargo.trackUrl && (
+          {row.cargo?.company && <p className="mt-3">{row.cargo.company} {row.cargo.tracking}</p>}
+          {row.cargo?.trackUrl && (
             <a className="text-sage underline" href={row.cargo.trackUrl} target="_blank" rel="noreferrer">Kargo takip</a>
           )}
+          <ReturnPanel row={row} phone={phone} onUpdate={setRow} />
         </div>
       )}
+      <p className="mt-8 text-sm text-mute">
+        Direkt iade: <Link to="/iade" className="underline text-sage">İade talebi</Link>
+      </p>
     </div>
   );
 }

@@ -116,7 +116,7 @@ Tel: ${tel} · ${mail}`,
       title: "İptal ve iade",
       body: `İptal ve iade koşulları
 
-Cayma süresi: Ürünü teslim aldığınız günden itibaren 14 gündür. Cayma talebini ${mail} adresine veya ${site}/iletisim sayfasından iletiniz.
+Cayma süresi: Ürünü teslim aldığınız günden itibaren 14 gündür. Cayma talebini ${site}/iade sayfasından, ${mail} adresine veya ${site}/iletisim üzerinden iletiniz.
 
 İade şartı: Ürün kullanılmamış, tahrip edilmemiş ve orijinal ambalajında olmalıdır. Fatura / sipariş numarası ile birlikte gönderiniz.
 

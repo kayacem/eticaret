@@ -73,7 +73,7 @@ export function roleLabel(id: string) {
 }
 
 export function pageOf(pathname: string): PageId {
-  if (pathname.startsWith("/ps-admin/siparisler")) return "orders";
+  if (pathname.startsWith("/ps-admin/siparisler") || pathname.startsWith("/ps-admin/iadeler")) return "orders";
   if (pathname.startsWith("/ps-admin/odemeler") || pathname.startsWith("/ps-admin/ayarlar/odemeler")) return "payments";
   if (pathname.startsWith("/ps-admin/kargo") || pathname.startsWith("/ps-admin/gonderiler")) return "shipping";
   if (pathname.startsWith("/ps-admin/trendyol")) return "trendyol";

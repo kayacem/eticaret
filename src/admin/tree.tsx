@@ -18,6 +18,7 @@ import Payments from "./Payments";
 import ProductEdit from "./ProductEdit";
 import Products from "./Products";
 import Reports from "./Reports";
+import Returns from "./Returns";
 import Reviews from "./Reviews";
 import Seo from "./Seo";
 import Settings from "./Settings";
@@ -39,6 +40,7 @@ export const adminRoute = (
       <Route path="raporlar" element={<Reports />} />
       <Route path="siparisler" element={<Orders />} />
       <Route path="siparisler/:id" element={<OrderDetail />} />
+      <Route path="iadeler" element={<Returns />} />
       <Route path="odemeler" element={<Payments />} />
       <Route path="kullanicilar" element={<SettingsUsers />} />
       <Route path="kargo" element={<Shipping />} />

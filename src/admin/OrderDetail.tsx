@@ -112,10 +112,24 @@ export default function OrderDetail() {
             </select>
             <div className="ps-quick" id="iptal">
               <button type="button" className="ps-btn" disabled={busy || o.status === "cancel"} onClick={() => patch({ status: "cancel" })}>İptal et</button>
-              <button type="button" className="ps-btn" disabled={busy || o.status === "return"} onClick={() => patch({ status: "return" })}>İade</button>
+              <button type="button" className="ps-btn" disabled={busy || o.status === "return"} onClick={() => patch({ status: "return" })}>İade kapat</button>
               <button type="button" className="ps-btn" disabled={busy || o.status === "exchange"} onClick={() => patch({ status: "exchange" })}>Değişim</button>
             </div>
+            <p className="ps-sub" style={{ marginTop: 8 }}>Siteden gelen talepler <Link to="/ps-admin/iadeler">İadeler</Link> sürecinde onaylanır; mal gelmeden siparişi iadeye çekmeyin.</p>
           </article>
+
+          {(o.returns || []).length > 0 && (
+            <article className="ps-card">
+              <h2>İade talebi</h2>
+              {(o.returns || []).map((r) => (
+                <p key={r.id} className="ps-sub" style={{ marginTop: 8 }}>
+                  {r.reasonLabel} · {tl(r.amount)} · {r.status}
+                  {r.rejectReason ? ` · ${r.rejectReason}` : ""}
+                </p>
+              ))}
+              <Link to="/ps-admin/iadeler" className="ps-more">Süreci yönet</Link>
+            </article>
+          )}
 
           <article className="ps-card">
             <h2>Ödeme</h2>

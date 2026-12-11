@@ -159,6 +159,15 @@ import {
   onOrderCargo,
 } from "./shipping.mjs";
 import {
+  actReturn,
+  customerTrackCargo,
+  ensureReturns,
+  lookupReturn,
+  requestReturn,
+  returnsOfOrder,
+  viewReturns,
+} from "./returns.mjs";
+import {
   adminNotify,
   deleteNotice,
   ensureNotify,
@@ -397,7 +406,7 @@ function allowedApi(user, path, method) {
     return canPage(user, "home") || canPage(user, "orders") || canPage(user, "reports");
   }
   if (path.startsWith("/api/reports")) return canPage(user, "reports") || canPage(user, "home");
-  if (path.startsWith("/api/orders")) return canPage(user, "orders") || canPage(user, "reports");
+  if (path.startsWith("/api/orders") || path.startsWith("/api/returns")) return canPage(user, "orders") || canPage(user, "reports");
   if (path === "/api/catalog/admin" && method === "GET") {
     return canPage(user, "products") || canPage(user, "stock") || canPage(user, "campaigns") || canPage(user, "settings") || canPage(user, "shipping");
   }
@@ -496,6 +505,7 @@ function ensureDirs() {
   ensureHepsiburada(ROOT);
   ensureEinvoice(ROOT);
   ensureGrow(ROOT);
+  ensureReturns(ROOT);
 }
 
 function tyStock(slugs) {
@@ -604,6 +614,19 @@ const server = http.createServer(async (req, res) => {
     }
     if (req.method === "GET" && url.pathname === "/api/order/track") {
       return json(res, 200, trackOrder(ROOT, { id: url.searchParams.get("id"), phone: url.searchParams.get("phone") }));
+    }
+    if (req.method === "GET" && url.pathname === "/api/order/return") {
+      return json(res, 200, lookupReturn(ROOT, { id: url.searchParams.get("id"), phone: url.searchParams.get("phone") }));
+    }
+    if (req.method === "POST" && url.pathname === "/api/order/return") {
+      const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+      const out = requestReturn(ROOT, body);
+      return json(res, out.error ? 400 : 200, out);
+    }
+    if (req.method === "POST" && url.pathname === "/api/order/return/track") {
+      const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+      const out = customerTrackCargo(ROOT, body);
+      return json(res, out.error ? 400 : 200, out);
     }
 
     if (req.method === "POST" && url.pathname === "/api/checkout/otp") {
@@ -1205,7 +1228,18 @@ const server = http.createServer(async (req, res) => {
     if (one && req.method === "GET") {
       const o = getOrder(ROOT, decodeURIComponent(one[1]));
       if (!o) return json(res, 404, { error: "not found" });
-      return json(res, 200, o);
+      return json(res, 200, { ...o, returns: returnsOfOrder(ROOT, o.id) });
+    }
+    if (req.method === "GET" && url.pathname === "/api/returns") {
+      return json(res, 200, viewReturns(ROOT));
+    }
+    const retAct = url.pathname.match(/^\/api\/returns\/([^/]+)\/action$/);
+    if (retAct && req.method === "POST") {
+      const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+      const out = actReturn(ROOT, { ...body, id: decodeURIComponent(retAct[1]), by: me.name || me.username });
+      if (out.error === "missing") return json(res, 404, out);
+      if (out.error) return json(res, 400, out);
+      return json(res, 200, out);
     }
     if (one && req.method === "PATCH") {
       const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");

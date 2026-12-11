@@ -74,6 +74,7 @@ export default function Footer() {
         <span>© {new Date().getFullYear()} {brand.name}. {t(shop.locale, "rights")}</span>
         <span className="flex flex-wrap gap-4">
           {orderTrack && <Link to="/siparis-takip">Sipariş takip</Link>}
+          <Link to="/iade">İade talebi</Link>
           {favorites && <Link to="/favoriler">Favoriler</Link>}
           {links.map((l) => (
             <Link key={l.to + l.label} to={l.to}>{l.label}</Link>

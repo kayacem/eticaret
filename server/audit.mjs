@@ -58,6 +58,7 @@ export function actionOf(method, pathname) {
     "POST /api/payments/confirm": "Ödeme onayı",
     "POST /api/payments/fail": "Ödeme başarısız",
     "POST /api/payments/refund": "Ödeme iadesi",
+    "POST /api/returns/:id/action": "İade süreci",
     "PUT /api/payments/providers": "Ödeme sağlayıcı",
     "PUT /api/payments/methods": "Ödeme yöntemi",
     "POST /api/stock/move": "Stok hareketi",

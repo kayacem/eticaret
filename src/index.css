@@ -585,6 +585,12 @@ button.ps-nav-a { width: 100%; border: 0; background: none; font: inherit; text-
 .ps-rep-prods i {
   display: block; height: 4px; border-radius: 99px; background: #22c55e; margin-top: 6px; max-width: 100%;
 }
+.ps-ret-flow { list-style: none; padding: 0; margin: 8px 0 0; display: grid; gap: 14px; }
+.ps-ret-flow li { padding-bottom: 14px; border-bottom: 1px solid #f1f3f5; }
+.ps-ret-flow li:last-child { border-bottom: 0; padding-bottom: 0; }
+.ps-ret-top { display: flex; justify-content: space-between; gap: 10px; align-items: flex-start; }
+.ps-ret-top strong { display: inline-flex; align-items: center; gap: 6px; margin-right: 10px; }
+.ps-ret-top em { display: block; font-style: normal; color: #8b9299; font-size: 12px; margin-top: 4px; }
 .ps-off-kinds { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 14px; }
 .ps-off-kind {
   background: #fff; border: 1.5px solid transparent; border-radius: 20px; padding: 16px;

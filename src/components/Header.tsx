@@ -222,6 +222,7 @@ export default function Header() {
               ))}
               {favorites && <Link to="/favoriler" onClick={() => setOpen(false)}>Favoriler</Link>}
               {orderTrack && <Link to="/siparis-takip" onClick={() => setOpen(false)}>Sipariş takip</Link>}
+              <Link to="/iade" onClick={() => setOpen(false)}>İade talebi</Link>
             </nav>
           </aside>
         </div>

@@ -15,6 +15,7 @@ import Home from "./pages/Home";
 import Legal from "./pages/Legal";
 import Product from "./pages/Product";
 import Shop from "./pages/Shop";
+import Iade from "./pages/Iade";
 import TrackOrder from "./pages/TrackOrder";
 import NewsletterPopup from "./components/NewsletterPopup";
 import WhatsAppDock from "./components/WhatsAppDock";
@@ -88,6 +89,7 @@ export default function App() {
         <Route path="/sepet" element={<Cart />} />
         <Route path="/favoriler" element={<Favorites />} />
         <Route path="/siparis-takip" element={<TrackOrder />} />
+        <Route path="/iade" element={<Iade />} />
         <Route path="/kurumsal" element={<About />} />
         <Route path="/iletisim" element={<Contact />} />
         <Route path="/blog" element={<Blog />} />
