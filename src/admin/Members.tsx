@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Search } from "lucide-react";
-import { day } from "./format";
+import { day, tl } from "./format";
 
 type Row = {
   id: string;
@@ -13,6 +13,7 @@ type Row = {
   provider: string;
   createdAt: string;
   lastLoginAt: string;
+  credit: number;
 };
 
 type Google = { clientId: string; clientSecret: string; secretSet?: boolean };
@@ -24,6 +25,7 @@ export default function Members() {
   const [flag, setFlag] = useState("all");
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
+  const [credit, setCredit] = useState<{ id: string; name: string; amount: string; note: string } | null>(null);
 
   function load() {
     fetch("/api/members", { credentials: "include" })
@@ -88,6 +90,32 @@ export default function Members() {
     load();
   }
 
+  async function saveCredit() {
+    if (!credit) return;
+    const amount = Number(credit.amount.replace(",", "."));
+    if (!Number.isFinite(amount) || !amount) {
+      setMsg("Tutar girin (eksi tutar bakiyeden düşer)");
+      return;
+    }
+    setBusy(true);
+    setMsg("");
+    const r = await fetch(`/api/members/${encodeURIComponent(credit.id)}/credit`, {
+      method: "POST",
+      credentials: "include",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ amount, note: credit.note }),
+    });
+    const d = await r.json();
+    setBusy(false);
+    if (!r.ok) {
+      setMsg(d.error === "bakiye" ? "Bakiye yetersiz" : d.error === "yok" ? "Üye yok" : "Bakiye güncellenemedi");
+      return;
+    }
+    setMsg(`${credit.name || "Üye"} bakiyesi ${tl(d.credit)}`);
+    setCredit(null);
+    load();
+  }
+
   return (
     <div className="ps-page">
       <div className="ps-head">
@@ -123,6 +151,21 @@ export default function Members() {
 
       {msg && <p className="ps-sub" style={{ marginBottom: 10 }}>{msg}</p>}
 
+      {credit && (
+        <article className="ps-card" style={{ marginBottom: 14 }}>
+          <h2>Bakiye · {credit.name || "Üye"}</h2>
+          <p className="ps-sub">Artı tutar yükler, eksi tutar düşer. Sepette bakiyeyle ödeme bu hesaptan gider.</p>
+          <label className="ps-lab">Tutar (₺)</label>
+          <input className="ps-input" value={credit.amount} onChange={(e) => setCredit({ ...credit, amount: e.target.value })} placeholder="100 veya -50" />
+          <label className="ps-lab">Not</label>
+          <input className="ps-input" value={credit.note} onChange={(e) => setCredit({ ...credit, note: e.target.value })} placeholder="İade, hediye, düzeltme…" />
+          <div className="ps-head-actions" style={{ marginTop: 14 }}>
+            <button type="button" className="ps-btn" onClick={() => setCredit(null)}>Vazgeç</button>
+            <button type="button" className="ps-btn ps-btn-dark" disabled={busy} onClick={saveCredit}>Kaydet</button>
+          </div>
+        </article>
+      )}
+
       <article className="ps-card">
         <div className="ps-toolbar">
           <label className="ps-search">
@@ -146,6 +189,7 @@ export default function Members() {
                 <tr>
                   <th>Üye</th>
                   <th>E-posta</th>
+                  <th>Bakiye</th>
                   <th>Kayıt</th>
                   <th>Durum</th>
                   <th />
@@ -159,6 +203,7 @@ export default function Members() {
                       <div className="ps-mute">{m.phone || m.provider}</div>
                     </td>
                     <td className="ps-mono">{m.email}</td>
+                    <td>{tl(m.credit || 0)}</td>
                     <td>{m.createdAt ? day(m.createdAt) : "—"}</td>
                     <td>
                       <span className={`ps-pill ${m.activated ? "ps-pill-ok" : "ps-pill-wait"}`}>
@@ -166,6 +211,14 @@ export default function Members() {
                       </span>
                     </td>
                     <td className="ps-row-act">
+                      <button
+                        type="button"
+                        className="ps-btn"
+                        disabled={busy}
+                        onClick={() => setCredit({ id: m.id, name: m.name || m.email, amount: "", note: "" })}
+                      >
+                        Bakiye
+                      </button>
                       {!m.activated && (
                         <>
                           <button type="button" className="ps-btn" disabled={busy} onClick={() => act(m.id, "activate")}>Aktif et</button>

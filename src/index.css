@@ -147,7 +147,14 @@ html[data-ps="1"] body {
 }
 .ps-nav-a.is-on { color: #fff; font-weight: 600; background: #111; }
 .ps-nav-a.is-open { color: #111; font-weight: 600; background: #f3f4f6; }
+.ps-nav-a.ps-nav-g {
+  font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700;
+  color: #9aa3ad; padding: 12px 10px 4px; background: none; border-radius: 8px;
+}
+.ps-nav-a.ps-nav-g.is-open { color: #6b7280; background: none; font-weight: 700; }
+.ps-nav-a.ps-nav-g.is-on-group { color: #111; background: none; font-weight: 700; }
 .ps-nav-group { display: grid; gap: 2px; }
+.ps-nav-group + .ps-nav-group { margin-top: 2px; }
 .ps-nav-sub { display: grid; gap: 1px; padding: 0 0 4px 14px; }
 .ps-nav-sub .ps-nav-a { padding: 6px 10px; font-size: 12.5px; }
 .ps-nav-warn {
@@ -510,6 +517,9 @@ button.ps-nav-a { width: 100%; border: 0; background: none; font: inherit; text-
 .ps-addr-card {
   border: 1px solid #eceff2; border-radius: 16px; padding: 12px; margin: 12px 0; background: #fafbfc;
 }
+.ps-addr-card.is-off { opacity: .72; }
+.ps-addr-card.is-live { border-color: #d1d5db; background: #fff; }
+.ps-pay-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
 .ps-coup-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
 .ps-coup {
   background: #fff; border-radius: 24px; padding: 18px;
@@ -543,7 +553,7 @@ button.ps-nav-a { width: 100%; border: 0; background: none; font: inherit; text-
   .ps-donut { grid-column: 1 / -1; }
 }
 @media (max-width: 1100px) {
-  .ps-coup-grid { grid-template-columns: 1fr 1fr; }
+  .ps-coup-grid, .ps-pay-grid { grid-template-columns: 1fr 1fr; }
 }
 .ps-set { display: grid; grid-template-columns: 220px 1fr; gap: 14px; align-items: start; }
 .ps-set-nav {
@@ -560,7 +570,7 @@ button.ps-nav-a { width: 100%; border: 0; background: none; font: inherit; text-
 @media (max-width: 900px) {
   .ps-set { grid-template-columns: 1fr; }
   .ps-grid, .ps-grid-2, .ps-detail-grid, .ps-editor, .ps-split, .ps-gallery, .ps-sys-colors { grid-template-columns: 1fr; }
-  .ps-coup-grid { grid-template-columns: 1fr; }
+  .ps-coup-grid, .ps-pay-grid { grid-template-columns: 1fr; }
   .ps-gal-item.is-main { grid-row: auto; }
   .ps-ocard-top { grid-template-columns: 28px 1fr; }
   .ps-ocard-items { grid-template-columns: 1fr; margin-left: 0; }

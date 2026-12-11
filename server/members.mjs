@@ -44,6 +44,15 @@ function str(v, n = 80) {
   return String(v ?? "").trim().slice(0, n);
 }
 
+function money(v) {
+  const n = Number(v);
+  return Math.round((Number.isFinite(n) ? n : 0) * 100) / 100;
+}
+
+export function creditOf(m) {
+  return Math.max(0, money(m?.credit));
+}
+
 function emailOk(v) {
   const e = str(v, 80).toLowerCase();
   return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e) ? e : "";
@@ -161,6 +170,7 @@ export function publicOf(m) {
     provider: m.googleId ? (m.hash ? "both" : "google") : "email",
     createdAt: m.createdAt || "",
     lastLoginAt: m.lastLoginAt || "",
+    credit: creditOf(m),
   };
 }
 
@@ -359,6 +369,8 @@ export async function registerMember(root, body, req) {
     activateExp: Date.now() + ACT_MS,
     resetToken: "",
     resetExp: 0,
+    credit: 0,
+    creditLog: [],
     createdAt: new Date().toISOString(),
     lastLoginAt: "",
   };
@@ -538,6 +550,50 @@ export async function actMember(root, id, action, req) {
   return { error: "islem" };
 }
 
+export function adjustMemberCredit(root, id, delta, extra = {}) {
+  const store = loadMembers(root);
+  const m = findById(store, id);
+  if (!m) return { error: "yok" };
+  const amount = money(delta);
+  if (!amount) return { error: "tutar" };
+  const next = money(creditOf(m) + amount);
+  if (next < -0.009) return { error: "bakiye" };
+  m.credit = Math.max(0, next);
+  const log = Array.isArray(m.creditLog) ? m.creditLog : [];
+  log.unshift({
+    at: new Date().toISOString(),
+    delta: amount,
+    balance: m.credit,
+    note: str(extra.note, 160) || (amount > 0 ? "Yükleme" : "Düşüm"),
+    orderId: str(extra.orderId, 24),
+    by: str(extra.by, 40) || "Yönetici",
+  });
+  m.creditLog = log.slice(0, 80);
+  persistMember(root, store, m);
+  return { ok: true, member: publicOf(m), credit: m.credit };
+}
+
+export function debitMemberCredit(root, id, amount, orderId) {
+  return adjustMemberCredit(root, id, -Math.abs(money(amount)), {
+    note: "Sipariş ödemesi",
+    orderId: str(orderId, 24),
+    by: "vitrin",
+  });
+}
+
+export function adminCredit(root, id, body, by = "Yönetici") {
+  const amount = money(body?.amount);
+  if (!amount) return { error: "tutar" };
+  if (Math.abs(amount) > 1_000_000) return { error: "tutar" };
+  return adjustMemberCredit(root, id, amount, { note: body?.note, by: str(by, 40) || "Yönetici" });
+}
+
+export function walletRefundedAlready(root, memberId, orderId) {
+  const m = findById(loadMembers(root), memberId);
+  if (!m || !orderId) return false;
+  return (m.creditLog || []).some((x) => x.orderId === orderId && Number(x.delta) > 0);
+}
+
 function googleRedirectUri(req) {
   return `${originOfReq(req)}/api/member/google/callback`;
 }
@@ -621,6 +677,8 @@ function upsertGoogleMember(root, info) {
       resetExp: 0,
       createdAt: new Date().toISOString(),
       lastLoginAt: new Date().toISOString(),
+      credit: 0,
+      creditLog: [],
     };
   } else {
     m.googleId = m.googleId || info.sub;

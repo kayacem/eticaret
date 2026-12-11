@@ -1,11 +1,13 @@
 import { createHash, randomBytes, randomInt } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
+import { featureOn } from "./grow.mjs";
+import { adjustMemberCredit, walletRefundedAlready } from "./members.mjs";
 import { loadSettings, sendSms } from "./notify.mjs";
 import { loadOps, patchOrder } from "./ops.mjs";
 
 const PROVIDERS = ["iyzico", "paytr", "stripe"];
-const METHODS = ["card", "transfer", "cod"];
+const METHODS = ["card", "transfer", "cod", "wallet"];
 const SECRET_KEYS = {
   iyzico: ["apiKey", "secretKey"],
   paytr: ["merchantKey", "merchantSalt"],
@@ -84,6 +86,10 @@ function emptyMethods() {
       waToken: "",
       waPhoneId: "",
     },
+    wallet: {
+      enabled: false,
+      title: "Bakiyeyle öde",
+    },
   };
 }
 
@@ -91,6 +97,7 @@ function parsePay(payment) {
   const s = str(payment, 40);
   const low = s.toLocaleLowerCase("tr");
   if (low.includes("nakit") || low.includes("cash")) return { method: "cash", provider: "manual", label: "Nakit" };
+  if (low.includes("bakiye") || low.includes("wallet")) return { method: "wallet", provider: "manual", label: "Bakiye" };
   if (low.includes("havale") || low.includes("eft")) return { method: "transfer", provider: "manual", label: "Havale" };
   if (low.includes("kapı") || low.includes("kapi")) return { method: "cod", provider: "manual", label: "Kapıda" };
   if (low.includes("paytr")) return { method: "card", provider: "paytr", label: "PayTR" };
@@ -206,6 +213,12 @@ function normalizeMethods(raw = {}) {
       cardOnDelivery: !!(raw.cod || {}).cardOnDelivery,
       waToken: str((raw.cod || {}).waToken, 800),
       waPhoneId: str((raw.cod || {}).waPhoneId, 40).replace(/\D/g, ""),
+    },
+    wallet: {
+      ...base.wallet,
+      ...(raw.wallet || {}),
+      enabled: !!(raw.wallet || {}).enabled,
+      title: str((raw.wallet || {}).title, 40) || base.wallet.title,
     },
   };
 }
@@ -346,7 +359,32 @@ export function publicMethods(root) {
       cash: cfg.methods.cod.cash,
       cardOnDelivery: cfg.methods.cod.cardOnDelivery,
     },
+    wallet: {
+      enabled: cfg.methods.wallet.enabled && featureOn(root, "members"),
+      title: cfg.methods.wallet.title,
+      members: featureOn(root, "members"),
+    },
   };
+}
+
+function liveFlags(root, cfg) {
+  const m = cfg.methods;
+  const cardProv = cfg.providers[m.card.provider];
+  return {
+    card: !!(m.card.enabled && cardProv?.enabled && providerReady(cardProv)),
+    transfer: !!(m.transfer.enabled && String(m.transfer.iban || "").trim()),
+    cod: !!m.cod.enabled,
+    wallet: !!(m.wallet.enabled && featureOn(root, "members")),
+  };
+}
+
+function anyLive(root, cfg) {
+  const f = liveFlags(root, cfg);
+  return f.card || f.transfer || f.cod || f.wallet;
+}
+
+function anyOn(methods) {
+  return !!(methods.card.enabled || methods.transfer.enabled || methods.cod.enabled || methods.wallet.enabled);
 }
 
 function reportOf(cfg) {
@@ -438,6 +476,8 @@ export function viewPayments(root) {
   return {
     providers: Object.fromEntries(PROVIDERS.map((id) => [id, publicProvider(cfg.providers[id])])),
     methods,
+    members: featureOn(root, "members"),
+    live: liveFlags(root, cfg),
     txs: withOrderInfo(root, [...cfg.txs].sort((a, b) => String(b.at).localeCompare(String(a.at)))),
     report: reportOf(cfg),
   };
@@ -469,12 +509,21 @@ export function saveMethods(root, body) {
   if (incoming.cod && isMasked(incoming.cod.waToken)) {
     incoming.cod = { ...incoming.cod, waToken: cfg.methods.cod.waToken };
   }
-  const next = normalizeMethods({ ...cfg.methods, ...incoming, card: { ...cfg.methods.card, ...(incoming.card || {}) }, transfer: { ...cfg.methods.transfer, ...(incoming.transfer || {}) }, cod: { ...cfg.methods.cod, ...(incoming.cod || {}) } });
-  if (!next.card.enabled && !next.transfer.enabled && !next.cod.enabled) return { error: "one" };
+  const next = normalizeMethods({
+    ...cfg.methods,
+    ...incoming,
+    card: { ...cfg.methods.card, ...(incoming.card || {}) },
+    transfer: { ...cfg.methods.transfer, ...(incoming.transfer || {}) },
+    cod: { ...cfg.methods.cod, ...(incoming.cod || {}) },
+    wallet: { ...cfg.methods.wallet, ...(incoming.wallet || {}) },
+  });
+  if (!anyOn(next)) return { error: "one" };
   if (next.card.enabled) {
     const p = cfg.providers[next.card.provider];
     if (!p?.enabled) return { error: "provider" };
   }
+  const trial = { ...cfg, methods: next };
+  if (!anyLive(root, trial)) return { error: "live" };
   cfg.methods = next;
   savePayments(root, cfg);
   return viewPayments(root);
@@ -514,6 +563,7 @@ export function recordCheckout(root, order, method, extra = {}) {
     card: { method: "card", provider: cfg.methods.card.provider, label: "Kart" },
     transfer: { method: "transfer", provider: "manual", label: "Havale" },
     cod: { method: "cod", provider: "manual", label: "Kapıda" },
+    wallet: { method: "wallet", provider: "manual", label: "Bakiye" },
     whatsapp: { method: "whatsapp", provider: "manual", label: "WhatsApp" },
   };
   const info = map[method] || parsePay(order.payment);
@@ -544,9 +594,19 @@ export function recordCheckout(root, order, method, extra = {}) {
 export function checkoutPlan(root, method, itemsTotal) {
   const cfg = loadPayments(root);
   const pub = publicMethods(root);
-  const m = method === "card" || method === "transfer" || method === "cod" ? method : "";
+  const m = METHODS.includes(method) ? method : "";
   if (!m) return { error: "method" };
   if (!pub[m]?.enabled) return { error: "method" };
+  if (m === "wallet") {
+    return {
+      ok: true,
+      method: m,
+      fee: 0,
+      total: money(itemsTotal),
+      payment: "Bakiye",
+      paid: true,
+    };
+  }
   if (m === "card") {
     const p = cfg.providers[cfg.methods.card.provider];
     if (!p?.enabled) return { error: "provider" };
@@ -650,10 +710,24 @@ export function refundPayment(root, { orderId, amount, note, by = "Yönetici" })
   });
   addTx(cfg, tx);
   savePayments(root, cfg);
+  creditWalletRefund(root, orderId, want, by);
   if (money(already + want) >= paid - 0.009) {
     patchOrder(root, orderId, { paid: false, status: "return" }, by);
   }
   return { ok: true, tx };
+}
+
+function creditWalletRefund(root, orderId, amount, by) {
+  const order = (loadOps(root).orders || []).find((o) => o.id === orderId);
+  if (!order?.memberId || money(amount) <= 0) return;
+  const info = parsePay(order.payment);
+  if (info.method !== "wallet") return;
+  if (walletRefundedAlready(root, order.memberId, orderId)) return;
+  adjustMemberCredit(root, order.memberId, amount, {
+    note: "Sipariş iadesi",
+    orderId,
+    by: str(by, 40) || "Yönetici",
+  });
 }
 
 export function onOrderPatched(root, prev, next, by = "Yönetici") {
@@ -677,7 +751,7 @@ export function onOrderPatched(root, prev, next, by = "Yönetici") {
       changed = true;
     }
   }
-  if (next.status === "return" && prev.status !== "return" && next.paid) {
+  if (next.status === "return" && prev.status !== "return" && (next.paid || prev.paid)) {
     if (!orderTxs(cfg, next.id).some((t) => t.type === "refund")) {
       addTx(cfg, refundFromOrder(next) || {
         type: "refund",
@@ -691,6 +765,7 @@ export function onOrderPatched(root, prev, next, by = "Yönetici") {
       });
       changed = true;
     }
+    creditWalletRefund(root, next.id, next.total, by);
   }
   if (changed) savePayments(root, cfg);
 }

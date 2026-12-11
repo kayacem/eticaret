@@ -25,10 +25,10 @@ export function setupAlerts(root) {
   const pay = publicMethods(root);
   const cms = loadCms(root);
   const missingLegal = LEGAL.filter((x) => !legalOk(cms[x.key])).map((x) => x.label);
-  const payments = !(pay.card?.enabled || pay.transfer?.enabled || pay.cod?.enabled);
+  const payments = !(pay.card?.enabled || pay.transfer?.enabled || pay.cod?.enabled || pay.wallet?.enabled);
   const content = !(filled(cms.hero?.title, 4) && filled(cms.about?.body, 40));
   return {
-    payments: payments ? "Sitede açık ödeme yöntemi yok — kart, havale veya kapıda ödeme seçin" : "",
+    payments: payments ? "Sitede açık ödeme yöntemi yok — havale, kapıda, bakiye veya kart seçin" : "",
     content: content ? "Anasayfa başlığı ve hakkımızda metni eksik" : "",
     legal: missingLegal.length ? `Eksik yasal metin: ${missingLegal.join(", ")}` : "",
   };

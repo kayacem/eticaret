@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { CreditCard, Landmark, Package, Wallet } from "lucide-react";
 import { num, tl, when } from "./format";
 import { pingSetup } from "./setup";
 
@@ -31,6 +32,7 @@ type Methods = {
     instruction: string;
   };
   cod: { enabled: boolean; title: string; fee: number; cash: boolean; cardOnDelivery: boolean; waToken?: string; waPhoneId?: string };
+  wallet: { enabled: boolean; title: string };
 };
 
 type Tx = {
@@ -77,24 +79,41 @@ type Report = {
   months: { label: string; volume: number; fee: number; refund: number }[];
 };
 
-type Tab = "providers" | "methods" | "card" | "transfer" | "cod" | "failed" | "refunds" | "txs" | "report";
+type Tab = "txs" | "pos" | "report";
+type MethodKey = "transfer" | "cod" | "wallet" | "card";
+type Chip = "all" | "card" | "transfer" | "cod" | "wallet" | "pending" | "failed" | "refunds";
 
 const TABS: { id: Tab; label: string }[] = [
-  { id: "card", label: "Kredi kartı" },
-  { id: "transfer", label: "Havale / EFT" },
-  { id: "cod", label: "Kapıda" },
+  { id: "txs", label: "İşlemler" },
+  { id: "pos", label: "Sanal pos" },
+  { id: "report", label: "Rapor" },
+];
+
+const CHIPS: { id: Chip; label: string }[] = [
+  { id: "all", label: "Tümü" },
+  { id: "pending", label: "Bekleyen" },
   { id: "failed", label: "Başarısız" },
   { id: "refunds", label: "İadeler" },
-  { id: "txs", label: "İşlemler" },
-  { id: "report", label: "Raporlar" },
-  { id: "methods", label: "Yöntemler" },
-  { id: "providers", label: "Sanal Pos Ayarları" },
+  { id: "transfer", label: "Havale" },
+  { id: "cod", label: "Kapıda" },
+  { id: "wallet", label: "Bakiye" },
+  { id: "card", label: "Kart" },
 ];
+
+const METHOD_KEYS: MethodKey[] = ["transfer", "cod", "wallet", "card"];
+
+const METHOD_META: Record<MethodKey, { title: string; icon: typeof Landmark; hint: string }> = {
+  transfer: { title: "Havale / EFT", icon: Landmark, hint: "Siparişte IBAN ve dekont" },
+  cod: { title: "Kapıda ödeme", icon: Package, hint: "Teslimatta nakit veya POS" },
+  wallet: { title: "Bakiyeyle öde", icon: Wallet, hint: "Üye hesabındaki bakiye" },
+  card: { title: "Kredi kartı", icon: CreditCard, hint: "PayTR, iyzico veya Stripe" },
+};
 
 const METHOD_L: Record<string, string> = {
   card: "Kart",
   transfer: "Havale",
   cod: "Kapıda",
+  wallet: "Bakiye",
   whatsapp: "WhatsApp",
   other: "Diğer",
 };
@@ -121,6 +140,7 @@ const ERR: Record<string, string> = {
   over: "İade tutarı tahsilatı aşıyor",
   card: "Kart bilgisi kabul edilmez",
   one: "En az bir ödeme yöntemi açık kalmalı",
+  live: "Sitede görünen yöntem yok. IBAN girin, sanal pos bağlayın veya kapıda / bakiyeyi açın",
 };
 
 const emptyProv = (): Record<string, Provider> => ({
@@ -131,29 +151,49 @@ const emptyProv = (): Record<string, Provider> => ({
 
 const emptyMethods = (): Methods => ({
   card: { enabled: false, provider: "iyzico", title: "Kredi kartı", installment: false },
-  transfer: { enabled: true, title: "Havale / EFT", fee: 0, iban: "", accountName: "", bank: "", instruction: "" },
-  cod: { enabled: true, title: "Kapıda ödeme", fee: 0, cash: true, cardOnDelivery: false, waToken: "", waPhoneId: "" },
+  transfer: { enabled: false, title: "Havale / EFT", fee: 0, iban: "", accountName: "", bank: "", instruction: "" },
+  cod: { enabled: false, title: "Kapıda ödeme", fee: 0, cash: true, cardOnDelivery: false, waToken: "", waPhoneId: "" },
+  wallet: { enabled: false, title: "Bakiyeyle öde" },
 });
 
-const METHOD_KEYS = ["card", "transfer", "cod"] as const;
-type MethodKey = (typeof METHOD_KEYS)[number];
+function mergeMethods(raw?: Partial<Methods> | null): Methods {
+  const b = emptyMethods();
+  if (!raw) return b;
+  return {
+    card: { ...b.card, ...(raw.card || {}) },
+    transfer: { ...b.transfer, ...(raw.transfer || {}) },
+    cod: { ...b.cod, ...(raw.cod || {}) },
+    wallet: { ...b.wallet, ...(raw.wallet || {}) },
+  };
+}
 
 export default function Payments() {
-  const [tab, setTab] = useState<Tab>("methods");
+  const [tab, setTab] = useState<Tab>("txs");
+  const [chip, setChip] = useState<Chip>("all");
+  const [open, setOpen] = useState<MethodKey | "">("");
   const [providers, setProviders] = useState<Record<string, Provider>>(emptyProv());
   const [methods, setMethods] = useState<Methods>(emptyMethods());
+  const [membersOn, setMembersOn] = useState(true);
   const [txs, setTxs] = useState<Tx[]>([]);
   const [report, setReport] = useState<Report | null>(null);
   const [q, setQ] = useState("");
   const [msg, setMsg] = useState("");
   const [busy, setBusy] = useState(false);
   const [refund, setRefund] = useState<{ orderId: string; amount: number } | null>(null);
+  const [hinted, setHinted] = useState(false);
 
-  function apply(d: { providers?: Record<string, Provider>; methods?: Methods; txs?: Tx[]; report?: Report }) {
+  function apply(d: {
+    providers?: Record<string, Provider>;
+    methods?: Methods;
+    txs?: Tx[];
+    report?: Report;
+    members?: boolean;
+  }) {
     if (d.providers) setProviders({ ...emptyProv(), ...d.providers });
-    if (d.methods) setMethods(d.methods);
+    if (d.methods) setMethods(mergeMethods(d.methods));
     if (d.txs) setTxs(d.txs);
     if (d.report) setReport(d.report);
+    if (typeof d.members === "boolean") setMembersOn(d.members);
   }
 
   function load() {
@@ -164,6 +204,14 @@ export default function Payments() {
   }
 
   useEffect(load, []);
+
+  useEffect(() => {
+    if (hinted) return;
+    if (methods.transfer.enabled && !String(methods.transfer.iban || "").trim()) {
+      setOpen("transfer");
+      setHinted(true);
+    }
+  }, [methods.transfer.enabled, methods.transfer.iban, hinted]);
 
   async function post(url: string, method: string, body?: unknown) {
     setBusy(true);
@@ -193,11 +241,13 @@ export default function Payments() {
   const filtered = useMemo(() => {
     const s = q.trim().toLocaleLowerCase("tr");
     return txs.filter((x) => {
-      if (tab === "card" && x.method !== "card") return false;
-      if (tab === "transfer" && x.method !== "transfer") return false;
-      if (tab === "cod" && x.method !== "cod") return false;
-      if (tab === "failed" && x.status !== "failed" && x.type !== "fail") return false;
-      if (tab === "refunds" && x.type !== "refund") return false;
+      if (chip === "card" && x.method !== "card") return false;
+      if (chip === "transfer" && x.method !== "transfer") return false;
+      if (chip === "cod" && x.method !== "cod") return false;
+      if (chip === "wallet" && x.method !== "wallet") return false;
+      if (chip === "failed" && x.status !== "failed" && x.type !== "fail") return false;
+      if (chip === "refunds" && x.type !== "refund") return false;
+      if (chip === "pending" && x.status !== "pending") return false;
       if (!s) return true;
       return (
         x.orderId.includes(s) ||
@@ -210,16 +260,14 @@ export default function Payments() {
         (x.address || "").toLocaleLowerCase("tr").includes(s)
       );
     });
-  }, [txs, tab, q]);
-
-  const listTabs = tab === "card" || tab === "transfer" || tab === "cod" || tab === "failed" || tab === "refunds" || tab === "txs";
+  }, [txs, chip, q]);
 
   async function saveProviders() {
     const d = await post("/api/payments/providers", "PUT", { providers });
     if (d) setMsg("Sanal pos ayarları kaydedildi");
   }
 
-  async function saveMethods(next = methods, ok = "Yöntemler kaydedildi") {
+  async function saveMethods(next = methods, ok = "Kaydedildi") {
     const d = await post("/api/payments/methods", "PUT", { methods: next });
     if (d) setMsg(ok);
     else load();
@@ -238,23 +286,54 @@ export default function Payments() {
       if (!String(methods.transfer.iban || "").trim()) return { onSite: false, hint: "IBAN yok — sitede görünmez" };
       return { onSite: true, hint: methods.transfer.bank || "Sitede açık" };
     }
+    if (key === "wallet") {
+      if (!methods.wallet.enabled) return { onSite: false, hint: "Sitede kapalı" };
+      if (!membersOn) return { onSite: false, hint: "Üyelik kapalı — sitede görünmez" };
+      return { onSite: true, hint: "Üye bakiyesiyle ödeme" };
+    }
     if (!methods.cod.enabled) return { onSite: false, hint: "Sitede kapalı" };
     return { onSite: true, hint: "Sitede açık" };
+  }
+
+  function willLive(next: Methods) {
+    const p = providers[next.card.provider];
+    const card = next.card.enabled && !!p?.enabled && !!p?.ready;
+    const transfer = next.transfer.enabled && !!String(next.transfer.iban || "").trim();
+    const cod = next.cod.enabled;
+    const wallet = next.wallet.enabled && membersOn;
+    return card || transfer || cod || wallet;
   }
 
   async function toggleMethod(key: MethodKey, on: boolean) {
     if (key === "card" && on && !providers[methods.card.provider]?.enabled) {
       setMsg("Kart için önce PayTR / iyzico / Stripe açın");
-      setTab("providers");
+      setTab("pos");
+      setOpen("card");
+      return;
+    }
+    if (key === "wallet" && on && !membersOn) {
+      setMsg("Bakiye için üyelik açık olmalı — Üyeler sayfasına bakın");
+      setOpen("wallet");
       return;
     }
     const next = { ...methods, [key]: { ...methods[key], enabled: on } };
-    if (!next.card.enabled && !next.transfer.enabled && !next.cod.enabled) {
+    if (!next.card.enabled && !next.transfer.enabled && !next.cod.enabled && !next.wallet.enabled) {
       setMsg("En az bir ödeme yöntemi açık kalmalı");
       return;
     }
+    if (!willLive(next)) {
+      setMethods(next);
+      setOpen(key);
+      if (key === "transfer") setMsg("IBAN girip kaydedin — sonra sitede açılır");
+      else if (key === "card") {
+        setTab("pos");
+        setMsg("Sanal pos anahtarlarını kaydedin");
+      } else setMsg(ERR.live);
+      return;
+    }
     setMethods(next);
-    const title = key === "card" ? "Kredi kartı" : key === "transfer" ? "Havale / EFT" : "Kapıda ödeme";
+    setOpen(key);
+    const title = METHOD_META[key].title;
     await saveMethods(next, on ? `${title} sitede açık` : `${title} sitede kapalı`);
   }
 
@@ -268,22 +347,26 @@ export default function Payments() {
       <div className="ps-head">
         <div>
           <h1>Ödemeler</h1>
-          <p className="ps-sub">Kart numarası bu panelde saklanmaz. Tahsilat iyzico, PayTR veya Stripe üzerinden yapılır.</p>
+          <p className="ps-sub">Ödeme seçenekleri sizin elinizde. Açık olacak yöntemleri siz belirleyin.</p>
         </div>
       </div>
 
       <article className="ps-card" style={{ marginBottom: 16 }}>
-        <h2>Sitede açık ödeme yöntemleri</h2>
-        <p className="ps-sub">Sepette görünen seçenekler. Düğme hemen kaydeder.</p>
-        <div className="ps-coup-grid" style={{ marginTop: 12 }}>
+        <h2>Sitede açık yöntemler</h2>
+        <p className="ps-sub">Havale / EFT, kapıda ödeme veya bakiye. Kart isterseniz sanal pos bağlanır. Düğme hemen kaydeder.</p>
+        <div className="ps-pay-grid" style={{ marginTop: 12 }}>
           {METHOD_KEYS.map((key) => {
             const on = methods[key].enabled;
             const { onSite, hint } = siteHint(key);
-            const title = key === "card" ? methods.card.title || "Kredi kartı" : key === "transfer" ? methods.transfer.title || "Havale / EFT" : methods.cod.title || "Kapıda ödeme";
-            const more = key === "card" ? "providers" : key;
+            const meta = METHOD_META[key];
+            const Ico = meta.icon;
+            const title = methods[key].title || meta.title;
             return (
-              <div key={key} className={"ps-addr-card" + (onSite ? "" : " is-off")} style={{ margin: 0 }}>
+              <div key={key} className={"ps-addr-card" + (onSite ? " is-live" : " is-off")} style={{ margin: 0 }}>
                 <div className="ps-coup-top" style={{ marginBottom: 8 }}>
+                  <span className="ps-coup-ico" aria-hidden>
+                    <Ico size={16} strokeWidth={1.8} />
+                  </span>
                   <strong>{title}</strong>
                   <button
                     type="button"
@@ -296,14 +379,107 @@ export default function Payments() {
                 </div>
                 <span className={onSite ? "ps-pill ps-pill-ok" : "ps-pill ps-pill-off"}>{onSite ? "Sitede açık" : "Sitede kapalı"}</span>
                 <p className="ps-sub" style={{ marginTop: 8 }}>{hint}</p>
-                <button type="button" className="ps-more" style={{ margin: "8px 0 0" }} onClick={() => { setTab(more as Tab); setMsg(""); }}>
-                  Ayrıntı
+                <button
+                  type="button"
+                  className="ps-more"
+                  style={{ margin: "8px 0 0" }}
+                  onClick={() => {
+                    setOpen(open === key ? "" : key);
+                    setMsg("");
+                    if (key === "card") setTab("pos");
+                  }}
+                >
+                  {open === key ? "Gizle" : "Ayarlar"}
                 </button>
               </div>
             );
           })}
         </div>
       </article>
+
+      {open === "transfer" && (
+        <article className="ps-card" style={{ marginBottom: 16 }}>
+          <h2>Havale hesabı</h2>
+          <p className="ps-sub">IBAN yoksa sepet bu yöntemi göstermez.</p>
+          <div className="ps-split">
+            <div>
+              <label className="ps-lab">Banka</label>
+              <input className="ps-input" value={methods.transfer.bank} onChange={(e) => setMethods({ ...methods, transfer: { ...methods.transfer, bank: e.target.value } })} />
+              <label className="ps-lab">Hesap adı</label>
+              <input className="ps-input" value={methods.transfer.accountName} onChange={(e) => setMethods({ ...methods, transfer: { ...methods.transfer, accountName: e.target.value } })} />
+              <label className="ps-lab">Havale ücreti (₺)</label>
+              <input className="ps-input" type="number" value={methods.transfer.fee} onChange={(e) => setMethods({ ...methods, transfer: { ...methods.transfer, fee: Number(e.target.value) } })} />
+            </div>
+            <div>
+              <label className="ps-lab">IBAN</label>
+              <input className="ps-input" value={methods.transfer.iban} onChange={(e) => setMethods({ ...methods, transfer: { ...methods.transfer, iban: e.target.value } })} placeholder="TR00 0000 0000 0000 0000 0000 00" />
+              <label className="ps-lab">Müşteriye not</label>
+              <input className="ps-input" value={methods.transfer.instruction} onChange={(e) => setMethods({ ...methods, transfer: { ...methods.transfer, instruction: e.target.value } })} />
+            </div>
+          </div>
+          <div className="ps-head-actions" style={{ marginTop: 14 }}>
+            <button type="button" className="ps-btn ps-btn-dark" disabled={busy} onClick={() => saveMethods()}>Kaydet</button>
+          </div>
+        </article>
+      )}
+
+      {open === "cod" && (
+        <article className="ps-card" style={{ marginBottom: 16 }}>
+          <h2>Kapıda ödeme</h2>
+          <label className="ps-check">
+            <input type="checkbox" checked={methods.cod.cash} onChange={(e) => setMethods({ ...methods, cod: { ...methods.cod, cash: e.target.checked } })} />
+            Nakit
+          </label>
+          <label className="ps-check">
+            <input type="checkbox" checked={methods.cod.cardOnDelivery} onChange={(e) => setMethods({ ...methods, cod: { ...methods.cod, cardOnDelivery: e.target.checked } })} />
+            Kapıda kart (POS)
+          </label>
+          <label className="ps-lab" style={{ marginTop: 8 }}>Kapıda ücret (₺)</label>
+          <input className="ps-input" type="number" value={methods.cod.fee} onChange={(e) => setMethods({ ...methods, cod: { ...methods.cod, fee: Number(e.target.value) } })} />
+          <p className="ps-sub">Teslimatta alınan tutar siparişten “Ödendi” ile işlenir. Kart datası yazılmaz.</p>
+          <label className="ps-lab" style={{ marginTop: 14 }}>WhatsApp Phone number ID</label>
+          <input className="ps-input" value={methods.cod.waPhoneId || ""} onChange={(e) => setMethods({ ...methods, cod: { ...methods.cod, waPhoneId: e.target.value } })} placeholder="123456789012345" autoComplete="off" />
+          <label className="ps-lab">WhatsApp Access Token</label>
+          <input className="ps-input" type="password" value={methods.cod.waToken || ""} onChange={(e) => setMethods({ ...methods, cod: { ...methods.cod, waToken: e.target.value } })} placeholder="Meta Cloud API token" autoComplete="new-password" />
+          <p className="ps-sub">Kapıda ödemede 6 haneli onay kodu WhatsApp Cloud API ile gider. Token yoksa bildirimlerdeki SMS kullanılır.</p>
+          <div className="ps-head-actions" style={{ marginTop: 14 }}>
+            <button type="button" className="ps-btn ps-btn-dark" disabled={busy} onClick={() => saveMethods()}>Kaydet</button>
+          </div>
+        </article>
+      )}
+
+      {open === "wallet" && (
+        <article className="ps-card" style={{ marginBottom: 16 }}>
+          <h2>Üye bakiyesi</h2>
+          <p className="ps-sub">
+            Giriş yapmış üye, bakiyesi sipariş tutarını karşılıyorsa sepetten bakiyeyle öder. Tutar hesabından düşülür; iade bakiyeyi geri yazar.
+          </p>
+          {!membersOn && <p className="ps-sub is-warn">Üyelik kapalı. Bakiye sitede görünmez.</p>}
+          <div className="ps-head-actions" style={{ marginTop: 14 }}>
+            <Link className="ps-btn ps-btn-dark" to="/ps-admin/uyeler">Üyelere bakiye yükle</Link>
+          </div>
+        </article>
+      )}
+
+      {open === "card" && tab !== "pos" && (
+        <article className="ps-card" style={{ marginBottom: 16 }}>
+          <h2>Kart</h2>
+          <label className="ps-lab">Sağlayıcı</label>
+          <select className="ps-select" value={methods.card.provider} onChange={(e) => setMethods({ ...methods, card: { ...methods.card, provider: e.target.value } })}>
+            <option value="iyzico">iyzico</option>
+            <option value="paytr">PayTR</option>
+            <option value="stripe">Stripe</option>
+          </select>
+          <label className="ps-check" style={{ marginTop: 12 }}>
+            <input type="checkbox" checked={methods.card.installment} onChange={(e) => setMethods({ ...methods, card: { ...methods.card, installment: e.target.checked } })} />
+            Taksit (sağlayıcı destekliyorsa)
+          </label>
+          <div className="ps-head-actions" style={{ marginTop: 14 }}>
+            <button type="button" className="ps-btn ps-btn-dark" disabled={busy} onClick={() => saveMethods()}>Kaydet</button>
+            <button type="button" className="ps-btn" onClick={() => setTab("pos")}>Sanal pos anahtarları</button>
+          </div>
+        </article>
+      )}
 
       <div className="ps-kpis cols-6">
         <div className="ps-kpi">
@@ -345,11 +521,29 @@ export default function Payments() {
 
       {msg && <p className="ps-sub" style={{ marginBottom: 12 }}>{msg}</p>}
 
-      {tab === "providers" && (
+      {tab === "pos" && (
         <>
           <p className="ps-sub" style={{ marginBottom: 12 }}>
             Anahtarlar gizli saklanır, listede maskelenir. Kart verisi sağlayıcıda kalır.
           </p>
+          {open === "card" && (
+            <article className="ps-card" style={{ marginBottom: 16 }}>
+              <h2>Kart yöntemi</h2>
+              <label className="ps-lab">Sağlayıcı</label>
+              <select className="ps-select" value={methods.card.provider} onChange={(e) => setMethods({ ...methods, card: { ...methods.card, provider: e.target.value } })}>
+                <option value="iyzico">iyzico</option>
+                <option value="paytr">PayTR</option>
+                <option value="stripe">Stripe</option>
+              </select>
+              <label className="ps-check" style={{ marginTop: 12 }}>
+                <input type="checkbox" checked={methods.card.installment} onChange={(e) => setMethods({ ...methods, card: { ...methods.card, installment: e.target.checked } })} />
+                Taksit (sağlayıcı destekliyorsa)
+              </label>
+              <div className="ps-head-actions" style={{ marginTop: 14 }}>
+                <button type="button" className="ps-btn ps-btn-dark" disabled={busy} onClick={() => saveMethods()}>Kaydet</button>
+              </div>
+            </article>
+          )}
           <div className="ps-coup-grid">
             {(["iyzico", "paytr", "stripe"] as const).map((id) => {
               const p = providers[id];
@@ -420,84 +614,15 @@ export default function Payments() {
         </>
       )}
 
-      {tab === "methods" && (
-        <article className="ps-card">
-          <h2>Yöntem ayrıntısı</h2>
-          <p className="ps-sub">Aç/kapa üstteki düğmelerde. Burada sağlayıcı, taksit ve ücret.</p>
-          <div className="ps-split" style={{ marginTop: 8 }}>
-            <div>
-              <label className="ps-lab">Kart sağlayıcı</label>
-              <select className="ps-select" value={methods.card.provider} onChange={(e) => setMethods({ ...methods, card: { ...methods.card, provider: e.target.value } })}>
-                <option value="iyzico">iyzico</option>
-                <option value="paytr">PayTR</option>
-                <option value="stripe">Stripe</option>
-              </select>
-              <label className="ps-check" style={{ marginTop: 12 }}>
-                <input type="checkbox" checked={methods.card.installment} onChange={(e) => setMethods({ ...methods, card: { ...methods.card, installment: e.target.checked } })} />
-                Taksit (sağlayıcı destekliyorsa)
-              </label>
-            </div>
-            <div>
-              <label className="ps-lab">Havale ücreti (₺)</label>
-              <input className="ps-input" type="number" value={methods.transfer.fee} onChange={(e) => setMethods({ ...methods, transfer: { ...methods.transfer, fee: Number(e.target.value) } })} />
-              <label className="ps-lab">Kapıda ücret (₺)</label>
-              <input className="ps-input" type="number" value={methods.cod.fee} onChange={(e) => setMethods({ ...methods, cod: { ...methods.cod, fee: Number(e.target.value) } })} />
-            </div>
-          </div>
-          <div className="ps-head-actions" style={{ marginTop: 14 }}>
-            <button type="button" className="ps-btn ps-btn-dark" disabled={busy} onClick={() => saveMethods()}>Kaydet</button>
-          </div>
-        </article>
-      )}
-
-      {tab === "transfer" && (
-        <article className="ps-card" style={{ marginBottom: 16 }}>
-          <h2>Havale hesabı</h2>
-          <div className="ps-split">
-            <div>
-              <label className="ps-lab">Banka</label>
-              <input className="ps-input" value={methods.transfer.bank} onChange={(e) => setMethods({ ...methods, transfer: { ...methods.transfer, bank: e.target.value } })} />
-              <label className="ps-lab">Hesap adı</label>
-              <input className="ps-input" value={methods.transfer.accountName} onChange={(e) => setMethods({ ...methods, transfer: { ...methods.transfer, accountName: e.target.value } })} />
-            </div>
-            <div>
-              <label className="ps-lab">IBAN</label>
-              <input className="ps-input" value={methods.transfer.iban} onChange={(e) => setMethods({ ...methods, transfer: { ...methods.transfer, iban: e.target.value } })} />
-              <label className="ps-lab">Açıklama</label>
-              <input className="ps-input" value={methods.transfer.instruction} onChange={(e) => setMethods({ ...methods, transfer: { ...methods.transfer, instruction: e.target.value } })} />
-            </div>
-          </div>
-          <div className="ps-head-actions" style={{ marginTop: 14 }}>
-            <button type="button" className="ps-btn ps-btn-dark" disabled={busy} onClick={() => saveMethods()}>Kaydet</button>
-          </div>
-        </article>
-      )}
-
-      {tab === "cod" && (
-        <article className="ps-card" style={{ marginBottom: 16 }}>
-          <h2>Kapıda ödeme</h2>
-          <label className="ps-check">
-            <input type="checkbox" checked={methods.cod.cash} onChange={(e) => setMethods({ ...methods, cod: { ...methods.cod, cash: e.target.checked } })} />
-            Nakit
-          </label>
-          <label className="ps-check">
-            <input type="checkbox" checked={methods.cod.cardOnDelivery} onChange={(e) => setMethods({ ...methods, cod: { ...methods.cod, cardOnDelivery: e.target.checked } })} />
-            Kapıda kart (POS)
-          </label>
-          <p className="ps-sub">Teslimatta alınan tutar siparişten “Ödendi” veya aşağıdaki onay ile işlenir. Kart datası yazılmaz.</p>
-          <label className="ps-lab" style={{ marginTop: 14 }}>WhatsApp Phone number ID</label>
-          <input className="ps-input" value={methods.cod.waPhoneId || ""} onChange={(e) => setMethods({ ...methods, cod: { ...methods.cod, waPhoneId: e.target.value } })} placeholder="123456789012345" autoComplete="off" />
-          <label className="ps-lab">WhatsApp Access Token</label>
-          <input className="ps-input" type="password" value={methods.cod.waToken || ""} onChange={(e) => setMethods({ ...methods, cod: { ...methods.cod, waToken: e.target.value } })} placeholder="Meta Cloud API token" autoComplete="new-password" />
-          <p className="ps-sub">Kapıda ödemede 6 haneli onay kodu WhatsApp Cloud API ile gider. Token yoksa bildirimlerdeki SMS kullanılır.</p>
-          <div className="ps-head-actions" style={{ marginTop: 14 }}>
-            <button type="button" className="ps-btn ps-btn-dark" disabled={busy} onClick={() => saveMethods()}>Kaydet</button>
-          </div>
-        </article>
-      )}
-
-      {listTabs && (
+      {tab === "txs" && (
         <>
+          <div className="ps-tabs" style={{ marginTop: 0 }}>
+            {CHIPS.map((x) => (
+              <button key={x.id} type="button" className={"ps-tab" + (chip === x.id ? " is-on" : "")} onClick={() => setChip(x.id)}>
+                {x.label}
+              </button>
+            ))}
+          </div>
           <div className="ps-toolbar" style={{ marginBottom: 12 }}>
             <label className="ps-search">
               <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Sipariş, müşteri, telefon…" />
@@ -506,7 +631,7 @@ export default function Payments() {
           {refund && (
             <article className="ps-card" style={{ marginBottom: 16 }}>
               <h2>İade · #{refund.orderId}</h2>
-              <p className="ps-sub">Tutar sağlayıcı üzerinden iade edilir; kart numarası istenmez.</p>
+              <p className="ps-sub">Bakiye iadesi üyeye geri yazılır. Kart iadesi sağlayıcı üzerinden işlenir; kart numarası istenmez.</p>
               <label className="ps-lab">Tutar (₺)</label>
               <input className="ps-input" type="number" value={refund.amount} onChange={(e) => setRefund({ ...refund, amount: Number(e.target.value) })} />
               <div className="ps-head-actions" style={{ marginTop: 14 }}>

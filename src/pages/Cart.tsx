@@ -27,6 +27,7 @@ type PayMethods = {
   card: { enabled: boolean; title: string; provider: string; providerLabel?: string };
   transfer: { enabled: boolean; title: string; fee: number; iban: string; accountName: string; bank: string; instruction: string };
   cod: { enabled: boolean; title: string; fee: number };
+  wallet?: { enabled: boolean; title: string; members?: boolean };
 };
 type Done = {
   id: string;
@@ -37,7 +38,7 @@ type Done = {
   iframe?: string;
 };
 
-const PAY_IDS = ["cod", "transfer", "card"] as const;
+const PAY_IDS = ["transfer", "cod", "card", "wallet"] as const;
 type PayId = (typeof PAY_IDS)[number];
 
 function ibanPretty(iban: string) {
@@ -60,7 +61,7 @@ export default function Cart() {
   const { items, total, setQty, remove, clear } = useCart();
   const { shop } = useShop();
   const { abandonCart, orderTrack, bulkDiscount, members } = useGrow();
-  const { member } = useMember();
+  const { member, refresh } = useMember();
   const [sp] = useSearchParams();
   const [code, setCode] = useState(sp.get("kupon") || "");
   const [deal, setDeal] = useState<Deal | null>(null);
@@ -110,18 +111,27 @@ export default function Cart() {
     return PAY_IDS.filter((id) => {
       if (id === "card") return methods.card.enabled;
       if (id === "transfer") return methods.transfer.enabled && !!methods.transfer.iban;
+      if (id === "wallet") return !!methods.wallet?.enabled;
       return methods.cod.enabled;
     }).map((id) => ({
       id,
-      title: id === "card" ? methods.card.title || "Kredi kartı" : id === "transfer" ? methods.transfer.title || "Havale / EFT" : methods.cod.title || "Kapıda ödeme",
+      title:
+        id === "card"
+          ? methods.card.title || "Kredi kartı"
+          : id === "transfer"
+            ? methods.transfer.title || "Havale / EFT"
+            : id === "wallet"
+              ? methods.wallet?.title || "Bakiyeyle öde"
+              : methods.cod.title || "Kapıda ödeme",
     }));
   }, [methods]);
 
   useEffect(() => {
     if (!openPays.length) return;
     if (pay && openPays.some((m) => m.id === pay)) return;
-    setPay(openPays[0].id);
-  }, [openPays, pay]);
+    const prefer = !member ? openPays.find((m) => m.id !== "wallet") : openPays.find((m) => m.id === "wallet");
+    setPay((prefer || openPays[0]).id);
+  }, [openPays, pay, member]);
 
   useEffect(() => {
     if (otpWait <= 0) return;
@@ -281,7 +291,7 @@ export default function Cart() {
             : d.error === "limit"
               ? "Çok fazla kod istendi, sonra deneyin"
               : d.error === "deliver"
-                ? "Kod gönderilemedi. Ödemeler → Kapıda sekmesine WhatsApp token ekleyin veya SMS açın."
+                ? "Kod gönderilemedi. Ödemeler → Kapıda ayarına WhatsApp token ekleyin veya SMS açın."
                 : "Kod gönderilemedi. WhatsApp veya SMS ayarını kontrol edin.",
       );
       return;
@@ -349,6 +359,14 @@ export default function Cart() {
       setErr("Havale dekontunu yükleyin");
       return null;
     }
+    if (pay === "wallet" && !member) {
+      setErr("Bakiyeyle ödemek için giriş yapın");
+      return null;
+    }
+    if (pay === "wallet" && member && (member.credit || 0) + 0.009 < grand) {
+      setErr("Bakiyeniz bu sipariş için yetersiz");
+      return null;
+    }
     if (bill === "kurumsal") {
       const vkn = taxNo.replace(/\D/g, "");
       if (!company.trim() || !taxOffice.trim() || vkn.length < 10) {
@@ -410,7 +428,11 @@ export default function Cart() {
                                 ? "Kurumsal fatura için şirket adı, vergi dairesi ve vergi numarası gerekli"
                               : d.error === "paytr"
                                 ? d.reason || "PayTR ödeme sayfası açılamadı"
-                                : "Sipariş alınamadı",
+                                : d.error === "uye"
+                                  ? "Bakiyeyle ödemek için giriş yapın"
+                                  : d.error === "bakiye"
+                                    ? "Bakiyeniz bu sipariş için yetersiz"
+                                    : "Sipariş alınamadı",
       );
       return null;
     }
@@ -592,13 +614,23 @@ export default function Cart() {
         )}
         <p className="text-sm text-mute mb-3">Ödeme yöntemi</p>
         {!openPays.length && <p className="text-sm text-earth">Şu an açık ödeme yöntemi yok.</p>}
-        {openPays.map((m) => (
-          <label key={m.id} className={"flex items-center gap-3 rounded-2xl border px-4 py-3 cursor-pointer " + (pay === m.id ? "border-forest bg-foam" : "border-sand")}>
-            <input type="radio" name="pay" checked={pay === m.id} onChange={() => { setPay(m.id); setErr(""); }} />
-            <span className="text-sm text-forest">{m.title}</span>
-            {m.id === "card" && <span className="ml-auto text-xs text-mute">{cardLabel}</span>}
-          </label>
-        ))}
+        {openPays.map((m) => {
+          const walletLow = m.id === "wallet" && !!member && (member.credit || 0) + 0.009 < grand;
+          const walletNeed = m.id === "wallet" && !member;
+          return (
+            <label key={m.id} className={"flex items-center gap-3 rounded-2xl border px-4 py-3 cursor-pointer " + (pay === m.id ? "border-forest bg-foam" : "border-sand")}>
+              <input type="radio" name="pay" checked={pay === m.id} onChange={() => { setPay(m.id); setErr(""); }} />
+              <span className="text-sm text-forest">{m.title}</span>
+              {m.id === "card" && <span className="ml-auto text-xs text-mute">{cardLabel}</span>}
+              {m.id === "wallet" && member && (
+                <span className={"ml-auto text-xs " + (walletLow ? "text-earth" : "text-mute")}>
+                  {money(member.credit || 0)} bakiye{walletLow ? " · yetersiz" : ""}
+                </span>
+              )}
+              {walletNeed && <span className="ml-auto text-xs text-mute">Üye girişi gerekir</span>}
+            </label>
+          );
+        })}
       </div>
 
       {pay && (
@@ -701,6 +733,25 @@ export default function Cart() {
         </div>
       )}
 
+      {pay === "wallet" && (
+        <div className="mt-4 rounded-2xl border border-sand bg-cream p-4 space-y-2">
+          <p className="text-sm font-medium text-forest">Bakiyeyle ödeme</p>
+          {!member && (
+            <p className="text-xs text-mute">
+              Bu yöntem için <Link to="/giris" className="underline text-sage">giriş yapın</Link>
+              {" · "}
+              <Link to="/uye-ol" className="underline text-sage">üye olun</Link>
+            </p>
+          )}
+          {member && (member.credit || 0) + 0.009 < grand && (
+            <p className="text-xs text-earth">Bakiyeniz {money(member.credit || 0)}. Bu sipariş {money(grand)}.</p>
+          )}
+          {member && (member.credit || 0) + 0.009 >= grand && (
+            <p className="text-xs text-mute">Sipariş bakiyenizden düşülür. Kalan {money((member.credit || 0) - grand)}.</p>
+          )}
+        </div>
+      )}
+
       {pay === "card" && (
         <div className="mt-4 rounded-2xl border border-sand bg-cream p-4 space-y-2">
           <p className="text-sm font-medium text-forest">{cardLabel} ile ödeme</p>
@@ -718,6 +769,7 @@ export default function Cart() {
           const d = await checkout();
           if (!d) return;
           if (d.method !== "card") clear();
+          if (d.method === "wallet") refresh();
           setDone({ id: d.id, method: d.method, total: d.total, payment: d.payment, bank: d.bank, iframe: d.iframe });
         }}
       >
@@ -729,7 +781,9 @@ export default function Cart() {
               ? "Kapıda öde"
               : pay === "transfer"
                 ? "Siparişi oluştur"
-                : "Siparişi oluştur"}
+                : pay === "wallet"
+                  ? "Bakiyeyle öde"
+                  : "Siparişi oluştur"}
       </button>
       {items[0] && <RelatedProducts slug={items[0].product.slug} title="Sepete eklenebilecekler" />}
     </div>

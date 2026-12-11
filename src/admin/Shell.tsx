@@ -36,33 +36,77 @@ import { roleLabel, useAuth } from "./auth";
 import { NotifyBell } from "./Notify";
 import { EMPTY_ALERTS, SETUP_NAV, type SetupAlerts } from "./setup";
 
-const NAV: { to: string; label: string; icon: typeof LayoutDashboard; page: string; end?: boolean; admin?: boolean }[] = [
-  { to: "/ps-admin", label: "Dashboard", icon: LayoutDashboard, page: "home", end: true },
-  { to: "/ps-admin/urunler", label: "Ürünler", icon: Package, page: "products" },
-  { to: "/ps-admin/kategoriler", label: "Kategoriler", icon: Layers, page: "products" },
-  { to: "/ps-admin/siparisler", label: "Siparişler", icon: ShoppingBag, page: "orders" },
-  { to: "/ps-admin/iadeler", label: "İadeler", icon: RotateCcw, page: "orders" },
-  { to: "/ps-admin/etiketler", label: "Etiketler", icon: Printer, page: "orders" },
-  { to: "/ps-admin/musteriler", label: "Müşteriler", icon: Users, page: "customers" },
-  { to: "/ps-admin/uyeler", label: "Üyeler", icon: UserRound, page: "customers" },
-  { to: "/ps-admin/stok", label: "Stok ve Depo", icon: Warehouse, page: "stock" },
-  { to: "/ps-admin/kampanyalar", label: "Kampanyalar", icon: TicketPercent, page: "campaigns" },
-  { to: "/ps-admin/pazarlama", label: "Pazarlama", icon: Megaphone, page: "campaigns" },
-  { to: "/ps-admin/odemeler", label: "Ödemeler", icon: CreditCard, page: "payments" },
-  { to: "/ps-admin/kargo", label: "Kargo", icon: Truck, page: "shipping" },
-  { to: "/ps-admin/gonderiler", label: "Sipariş dışı", icon: PackagePlus, page: "shipping" },
-  { to: "/ps-admin/trendyol", label: "Trendyol", icon: Store, page: "trendyol" },
-  { to: "/ps-admin/hepsiburada", label: "Hepsiburada", icon: Building2, page: "hepsiburada" },
-  { to: "/ps-admin/e-fatura", label: "E-fatura", icon: Receipt, page: "einvoice" },
-  { to: "/ps-admin/icerik", label: "İçerik Yönetimi", icon: FileText, page: "content" },
-  { to: "/ps-admin/yasal", label: "Yasal sayfalar", icon: Scale, page: "content" },
-  { to: "/ps-admin/yorumlar", label: "Yorumlar", icon: Star, page: "reviews" },
-  { to: "/ps-admin/raporlar", label: "Raporlar", icon: PieChart, page: "reports" },
-  { to: "/ps-admin/seo", label: "SEO", icon: Search, page: "seo" },
-  { to: "/ps-admin/bildirimler", label: "Bildirimler", icon: Bell, page: "notify" },
-  { to: "/ps-admin/kullanicilar", label: "Kullanıcı ve Yetkiler", icon: Shield, page: "settings", admin: true },
-  { to: "/ps-admin/ayarlar", label: "Ayarlar", icon: Settings, page: "settings" },
+type NavItem = { to: string; label: string; icon: typeof LayoutDashboard; page: string; end?: boolean; admin?: boolean };
+type NavGroup = { id: string; label: string; items: NavItem[] };
+
+const NAV_GROUPS: NavGroup[] = [
+  {
+    id: "sales",
+    label: "Satış",
+    items: [
+      { to: "/ps-admin", label: "Dashboard", icon: LayoutDashboard, page: "home", end: true },
+      { to: "/ps-admin/urunler", label: "Ürünler", icon: Package, page: "products" },
+      { to: "/ps-admin/kategoriler", label: "Kategoriler", icon: Layers, page: "products" },
+      { to: "/ps-admin/siparisler", label: "Siparişler", icon: ShoppingBag, page: "orders" },
+      { to: "/ps-admin/iadeler", label: "İadeler", icon: RotateCcw, page: "orders" },
+      { to: "/ps-admin/etiketler", label: "Etiketler", icon: Printer, page: "orders" },
+      { to: "/ps-admin/stok", label: "Stok ve Depo", icon: Warehouse, page: "stock" },
+    ],
+  },
+  {
+    id: "people",
+    label: "Müşteri",
+    items: [
+      { to: "/ps-admin/musteriler", label: "Müşteriler", icon: Users, page: "customers" },
+      { to: "/ps-admin/uyeler", label: "Üyeler", icon: UserRound, page: "customers" },
+    ],
+  },
+  {
+    id: "money",
+    label: "Ödeme",
+    items: [
+      { to: "/ps-admin/odemeler", label: "Ödemeler", icon: CreditCard, page: "payments" },
+      { to: "/ps-admin/kargo", label: "Kargo", icon: Truck, page: "shipping" },
+      { to: "/ps-admin/gonderiler", label: "Sipariş dışı", icon: PackagePlus, page: "shipping" },
+      { to: "/ps-admin/e-fatura", label: "E-fatura", icon: Receipt, page: "einvoice" },
+      { to: "/ps-admin/raporlar", label: "Raporlar", icon: PieChart, page: "reports" },
+    ],
+  },
+  {
+    id: "grow",
+    label: "Pazarlama",
+    items: [
+      { to: "/ps-admin/kampanyalar", label: "Kampanyalar", icon: TicketPercent, page: "campaigns" },
+      { to: "/ps-admin/pazarlama", label: "Pazarlama", icon: Megaphone, page: "campaigns" },
+      { to: "/ps-admin/trendyol", label: "Trendyol", icon: Store, page: "trendyol" },
+      { to: "/ps-admin/hepsiburada", label: "Hepsiburada", icon: Building2, page: "hepsiburada" },
+    ],
+  },
+  {
+    id: "shop",
+    label: "Mağaza",
+    items: [
+      { to: "/ps-admin/icerik", label: "İçerik Yönetimi", icon: FileText, page: "content" },
+      { to: "/ps-admin/yasal", label: "Yasal sayfalar", icon: Scale, page: "content" },
+      { to: "/ps-admin/yorumlar", label: "Yorumlar", icon: Star, page: "reviews" },
+      { to: "/ps-admin/seo", label: "SEO", icon: Search, page: "seo" },
+      { to: "/ps-admin/bildirimler", label: "Bildirimler", icon: Bell, page: "notify" },
+    ],
+  },
+  {
+    id: "sys",
+    label: "Sistem",
+    items: [
+      { to: "/ps-admin/kullanicilar", label: "Kullanıcı ve Yetkiler", icon: Shield, page: "settings", admin: true },
+      { to: "/ps-admin/ayarlar", label: "Ayarlar", icon: Settings, page: "settings" },
+    ],
+  },
 ];
+
+function navActive(n: NavItem, path: string) {
+  if (n.end) return path === n.to;
+  return path === n.to || path.startsWith(n.to + "/");
+}
 
 const SET_NAV = [
   { to: "/ps-admin/ayarlar/sistem", label: "Sistem" },
@@ -78,6 +122,11 @@ export default function Shell({ onLogout, children }: { onLogout: () => void; ch
   const inSettings = loc.pathname.startsWith("/ps-admin/ayarlar");
   const [setOpen, setSetOpen] = useState(false);
   const [navOpen, setNavOpen] = useState(false);
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>(() => {
+    const init: Record<string, boolean> = {};
+    for (const g of NAV_GROUPS) init[g.id] = g.items.some((n) => navActive(n, loc.pathname));
+    return init;
+  });
   const [alerts, setAlerts] = useState<SetupAlerts>(EMPTY_ALERTS);
   const initial = (user?.name || brand.name || "A").trim().charAt(0).toUpperCase();
 
@@ -98,7 +147,18 @@ export default function Shell({ onLogout, children }: { onLogout: () => void; ch
   }, [loc.pathname]);
 
   useEffect(() => {
+    if (inSettings) setSetOpen(true);
+  }, [inSettings]);
+
+  useEffect(() => {
     setNavOpen(false);
+    setOpenGroups((prev) => {
+      const next = { ...prev };
+      for (const g of NAV_GROUPS) {
+        if (g.items.some((n) => navActive(n, loc.pathname))) next[g.id] = true;
+      }
+      return next;
+    });
   }, [loc.pathname]);
 
   useEffect(() => {
@@ -163,45 +223,64 @@ export default function Shell({ onLogout, children }: { onLogout: () => void; ch
           </button>
         </div>
         <nav className="ps-nav">
-          {NAV.filter((n) => (n.admin ? isAdmin : can(n.page))).map((n) =>
-            n.to === "/ps-admin/ayarlar" ? (
-              <div key={n.to} className={"ps-nav-group" + (setOpen ? " is-open" : "")}>
+          {NAV_GROUPS.map((g) => {
+            const items = g.items.filter((n) => (n.admin ? isAdmin : can(n.page)));
+            if (!items.length) return null;
+            const groupOpen = !!openGroups[g.id];
+            const groupOn = items.some((n) => navActive(n, loc.pathname));
+            return (
+              <div key={g.id} className={"ps-nav-group" + (groupOpen ? " is-open" : "")}>
                 <button
                   type="button"
-                  className={"ps-nav-a" + (setOpen ? " is-open" : inSettings ? " is-on" : "")}
-                  onClick={() => setSetOpen((v) => !v)}
+                  className={"ps-nav-a ps-nav-g" + (groupOn ? " is-on-group" : "") + (groupOpen ? " is-open" : "")}
+                  onClick={() => setOpenGroups((p) => ({ ...p, [g.id]: !p[g.id] }))}
                 >
-                  <n.icon size={16} strokeWidth={1.8} />
-                  {n.label}
+                  {g.label}
                   <ChevronDown className="ps-nav-chev" size={14} strokeWidth={2} />
                 </button>
-                {setOpen && (
-                <div className="ps-nav-sub">
-                  {SET_NAV.map((s) => (
-                    <NavLink
-                      key={s.to + (s.end ? "-end" : "")}
-                      to={s.to}
-                      end={s.end}
-                      className={({ isActive }) => "ps-nav-a" + (isActive ? " is-on" : "")}
-                    >
-                      {s.label}
-                    </NavLink>
-                  ))}
-                </div>
-                )}
+                {groupOpen &&
+                  items.map((n) =>
+                    n.to === "/ps-admin/ayarlar" ? (
+                      <div key={n.to} className={"ps-nav-group" + (setOpen ? " is-open" : "")}>
+                        <button
+                          type="button"
+                          className={"ps-nav-a" + (setOpen ? " is-open" : inSettings ? " is-on" : "")}
+                          onClick={() => setSetOpen((v) => !v)}
+                        >
+                          <n.icon size={16} strokeWidth={1.8} />
+                          {n.label}
+                          <ChevronDown className="ps-nav-chev" size={14} strokeWidth={2} />
+                        </button>
+                        {setOpen && (
+                          <div className="ps-nav-sub">
+                            {SET_NAV.map((s) => (
+                              <NavLink
+                                key={s.to + (s.end ? "-end" : "")}
+                                to={s.to}
+                                end={s.end}
+                                className={({ isActive }) => "ps-nav-a" + (isActive ? " is-on" : "")}
+                              >
+                                {s.label}
+                              </NavLink>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+                    ) : (
+                      <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => "ps-nav-a" + (isActive ? " is-on" : "")}>
+                        <n.icon size={16} strokeWidth={1.8} />
+                        {n.label}
+                        {SETUP_NAV[n.to] && alerts[SETUP_NAV[n.to]] ? (
+                          <span className="ps-nav-warn" title={alerts[SETUP_NAV[n.to]]} aria-label={alerts[SETUP_NAV[n.to]]}>
+                            <CircleAlert size={15} strokeWidth={2.4} />
+                          </span>
+                        ) : null}
+                      </NavLink>
+                    ),
+                  )}
               </div>
-            ) : (
-              <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => "ps-nav-a" + (isActive ? " is-on" : "")}>
-                <n.icon size={16} strokeWidth={1.8} />
-                {n.label}
-                {SETUP_NAV[n.to] && alerts[SETUP_NAV[n.to]] ? (
-                  <span className="ps-nav-warn" title={alerts[SETUP_NAV[n.to]]} aria-label={alerts[SETUP_NAV[n.to]]}>
-                    <CircleAlert size={15} strokeWidth={2.4} />
-                  </span>
-                ) : null}
-              </NavLink>
-            ),
-          )}
+            );
+          })}
         </nav>
         <div className="ps-user">
           <span className="ps-bell-side">

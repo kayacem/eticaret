@@ -9,6 +9,7 @@ export type ShopMember = {
   lastName: string;
   activated: boolean;
   google: boolean;
+  credit: number;
 };
 
 type Cfg = { members: boolean; google: boolean; clientId: string; googleRedirect: boolean };

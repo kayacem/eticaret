@@ -254,7 +254,9 @@ import {
 import {
   actMember,
   activateMember,
+  adminCredit,
   currentMember,
+  debitMemberCredit,
   dropMemberSession,
   ensureMembers,
   forgotPassword,
@@ -966,6 +968,11 @@ const server = http.createServer(async (req, res) => {
         receipt ? "Havale dekontu yüklendi" : "",
       ].filter(Boolean);
       const mem = currentMember(ROOT, req);
+      const grand = plan.total + ship.fee;
+      if (method === "wallet") {
+        if (!mem) return json(res, 400, { error: "uye" });
+        if ((Number(mem.credit) || 0) + 0.009 < grand) return json(res, 400, { error: "bakiye" });
+      }
       const order = addOrder(ROOT, {
         memberId: mem?.id || "",
         customer: {
@@ -992,6 +999,13 @@ const server = http.createServer(async (req, res) => {
           address: [String(body.address || "").trim(), String(body.city || "").trim()].filter(Boolean).join(" · ").slice(0, 160),
         },
       });
+      if (method === "wallet") {
+        const debit = debitMemberCredit(ROOT, mem.id, grand, order.id);
+        if (debit.error) {
+          patchOrder(ROOT, order.id, { paid: false, status: "cancel" }, "sistem");
+          return json(res, 400, { error: debit.error === "bakiye" ? "bakiye" : "uye" });
+        }
+      }
       if (coupon.ok) redeemCoupon(ROOT, coupon.code, afterDeal);
       if (bag.code && bag.code !== (coupon.ok ? coupon.code : "")) redeemCoupon(ROOT, bag.code, afterDeal);
       const sold = applyOrderStock(ROOT, order, "sale");
@@ -1196,6 +1210,12 @@ const server = http.createServer(async (req, res) => {
     if (oneMem && req.method === "POST") {
       const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
       const out = await actMember(ROOT, decodeURIComponent(oneMem[1]), body.action, req);
+      return json(res, out.error ? 400 : 200, out);
+    }
+    const creditMem = url.pathname.match(/^\/api\/members\/([^/]+)\/credit$/);
+    if (creditMem && req.method === "POST") {
+      const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+      const out = adminCredit(ROOT, decodeURIComponent(creditMem[1]), body, me.name || me.username || "Yönetici");
       return json(res, out.error ? 400 : 200, out);
     }
 
