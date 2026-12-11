@@ -210,23 +210,20 @@ export async function issueInvoice(root, orderId) {
   const provider = cfg.provider || (cfg.webhook ? "webhook" : "local");
 
   if (provider === "parasut") {
-    const { sendParasutInvoice } = await import("./parasut.mjs");
-    let local = order.einvoice?.url ? { no: order.einvoice.no, url: order.einvoice.url } : null;
-    if (!local) {
-      local = writeLocal(root, order, cfg);
-      saveEi(root, cfg);
-      patchOrder(root, order.id, { einvoice: { ...(order.einvoice || {}), ...local, provider: "parasut", status: "local" } });
-    }
-    const fresh = getOrder(root, order.id);
-    const out = await sendParasutInvoice(root, fresh);
+    const { connected, sendParasutInvoice } = await import("./parasut.mjs");
+    if (!connected(cfg)) return { error: "bağla" };
+    const out = await sendParasutInvoice(root, order);
     if (out.error) {
       saveEi(root, { ...loadEi(root), lastError: out.error });
-      return { error: out.error, einvoice: out.einvoice || fresh.einvoice };
+      return { error: out.error, einvoice: out.einvoice };
     }
     saveEi(root, { ...loadEi(root), lastError: "" });
     const ei = out.einvoice || {};
-    if (!ei.url && local.url) {
-      const merged = patchOrder(root, order.id, { einvoice: { ...ei, url: local.url } });
+    if (!ei.url) {
+      const cfg2 = loadEi(root);
+      const local = writeLocal(root, order, cfg2);
+      saveEi(root, cfg2);
+      const merged = patchOrder(root, order.id, { einvoice: { ...ei, no: ei.no || local.no, url: local.url } });
       return { ok: true, exists: !!out.exists, einvoice: merged?.einvoice || { ...ei, url: local.url } };
     }
     return { ok: true, exists: !!out.exists, einvoice: ei };
