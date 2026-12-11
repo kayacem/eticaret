@@ -22,6 +22,35 @@ function headers(referer) {
   };
 }
 
+function isPrivateHost(host) {
+  const h = String(host || "").replace(/^\[|\]$/g, "").toLowerCase();
+  if (!h || h === "localhost" || h.endsWith(".local") || h.endsWith(".internal") || h.endsWith(".localhost")) return true;
+  if (h === "::1" || h.startsWith("fc") || h.startsWith("fd") || h.startsWith("fe80")) return true;
+  const m = h.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+  if (!m) return false;
+  const a = m.slice(1).map(Number);
+  if (a.some((n) => n > 255)) return true;
+  if (a[0] === 10 || a[0] === 127 || a[0] === 0 || a[0] === 169) return true;
+  if (a[0] === 192 && a[1] === 168) return true;
+  if (a[0] === 172 && a[1] >= 16 && a[1] <= 31) return true;
+  if (a[0] === 100 && a[1] >= 64 && a[1] <= 127) return true;
+  return false;
+}
+
+export function isPublicHttpUrl(raw) {
+  let u;
+  try {
+    u = raw instanceof URL ? raw : new URL(String(raw));
+  } catch {
+    return false;
+  }
+  if (u.protocol !== "http:" && u.protocol !== "https:") return false;
+  if (u.username || u.password) return false;
+  if (u.port && u.port !== "80" && u.port !== "443") return false;
+  if (isPrivateHost(u.hostname)) return false;
+  return true;
+}
+
 export function parseMarketUrl(raw) {
   const text = String(raw || "").trim();
   if (!text) return { error: "Link yapıştırın" };
@@ -31,18 +60,19 @@ export function parseMarketUrl(raw) {
   } catch {
     return { error: "Geçerli bir link değil" };
   }
+  if (!isPublicHttpUrl(url)) return { error: "Bu adrese bağlanılamaz" };
   const host = url.hostname.replace(/^www\./, "").toLowerCase();
   if (host.endsWith("trendyol.com") || host.endsWith("trendyol.com.tr")) {
     const id = url.pathname.match(/-p-(\d+)/)?.[1] || url.searchParams.get("contentId");
     if (!id) return { error: "Trendyol ürün linkinde -p- numarası yok" };
-    return { market: "trendyol", id, url: url.toString() };
+    return { market: "trendyol", id, host, url: url.toString() };
   }
   if (host.endsWith("hepsiburada.com") || host.endsWith("hepsiburada.com.tr")) {
     const id = url.pathname.match(/-p-(HB[A-Z0-9]+)/i)?.[1];
     if (!id) return { error: "Hepsiburada ürün linkinde -p-HBV… kodu yok" };
-    return { market: "hepsiburada", id, url: url.toString() };
+    return { market: "hepsiburada", id, host, url: url.toString() };
   }
-  return { error: "Sadece Trendyol veya Hepsiburada ürün linki" };
+  return { market: "web", id: host.replace(/[^a-z0-9]+/g, "-").slice(0, 40), host, url: url.toString() };
 }
 
 function parsePrice(text) {
@@ -138,13 +168,19 @@ async function jina(url) {
   }
 }
 
+function marketLabel(parsed) {
+  if (parsed.market === "trendyol") return "Trendyol";
+  if (parsed.market === "hepsiburada") return "Hepsiburada";
+  return parsed.host || "Web";
+}
+
 function draftFromMeta(parsed, meta) {
   const name = cleanName(meta.name || meta.title || "");
   const description = stripHtml(meta.description || "").slice(0, 800);
   const content = stripHtml(meta.content || meta.description || "").slice(0, 4000);
   const price = Number(meta.price) || 0;
   const salePrice = Number(meta.salePrice) || 0;
-  const sku = parsed.market === "trendyol" ? `TY-${parsed.id}` : parsed.id;
+  const sku = parsed.market === "trendyol" ? `TY-${parsed.id}` : parsed.market === "hepsiburada" ? parsed.id : "";
   return {
     name,
     description,
@@ -152,7 +188,7 @@ function draftFromMeta(parsed, meta) {
     price: salePrice && salePrice < price ? price : price || salePrice,
     salePrice: salePrice && salePrice < price ? salePrice : 0,
     sku,
-    barcode: parsed.id,
+    barcode: parsed.market === "web" ? "" : parsed.id,
     images: uniq(meta.images || []).slice(0, 8),
     seoTitle: name.slice(0, 60),
     seoDesc: description.slice(0, 160),
@@ -163,8 +199,8 @@ function draftFromMeta(parsed, meta) {
     stock: 0,
     stockMode: "in_stock",
     attrs: [
-      { k: "Kaynak", v: parsed.market === "trendyol" ? "Trendyol" : "Hepsiburada" },
-      { k: "Pazaryeri linki", v: parsed.url },
+      { k: "Kaynak", v: marketLabel(parsed) },
+      { k: "Ürün linki", v: parsed.url },
     ],
   };
 }
@@ -363,22 +399,240 @@ async function importTrendyol(parsed) {
   return importTrendyolBrowser(parsed);
 }
 
+function decodeEntities(s) {
+  return String(s || "")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;|&apos;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&#(\d+);/g, (_, n) => String.fromCharCode(Number(n)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCharCode(parseInt(n, 16)));
+}
+
+function absUrl(src, base) {
+  try {
+    const u = new URL(String(src || "").trim(), base);
+    return isPublicHttpUrl(u) ? u.toString() : "";
+  } catch {
+    return "";
+  }
+}
+
+function looksLikeProductImage(u) {
+  if (!u) return false;
+  if (/\.(svg)(?:$|\?)/i.test(u)) return false;
+  if (/logo|favicon|sprite|pixel|1x1|tracking|banner|placeholder|blank|icon[-_/]|avatar|badge/i.test(u)) return false;
+  return true;
+}
+
+function asImages(img, base) {
+  if (!img) return [];
+  if (typeof img === "string") return [absUrl(img, base)].filter(Boolean);
+  if (Array.isArray(img)) return img.flatMap((x) => asImages(x, base));
+  if (img.url) return asImages(img.url, base);
+  if (img.contentUrl) return asImages(img.contentUrl, base);
+  return [];
+}
+
+function jsonLdProducts(html) {
+  const out = [];
+  const re = /<script[^>]+type=["']application\/ld\+json["'][^>]*>([\s\S]*?)<\/script>/gi;
+  let m;
+  while ((m = re.exec(html || ""))) {
+    try {
+      const j = JSON.parse(decodeEntities(m[1].replace(/<!--[\s\S]*?-->/g, "").trim()));
+      const nodes = Array.isArray(j) ? j : j["@graph"] ? j["@graph"] : [j];
+      for (const n of nodes) {
+        const t = [].concat(n?.["@type"] || "").map((x) => String(x).toLowerCase());
+        if (t.some((x) => x.includes("product"))) out.push(n);
+      }
+    } catch {
+      /* ignore */
+    }
+  }
+  return out;
+}
+
+function metaContents(html, prop) {
+  const out = [];
+  const re = new RegExp(
+    `<meta[^>]+(?:property|name)=["']${prop}["'][^>]+content=["']([^"']+)["']|<meta[^>]+content=["']([^"']+)["'][^>]+(?:property|name)=["']${prop}["']`,
+    "gi",
+  );
+  let m;
+  while ((m = re.exec(html || ""))) out.push(decodeEntities(m[1] || m[2] || ""));
+  return out.filter(Boolean);
+}
+
+function firstTag(html, tag) {
+  const m = String(html || "").match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`, "i"));
+  return stripHtml(decodeEntities(m?.[1] || ""));
+}
+
+function htmlImgs(html, base) {
+  const out = [];
+  const re = /<img[^>]+(?:src|data-src|data-zoom-image|data-original)=["']([^"']+)["']/gi;
+  let m;
+  while ((m = re.exec(html || ""))) {
+    const u = absUrl(m[1], base);
+    if (looksLikeProductImage(u)) out.push(u);
+  }
+  return uniq(out);
+}
+
+function parseHtmlProduct(html, pageUrl) {
+  const ld = jsonLdProducts(html)[0] || {};
+  const offers = Array.isArray(ld.offers) ? ld.offers[0] : ld.offers || {};
+  const name = cleanName(ld.name || firstTag(html, "h1") || metaContents(html, "og:title")[0] || firstTag(html, "title"));
+  const description = stripHtml(ld.description || metaContents(html, "og:description")[0] || metaContents(html, "description")[0]);
+  const images = uniq([
+    ...asImages(ld.image, pageUrl),
+    ...metaContents(html, "og:image").map((u) => absUrl(u, pageUrl)),
+    ...metaContents(html, "og:image:url").map((u) => absUrl(u, pageUrl)),
+    ...metaContents(html, "twitter:image").map((u) => absUrl(u, pageUrl)),
+    ...htmlImgs(html, pageUrl).slice(0, 12),
+  ]).filter(looksLikeProductImage);
+  const price =
+    Number(offers.price) ||
+    parsePrice(String(offers.price || "")) ||
+    parsePrice(metaContents(html, "product:price:amount")[0] || "") ||
+    parsePrice(description) ||
+    parsePrice(html.slice(0, 80000));
+  return {
+    name,
+    description: description.slice(0, 800),
+    content: description.slice(0, 4000),
+    price,
+    images: images.slice(0, 8),
+  };
+}
+
+async function importWebBrowser(parsed) {
+  const pw = await loadPlaywright();
+  if (!pw) throw new Error("sayfa okunamadı");
+  const chrome = fs.existsSync(CHROME) ? CHROME : undefined;
+  const browser = await pw.chromium.launch({
+    headless: true,
+    executablePath: chrome,
+    args: ["--no-sandbox", "--disable-gpu", "--disable-dev-shm-usage"],
+  });
+  try {
+    const ctx = await browser.newContext({
+      locale: "tr-TR",
+      timezoneId: "Europe/Istanbul",
+      userAgent: UA,
+    });
+    const page = await ctx.newPage();
+    await page.goto(parsed.url, { waitUntil: "domcontentloaded", timeout: 35000 });
+    await page.waitForTimeout(1200);
+    const html = await page.content();
+    const meta = parseHtmlProduct(html, parsed.url);
+    if (!meta.name || GENERIC_TITLE.test(meta.name)) throw new Error("Ürün adı alınamadı");
+    return meta;
+  } finally {
+    await browser.close().catch(() => {});
+  }
+}
+
+function htmlLooksRendered(html) {
+  if (jsonLdProducts(html).length) return true;
+  const h1 = cleanName(firstTag(html, "h1"));
+  return !!(h1 && h1.length > 6 && !GENERIC_TITLE.test(h1) && !/\s\|\s/.test(h1));
+}
+
+async function importFromShopApi(parsed) {
+  let page;
+  try {
+    page = new URL(parsed.url);
+  } catch {
+    return null;
+  }
+  const slug = decodeURIComponent(page.pathname.match(/\/urun\/([^/]+)\/?$/)?.[1] || page.pathname.match(/\/product\/([^/]+)\/?$/)?.[1] || "");
+  if (!slug) return null;
+  try {
+    const data = JSON.parse(await fetchText(`${page.origin}/api/catalog`, parsed.url));
+    const p = (data.products || []).find((x) => x.slug === slug);
+    if (!p?.name) return null;
+    return {
+      name: p.name,
+      description: String(p.description || "").slice(0, 800),
+      content: String(p.content || p.description || "").slice(0, 4000),
+      price: Number(p.price) || 0,
+      salePrice: Number(p.salePrice) || 0,
+      images: (Array.isArray(p.images) ? p.images : []).map((src) => absUrl(src, parsed.url)).filter(looksLikeProductImage),
+    };
+  } catch {
+    return null;
+  }
+}
+
+async function importWeb(parsed) {
+  const own = await importFromShopApi(parsed);
+  if (own?.name) return own;
+  try {
+    const html = await fetchText(parsed.url, parsed.url);
+    const meta = parseHtmlProduct(html, parsed.url);
+    if (meta.name && !GENERIC_TITLE.test(meta.name) && htmlLooksRendered(html)) return meta;
+  } catch {
+    /* 403 / js */
+  }
+  try {
+    const data = await jina(parsed.url);
+    const title = cleanName(data.title || "");
+    if (title && !GENERIC_TITLE.test(title)) {
+      const md = String(data.content || "");
+      const images = uniq([
+        ...(data.images || []).map((x) => (typeof x === "string" ? x : x?.url)).filter(Boolean),
+        ...imagesFromMarkdown(md),
+      ]).filter(looksLikeProductImage);
+      return {
+        name: title,
+        description: String(data.description || "").slice(0, 800),
+        content: stripHtml(md).slice(0, 4000),
+        price: parsePrice(md) || parsePrice(data.description),
+        images,
+      };
+    }
+  } catch {
+    /* jina kapalı */
+  }
+  return importWebBrowser(parsed);
+}
+
 export async function importFromMarketplaceUrl(root, rawUrl, { save = true } = {}) {
   const parsed = parseMarketUrl(rawUrl);
   if (parsed.error) return { error: parsed.error };
   const fetched =
-    parsed.market === "hepsiburada" ? await importHepsiburada(parsed) : await importTrendyol(parsed);
-  if (!fetched?.name) return { error: "Ürün bilgisi alınamadı" };
-  const images = await saveImages(root, fetched.images || [], parsed.url);
-  if (!images.length) return { error: "Görseller indirilemedi" };
+    parsed.market === "hepsiburada"
+      ? await importHepsiburada(parsed)
+      : parsed.market === "trendyol"
+        ? await importTrendyol(parsed)
+        : await importWeb(parsed);
+  if (!fetched?.name) return { error: "Ürün adı alınamadı" };
+  let images = await saveImages(root, fetched.images || [], parsed.url);
+  if (!images.length) {
+    images = uniq(fetched.images || [])
+      .filter((u) => {
+        try {
+          return isPublicHttpUrl(new URL(u)) && looksLikeProductImage(u);
+        } catch {
+          return false;
+        }
+      })
+      .slice(0, 8);
+  }
+  if (!images.length && parsed.market !== "web") return { error: "Görseller indirilemedi" };
   let draft = draftFromMeta(parsed, { ...fetched, images });
   draft.images = images;
-  draft.ogImage = images[0];
+  draft.ogImage = images[0] || "";
   if (Array.isArray(fetched.extraAttrs) && fetched.extraAttrs.length) {
     draft.attrs = [...draft.attrs, ...fetched.extraAttrs].slice(0, 24);
   }
-  if (!save) return { preview: draft, market: parsed.market };
+  const warn = images.length ? "" : "Görsel indirilemedi; adı dolduruldu, fotoğrafı elle ekleyin.";
+  if (!save) return { preview: draft, market: parsed.market, imported: images.length, warn };
   const out = upsertProduct(root, draft, "");
   if (out.error) return out;
-  return { product: out.product, market: parsed.market, imported: images.length };
+  return { product: out.product, market: parsed.market, imported: images.length, warn };
 }

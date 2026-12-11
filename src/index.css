@@ -323,6 +323,18 @@ button.ps-nav-a { width: 100%; border: 0; background: none; font: inherit; text-
 .ps-import-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
 .ps-import-row .ps-input { flex: 1; margin: 0; }
 .ps-import-row > svg { color: #8b9299; flex-shrink: 0; }
+.ps-import-card {
+  display: grid; grid-template-columns: 168px 1fr; gap: 16px; align-items: start;
+  margin-top: 14px; padding: 12px; border: 1px solid #eceff2; border-radius: 18px; background: #fafbfc;
+}
+.ps-import-hero {
+  width: 168px; height: 168px; border-radius: 14px; overflow: hidden; background: #fff;
+  display: grid; place-items: center; color: #8b9299; font-size: 13px;
+}
+.ps-import-hero img { width: 100%; height: 100%; object-fit: cover; }
+.ps-import-name { font-weight: 650; font-size: 16px; line-height: 1.35; margin: 0 0 6px; }
+.ps-import-thumbs { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
+.ps-import-thumbs img { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; background: #fff; border: 1px solid #eceff2; }
 .ps-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
 .ps-filters { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: #8b9299; font-size: 13px; }
 .ps-filters select, .ps-select, .ps-input {
@@ -785,6 +797,8 @@ html.ps-nav-lock, html.ps-nav-lock body { overflow: hidden; }
   .ps-card { padding: 16px; border-radius: 18px; }
   .ps-toolbar { align-items: stretch; }
   .ps-import-row { flex-wrap: wrap; }
+  .ps-import-card { grid-template-columns: 1fr; }
+  .ps-import-hero { width: 100%; height: 200px; }
   .ps-import-row .ps-btn { width: 100%; }
   .ps-filters, .ps-rep-dates { width: 100%; }
   .ps-filters select, .ps-rep-dates .ps-input { flex: 1; min-width: 0; }
