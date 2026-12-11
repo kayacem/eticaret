@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { ChevronLeft, ChevronRight, ExternalLink, Pencil, Plus, Search, Star, Trash2 } from "lucide-react";
 import { sellPrice, type CatalogProduct, type Cat } from "../catalog/types";
 import { tl } from "./format";
+import ImportUrl from "./ImportUrl";
 
 const PAGE = 10;
 
@@ -91,6 +92,8 @@ export default function Products() {
           </Link>
         </div>
       </div>
+
+      <ImportUrl />
 
       <article className="ps-card">
         <div className="ps-toolbar">

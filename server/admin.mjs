@@ -53,6 +53,7 @@ import {
   upsertCategory,
   upsertProduct,
 } from "./catalog.mjs";
+import { importFromMarketplaceUrl } from "./marketplace-import.mjs";
 import {
   ensureCustomers,
   getCustomer,
@@ -1108,6 +1109,18 @@ const server = http.createServer(async (req, res) => {
         categories: cat.categories,
         products: cat.products,
       });
+    }
+
+    if (req.method === "POST" && url.pathname === "/api/catalog/import-url") {
+      const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+      try {
+        const out = await importFromMarketplaceUrl(ROOT, body.url || "", { save: body.save !== false });
+        if (out.error) return json(res, 400, out);
+        if (out.product) syncProductInventory(ROOT, out.product, out.product.slug);
+        return json(res, 200, out);
+      } catch (e) {
+        return json(res, 400, { error: e.message || "Pazaryeri ürünü alınamadı" });
+      }
     }
 
     if (req.method === "PUT" && url.pathname === "/api/catalog/product") {

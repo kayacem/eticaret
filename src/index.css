@@ -309,6 +309,10 @@ button.ps-nav-a { width: 100%; border: 0; background: none; font: inherit; text-
 .ps-check { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 12px; }
 .ps-camp-img { width: 100%; max-height: 180px; object-fit: cover; border-radius: 16px; margin-bottom: 12px; }
 .ps-fields { display: grid; gap: 12px; margin-top: 12px; }
+.ps-import { margin-bottom: 14px; }
+.ps-import-row { display: flex; align-items: center; gap: 8px; margin-top: 10px; }
+.ps-import-row .ps-input { flex: 1; margin: 0; }
+.ps-import-row > svg { color: #8b9299; flex-shrink: 0; }
 .ps-toolbar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
 .ps-filters { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; color: #8b9299; font-size: 13px; }
 .ps-filters select, .ps-select, .ps-input {
@@ -670,6 +674,8 @@ html.ps-nav-lock, html.ps-nav-lock body { overflow: hidden; }
   .ps-search { flex: 1 1 100%; max-width: none; }
   .ps-card { padding: 16px; border-radius: 18px; }
   .ps-toolbar { align-items: stretch; }
+  .ps-import-row { flex-wrap: wrap; }
+  .ps-import-row .ps-btn { width: 100%; }
   .ps-filters, .ps-rep-dates { width: 100%; }
   .ps-filters select, .ps-rep-dates .ps-input { flex: 1; min-width: 0; }
   .ps-table { min-width: 560px; }

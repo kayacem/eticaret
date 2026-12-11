@@ -21,13 +21,15 @@ export function ensureCatalog(root) {
 
 export function slugify(s) {
   return String(s || "")
-    .toLowerCase()
+    .toLocaleLowerCase("tr")
     .replace(/ı/g, "i")
     .replace(/ğ/g, "g")
     .replace(/ü/g, "u")
     .replace(/ş/g, "s")
     .replace(/ö/g, "o")
     .replace(/ç/g, "c")
+    .normalize("NFKD")
+    .replace(/[\u0300-\u036f]/g, "")
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-|-$/g, "")
     .slice(0, 64);
@@ -96,6 +98,8 @@ export function emptyProduct() {
     featured: false,
     sort: 0,
     kind: "",
+    sourceUrl: "",
+    sourceMarket: "",
   };
 }
 
@@ -185,6 +189,8 @@ export function normalizeProduct(p, i = 0) {
     featured: !!p?.featured,
     sort: num(p?.sort) || i + 1,
     kind: str(p?.kind || p?.categoryId, 32),
+    sourceUrl: str(p?.sourceUrl, 300),
+    sourceMarket: str(p?.sourceMarket, 24),
   };
 }
 

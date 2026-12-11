@@ -48,6 +48,8 @@ export type CatalogProduct = {
   featured: boolean;
   sort: number;
   kind: string;
+  sourceUrl: string;
+  sourceMarket: string;
 };
 
 export const KIND_LABEL: Record<string, string> = {
@@ -89,6 +91,8 @@ export function emptyProduct(): CatalogProduct {
     featured: false,
     sort: 0,
     kind: "",
+    sourceUrl: "",
+    sourceMarket: "",
   };
 }
 

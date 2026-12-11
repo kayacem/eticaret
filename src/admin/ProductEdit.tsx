@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { ExternalLink, ImagePlus, Plus, Trash2, Upload } from "lucide-react";
 import { emptyProduct, type CatalogProduct, type Cat } from "../catalog/types";
 import { uploadMedia } from "./upload";
+import ImportUrl from "./ImportUrl";
 
 export default function ProductEdit() {
   const { slug } = useParams();
@@ -125,6 +126,14 @@ export default function ProductEdit() {
         </div>
       </div>
       {msg && <p className="ps-sub" style={{ marginBottom: 14 }}>{msg}</p>}
+
+      {isNew && (
+        <ImportUrl
+          onFilled={(next) => {
+            setP((prev) => ({ ...prev, ...next, images: next.images?.length ? next.images : prev.images }));
+          }}
+        />
+      )}
 
       <div className="ps-editor">
         <div className="ps-editor-main">
@@ -290,6 +299,14 @@ export default function ProductEdit() {
             <h2>Ürün bilgisi</h2>
             <label className="ps-lab">Ad</label>
             <input className="ps-input" value={p.name} onChange={(e) => set("name", e.target.value)} />
+            {p.sourceUrl && (
+              <p className="ps-sub" style={{ marginTop: 8 }}>
+                Kaynak:{" "}
+                <a href={p.sourceUrl} target="_blank" rel="noopener noreferrer">
+                  {p.sourceMarket === "hepsiburada" ? "Hepsiburada" : p.sourceMarket === "trendyol" ? "Trendyol" : "Pazaryeri"}
+                </a>
+              </p>
+            )}
             <label className="ps-lab">Latin / alt ad</label>
             <input className="ps-input" value={p.latin} onChange={(e) => set("latin", e.target.value)} />
             <label className="ps-lab">URL (slug)</label>
