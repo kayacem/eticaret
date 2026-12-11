@@ -149,10 +149,16 @@ html[data-ps="1"] body {
 .ps-nav-a.is-open { color: #111; font-weight: 600; background: #f3f4f6; }
 .ps-nav-a.ps-nav-g {
   font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700;
-  color: #9aa3ad; padding: 12px 10px 4px; background: none; border-radius: 8px;
+  color: #7a1f2b; padding: 12px 10px 4px; background: none; border-radius: 8px;
 }
-.ps-nav-a.ps-nav-g.is-open { color: #6b7280; background: none; font-weight: 700; }
-.ps-nav-a.ps-nav-g.is-on-group { color: #111; background: none; font-weight: 700; }
+.ps-nav-a.ps-nav-g.is-open { color: #7a1f2b; background: none; font-weight: 700; }
+.ps-nav-a.ps-nav-g.is-on-group { color: #7a1f2b; background: none; font-weight: 700; }
+.ps-nav-lab { flex: 1; min-width: 0; }
+.ps-nav-count {
+  margin-left: 6px; font-size: 11px; font-variant-numeric: tabular-nums;
+  font-weight: 650; color: #9aa3ad; flex-shrink: 0; line-height: 1;
+}
+.ps-nav-a.is-on .ps-nav-count { color: rgba(255,255,255,.72); }
 .ps-nav-group { display: grid; gap: 2px; }
 .ps-nav-group + .ps-nav-group { margin-top: 2px; }
 .ps-nav-sub { display: grid; gap: 1px; padding: 0 0 4px 14px; }

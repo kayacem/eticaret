@@ -35,7 +35,15 @@ import {
 import { useShop } from "../shop/ShopProvider";
 import { roleLabel, useAuth } from "./auth";
 import { NotifyBell } from "./Notify";
-import { EMPTY_ALERTS, SETUP_NAV, type SetupAlerts } from "./setup";
+import {
+  EMPTY_ALERTS,
+  NAV_COUNT_OF,
+  SETUP_NAV,
+  readCachedCounts,
+  writeCachedCounts,
+  type NavCounts,
+  type SetupAlerts,
+} from "./setup";
 
 type NavItem = { to: string; label: string; icon: typeof LayoutDashboard; page: string; end?: boolean; admin?: boolean };
 type NavGroup = { id: string; label: string; items: NavItem[] };
@@ -131,23 +139,37 @@ export default function Shell({ onLogout, children }: { onLogout: () => void; ch
     return init;
   });
   const [alerts, setAlerts] = useState<SetupAlerts>(EMPTY_ALERTS);
+  const [counts, setCounts] = useState<NavCounts | null>(readCachedCounts);
   const initial = (user?.name || brand.name || "A").trim().charAt(0).toUpperCase();
 
   useEffect(() => {
+    let last = 0;
     function load() {
+      last = Date.now();
       fetch("/api/setup", { credentials: "include" })
         .then((r) => r.json())
-        .then((d) => setAlerts({ ...EMPTY_ALERTS, ...d }))
+        .then((d) => {
+          setAlerts({ ...EMPTY_ALERTS, ...d });
+          if (d.counts && typeof d.counts.products === "number") {
+            setCounts(d.counts);
+            writeCachedCounts(d.counts);
+          }
+        })
         .catch(() => {});
+    }
+    function onFocus() {
+      if (Date.now() - last < 20000) return;
+      last = Date.now();
+      load();
     }
     load();
     window.addEventListener("ps-setup", load);
-    window.addEventListener("focus", load);
+    window.addEventListener("focus", onFocus);
     return () => {
       window.removeEventListener("ps-setup", load);
-      window.removeEventListener("focus", load);
+      window.removeEventListener("focus", onFocus);
     };
-  }, [loc.pathname]);
+  }, []);
 
   useEffect(() => {
     if (inSettings) setSetOpen(true);
@@ -239,7 +261,7 @@ export default function Shell({ onLogout, children }: { onLogout: () => void; ch
                   className={"ps-nav-a ps-nav-g" + (groupOn ? " is-on-group" : "") + (groupOpen ? " is-open" : "")}
                   onClick={() => setOpenGroups((p) => ({ ...p, [g.id]: !p[g.id] }))}
                 >
-                  {g.label}
+                  <span className="ps-nav-lab">{g.label}</span>
                   {groupWarn && !groupOpen ? (
                     <span className="ps-nav-warn" title={alerts[SETUP_NAV[groupWarn.to]]} />
                   ) : null}
@@ -255,7 +277,7 @@ export default function Shell({ onLogout, children }: { onLogout: () => void; ch
                           onClick={() => setSetOpen((v) => !v)}
                         >
                           <n.icon size={16} strokeWidth={1.8} />
-                          {n.label}
+                          <span className="ps-nav-lab">{n.label}</span>
                           <ChevronDown className="ps-nav-chev" size={14} strokeWidth={2} />
                         </button>
                         {setOpen && (
@@ -276,7 +298,10 @@ export default function Shell({ onLogout, children }: { onLogout: () => void; ch
                     ) : (
                       <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => "ps-nav-a" + (isActive ? " is-on" : "")}>
                         <n.icon size={16} strokeWidth={1.8} />
-                        {n.label}
+                        <span className="ps-nav-lab">{n.label}</span>
+                        {NAV_COUNT_OF[n.to] && counts ? (
+                          <span className="ps-nav-count">{counts[NAV_COUNT_OF[n.to]].toLocaleString("tr-TR")}</span>
+                        ) : null}
                         {SETUP_NAV[n.to] && alerts[SETUP_NAV[n.to]] ? (
                           <span className="ps-nav-warn" title={alerts[SETUP_NAV[n.to]]} aria-label={alerts[SETUP_NAV[n.to]]} />
                         ) : null}
