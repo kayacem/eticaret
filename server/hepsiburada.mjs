@@ -4,6 +4,7 @@ import { loadCatalog } from "./catalog.mjs";
 import { featureOn } from "./grow.mjs";
 import { maybeNewCustomerFromOrder, onOrder } from "./notify.mjs";
 import { addOrder, getOrder, patchOrder } from "./ops.mjs";
+import { defaultShareFields, isSharedSlug, normalizeShareFields, normalizeShareSlugs, sharePublic, sharedProducts } from "./share-channel.mjs";
 import { applyOrderStatusStock, applyOrderStock, availableOf } from "./stock.mjs";
 
 const OMS = {
@@ -44,6 +45,8 @@ function emptyCfg() {
     username: "",
     password: "",
     autoPush: true,
+    shareSlugs: null,
+    shareFields: defaultShareFields(),
     lastSync: "",
     lastError: "",
     products: {},
@@ -95,6 +98,7 @@ export function publicHb(root) {
     lastError: c.lastError || "",
     products: c.products || {},
     orderCount: Object.keys(c.packages || {}).length,
+    ...sharePublic(c),
   };
 }
 
@@ -193,6 +197,8 @@ export function saveHbSettings(root, body) {
     username: String(body.username ?? prev.username).trim().slice(0, 80),
     password: String(body.password || "").trim() || prev.password,
     autoPush: body.autoPush != null ? !!body.autoPush : prev.autoPush !== false,
+    shareSlugs: body.shareSlugs !== undefined ? normalizeShareSlugs(body.shareSlugs) : prev.shareSlugs ?? null,
+    shareFields: body.shareFields ? normalizeShareFields(body.shareFields) : normalizeShareFields(prev.shareFields),
   };
   saveHb(root, next);
   return publicHb(root);
@@ -210,24 +216,47 @@ export async function testHb(root) {
 export async function pushInventory(root, slug) {
   const cfg = loadHb(root);
   if (!ready(root, cfg)) return { ok: false, error: "kapalı" };
+  if (!isSharedSlug(cfg, slug)) return { ok: false, error: "secim" };
+  const fields = normalizeShareFields(cfg.shareFields);
+  if (!fields.stock && !fields.price && !fields.product) return { ok: false, error: "alan" };
   const catalog = loadCatalog(root);
   const p = catalog.products.find((x) => x.slug === slug);
   if (!p) return { ok: false, error: "ürün" };
   const sku = skuOf(cfg.products?.[slug] || {}) || skuOf(p);
   if (!sku) return { ok: false, error: "sku" };
   const qty = Math.max(0, availableOf(root, p.slug).stock | 0);
-  await hbFetch(cfg, listing(cfg), "POST", `/listings/merchantid/${cfg.merchantId}/stock-uploads`, [
-    { MerchantSku: sku, AvailableStock: qty },
-  ]);
+  const sale = p.salePrice > 0 && p.salePrice < p.price ? p.salePrice : p.price;
+  if (fields.stock) {
+    await hbFetch(cfg, listing(cfg), "POST", `/listings/merchantid/${cfg.merchantId}/stock-uploads`, [
+      { MerchantSku: sku, AvailableStock: qty },
+    ]);
+  }
+  if (fields.price && sale > 0) {
+    try {
+      await hbFetch(cfg, listing(cfg), "POST", `/listings/merchantid/${cfg.merchantId}/price-uploads`, [
+        { MerchantSku: sku, Price: sale },
+      ]);
+    } catch {
+      /* stok gitti, fiyat endpoint’i satıcıda kapalı olabilir */
+    }
+  }
   cfg.products = cfg.products || {};
-  cfg.products[slug] = { ...(cfg.products[slug] || {}), sku, merchantSku: sku, qty, stockAt: new Date().toISOString() };
+  cfg.products[slug] = {
+    ...(cfg.products[slug] || {}),
+    sku,
+    merchantSku: sku,
+    ...(fields.stock ? { qty, stockAt: new Date().toISOString() } : {}),
+    ...(fields.price ? { salePrice: sale } : {}),
+  };
   saveHb(root, cfg);
-  return { ok: true, sku, qty };
+  return { ok: true, sku, qty: fields.stock ? qty : cfg.products[slug].qty };
 }
 
 export function hbAfterLocalChange(root, slug) {
   const cfg = loadHb(root);
-  if (!ready(root, cfg) || cfg.autoPush === false || !slug) return;
+  if (!ready(root, cfg) || cfg.autoPush === false || !slug || !isSharedSlug(cfg, slug)) return;
+  const fields = normalizeShareFields(cfg.shareFields);
+  if (!fields.stock && !fields.price) return;
   pushInventory(root, slug).catch((e) => {
     const c = loadHb(root);
     c.lastError = e.message;
@@ -361,7 +390,7 @@ export async function pushAllHb(root) {
   if (!ready(root, cfg)) return { ok: false, error: "kapalı" };
   const catalog = loadCatalog(root);
   const out = [];
-  for (const p of catalog.products.filter((x) => x.status === "published")) {
+  for (const p of sharedProducts(catalog, cfg)) {
     try {
       out.push({ slug: p.slug, ...(await pushInventory(root, p.slug)) });
     } catch (e) {

@@ -1,8 +1,9 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { RefreshCw, Store } from "lucide-react";
+import { RefreshCw } from "lucide-react";
 import { tl, when } from "./format";
 import { useShop } from "../shop/ShopProvider";
+import SharePicker, { type ShareFields, type ShareProd } from "./SharePicker";
 
 type Pub = {
   enabled: boolean;
@@ -20,10 +21,12 @@ type Pub = {
   webhook: boolean;
   products: Record<string, { barcode?: string; status?: string; qty?: number }>;
   orderCount: number;
+  shareSlugs: string[] | null;
+  shareFields: ShareFields;
 };
 
 type Cat = { id: string; title: string };
-type Prod = { slug: string; name: string; sku: string; barcode: string; status: string; stock: number };
+type Prod = ShareProd & { sku: string; barcode: string };
 type TyOrder = {
   packageId: string;
   orderId: string;
@@ -73,6 +76,8 @@ const ERR: Record<string, string> = {
   barkod: "Üründe barkod/SKU yok",
   görsel: "HTTPS görsel gerekli",
   ürün: "Ürün bulunamadı",
+  secim: "Bu ürün paylaşım listesinde değil",
+  alan: "Paylaşılan alan kapalı",
 };
 
 export default function Trendyol() {
@@ -135,9 +140,11 @@ export default function Trendyol() {
       .catch(() => {});
   }, [tab, cfg?.lastSync]);
 
-  async function save(extra: Record<string, unknown> = {}) {
-    setBusy("save");
-    setMsg("");
+  async function save(extra: Record<string, unknown> = {}, quiet = false) {
+    if (!quiet) {
+      setBusy("save");
+      setMsg("");
+    }
     const r = await fetch("/api/trendyol", {
       method: "PUT",
       credentials: "include",
@@ -152,18 +159,22 @@ export default function Trendyol() {
         categoryMap: extra.categoryMap ?? cfg?.categoryMap,
         defaultCategoryId: extra.defaultCategoryId ?? cfg?.defaultCategoryId,
         autoPush: extra.autoPush ?? cfg?.autoPush,
+        shareSlugs: extra.shareSlugs !== undefined ? extra.shareSlugs : cfg?.shareSlugs,
+        shareFields: extra.shareFields ?? cfg?.shareFields,
       }),
     });
     const d = await r.json();
-    setBusy("");
+    if (!quiet) setBusy("");
     if (!r.ok) {
       setMsg(ERR[d.error] || "Kayıt başarısız");
       return;
     }
     setCfg(d);
-    setApiKey("");
-    setApiSecret("");
-    setMsg("Kaydedildi.");
+    if (!quiet) {
+      setApiKey("");
+      setApiSecret("");
+      setMsg("Kaydedildi.");
+    }
   }
 
   async function test() {
@@ -408,13 +419,19 @@ export default function Trendyol() {
 
       {tab === "urun" && (
         <div className="ps-card">
-          <div className="ps-head-actions" style={{ marginBottom: 12 }}>
-            <button type="button" className="ps-btn ps-btn-dark" onClick={pushAll} disabled={!!busy}>
-              <Store size={15} /> Yayındaki ürünleri gönder
-            </button>
-            <span className="ps-sub">{mapped} ürün eşli</span>
-          </div>
-          <table className="ps-table">
+          <h2>Seçili ürün paylaşımı</h2>
+          <p className="ps-sub" style={{ marginBottom: 12 }}>
+            Satışa açılacak ürünleri işaretleyin. {mapped} ürün Trendyol’da eşli.
+          </p>
+          <SharePicker
+            products={prods}
+            shareSlugs={cfg?.shareSlugs ?? null}
+            shareFields={cfg?.shareFields || { product: true, price: true, stock: true }}
+            busy={!!busy}
+            onChange={(next) => save(next, true)}
+            onPush={pushAll}
+          />
+          <table className="ps-table" style={{ marginTop: 18 }}>
             <thead>
               <tr>
                 <th>Ürün</th>
@@ -439,7 +456,7 @@ export default function Trendyol() {
                       <td>{hit?.barcode || "—"}</td>
                       <td>
                         <button type="button" className="ps-btn" disabled={!!busy} onClick={() => pushOne(p.slug)}>
-                          {busy === p.slug ? "…" : hit ? "Stok/fiyat" : "Gönder"}
+                          {busy === p.slug ? "…" : hit ? "Güncelle" : "Gönder"}
                         </button>
                       </td>
                     </tr>

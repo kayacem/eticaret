@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { RefreshCw } from "lucide-react";
 import { tl, when } from "./format";
+import SharePicker, { type ShareFields, type ShareProd } from "./SharePicker";
 
 type Pub = {
   enabled: boolean;
@@ -15,9 +16,11 @@ type Pub = {
   lastError: string;
   products: Record<string, { sku?: string; qty?: number }>;
   orderCount: number;
+  shareSlugs: string[] | null;
+  shareFields: ShareFields;
 };
 
-type Prod = { slug: string; name: string; sku: string; barcode: string; status: string; stock: number };
+type Prod = ShareProd & { sku: string; barcode: string };
 type HbOrder = {
   orderNumber: string;
   orderId: string;
@@ -35,7 +38,7 @@ type HbOrder = {
 type Tab = "siparis" | "urun" | "baglanti";
 const TABS: { id: Tab; label: string }[] = [
   { id: "siparis", label: "Siparişler" },
-  { id: "urun", label: "Stok" },
+  { id: "urun", label: "Ürünler" },
   { id: "baglanti", label: "Ayarlar" },
 ];
 
@@ -44,6 +47,8 @@ const ERR: Record<string, string> = {
   kapalı: "Bağlantı kapalı veya bilgiler eksik",
   sku: "Üründe barkod/SKU yok",
   ürün: "Ürün bulunamadı",
+  secim: "Bu ürün paylaşım listesinde değil",
+  alan: "Paylaşılan alan kapalı",
 };
 
 export default function Hepsiburada() {
@@ -80,7 +85,21 @@ export default function Hepsiburada() {
       .catch(() => {});
     fetch("/api/catalog/admin", { credentials: "include" })
       .then((r) => r.json())
-      .then((d) => setProds((d.products || []).map((p: Prod) => ({ slug: p.slug, name: p.name, sku: p.sku, barcode: p.barcode, status: p.status, stock: p.stock }))))
+      .then((d) =>
+        setProds(
+          (d.products || []).map((p: Prod) => ({
+            slug: p.slug,
+            name: p.name,
+            sku: p.sku,
+            barcode: p.barcode,
+            status: p.status,
+            stock: p.stock,
+            images: p.images,
+            price: p.price,
+            salePrice: p.salePrice,
+          })),
+        ),
+      )
       .catch(() => {});
   }, []);
 
@@ -92,27 +111,37 @@ export default function Hepsiburada() {
       .catch(() => {});
   }, [tab]);
 
-  async function save() {
-    setBusy("save");
-    setMsg("");
+  async function save(extra: Record<string, unknown> = {}, quiet = false) {
+    if (!quiet) {
+      setBusy("save");
+      setMsg("");
+    }
     const r = await fetch("/api/hepsiburada", {
       method: "PUT",
       credentials: "include",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
-        enabled: cfg?.enabled,
-        live: cfg?.live,
-        autoPush: cfg?.autoPush,
+        enabled: extra.enabled ?? cfg?.enabled,
+        live: extra.live ?? cfg?.live,
+        autoPush: extra.autoPush ?? cfg?.autoPush,
         merchantId,
         username,
         password,
+        shareSlugs: extra.shareSlugs !== undefined ? extra.shareSlugs : cfg?.shareSlugs,
+        shareFields: extra.shareFields ?? cfg?.shareFields,
       }),
     });
     const d = await r.json();
-    setBusy("");
+    if (!quiet) setBusy("");
+    if (!r.ok) {
+      if (!quiet) setMsg(ERR[d.error] || "Kayıt başarısız");
+      return;
+    }
     applyCfg(d);
-    setPassword("");
-    setMsg("Kaydedildi");
+    if (!quiet) {
+      setPassword("");
+      setMsg("Kaydedildi");
+    }
   }
 
   async function test() {
@@ -235,12 +264,17 @@ export default function Hepsiburada() {
 
       {tab === "urun" && (
         <article className="ps-card">
-          <h2>Stok gönder</h2>
-          <p className="ps-sub">Barkod veya SKU, Hepsiburada MerchantSku ile eşleşir.</p>
-          <div className="ps-head-actions" style={{ marginBottom: 12 }}>
-            <button type="button" className="ps-btn ps-btn-dark" disabled={!!busy} onClick={() => push()}>Tümünü gönder</button>
-          </div>
-          <table className="ps-table">
+          <h2>Seçili ürün paylaşımı</h2>
+          <p className="ps-sub" style={{ marginBottom: 12 }}>Barkod veya SKU, Hepsiburada MerchantSku ile eşleşir.</p>
+          <SharePicker
+            products={prods}
+            shareSlugs={cfg?.shareSlugs ?? null}
+            shareFields={cfg?.shareFields || { product: true, price: true, stock: true }}
+            busy={!!busy}
+            onChange={(next) => save(next, true)}
+            onPush={() => push()}
+          />
+          <table className="ps-table" style={{ marginTop: 18 }}>
             <thead>
               <tr><th>Ürün</th><th>SKU</th><th>Stok</th><th /></tr>
             </thead>

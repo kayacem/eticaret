@@ -4,6 +4,7 @@ import path from "node:path";
 import { loadCatalog } from "./catalog.mjs";
 import { maybeNewCustomerFromOrder, onOrder } from "./notify.mjs";
 import { addOrder, getOrder, patchOrder } from "./ops.mjs";
+import { defaultShareFields, isSharedSlug, normalizeShareFields, normalizeShareSlugs, sharePublic, sharedProducts } from "./share-channel.mjs";
 import { applyOrderStatusStock, applyOrderStock, availableOf } from "./stock.mjs";
 
 const ORIGIN = process.env.SHOP_ORIGIN || "https://www.biointense.com.tr";
@@ -41,6 +42,8 @@ function emptyCfg() {
     categoryMap: {},
     defaultCategoryId: 0,
     autoPush: true,
+    shareSlugs: null,
+    shareFields: defaultShareFields(),
     webhookUser: "",
     webhookPass: "",
     webhookId: "",
@@ -98,6 +101,7 @@ export function publicTy(root) {
     webhook: !!c.webhookId,
     products: c.products || {},
     orderCount: Object.keys(c.packages || {}).length,
+    ...sharePublic(c),
   };
 }
 
@@ -217,6 +221,8 @@ export function saveTySettings(root, body) {
     categoryMap: body.categoryMap && typeof body.categoryMap === "object" ? body.categoryMap : prev.categoryMap,
     defaultCategoryId: Math.max(0, Math.round(Number(body.defaultCategoryId ?? prev.defaultCategoryId) || 0)),
     autoPush: body.autoPush != null ? !!body.autoPush : prev.autoPush !== false,
+    shareSlugs: body.shareSlugs !== undefined ? normalizeShareSlugs(body.shareSlugs) : prev.shareSlugs ?? null,
+    shareFields: body.shareFields ? normalizeShareFields(body.shareFields) : normalizeShareFields(prev.shareFields),
   };
   if (!next.webhookUser) {
     next.webhookUser = "tyhook";
@@ -280,10 +286,14 @@ function categoryFor(cfg, product) {
 export async function pushProduct(root, slug) {
   const cfg = loadTy(root);
   if (!ready(cfg)) return { ok: false, error: "kapalı" };
+  if (!isSharedSlug(cfg, slug)) return { ok: false, error: "secim" };
+  const fields = normalizeShareFields(cfg.shareFields);
   if (!cfg.brandId) return { ok: false, error: "marka" };
   const catalog = loadCatalog(root);
   const p = catalog.products.find((x) => x.slug === slug);
   if (!p) return { ok: false, error: "ürün" };
+  if (!fields.product && cfg.products?.[slug]?.barcode) return pushInventory(root, slug);
+  if (!fields.product) return { ok: false, error: "alan" };
   const barcode = cleanBarcode(p.barcode || p.sku || p.slug);
   if (!barcode) return { ok: false, error: "barkod" };
   const categoryId = categoryFor(cfg, p);
@@ -332,26 +342,47 @@ export async function pushProduct(root, slug) {
 export async function pushInventory(root, slug) {
   const cfg = loadTy(root);
   if (!ready(cfg)) return { ok: false, error: "kapalı" };
+  if (!isSharedSlug(cfg, slug)) return { ok: false, error: "secim" };
+  const fields = normalizeShareFields(cfg.shareFields);
+  if (!fields.price && !fields.stock) return { ok: false, error: "alan" };
   const catalog = loadCatalog(root);
   const p = catalog.products.find((x) => x.slug === slug);
   if (!p) return { ok: false, error: "ürün" };
-  const barcode = cleanBarcode(cfg.products?.[slug]?.barcode || p.barcode || p.sku || p.slug);
+  const prev = cfg.products?.[slug] || {};
+  const barcode = cleanBarcode(prev.barcode || p.barcode || p.sku || p.slug);
   if (!barcode) return { ok: false, error: "barkod" };
   const qty = Math.max(0, availableOf(root, p.slug).stock | 0);
   const sale = p.salePrice > 0 && p.salePrice < p.price ? p.salePrice : p.price;
   const list = Math.max(p.price || sale, sale);
+  const item = { barcode };
+  if (fields.stock) item.quantity = qty;
+  else if (prev.qty != null) item.quantity = prev.qty;
+  if (fields.price) {
+    item.salePrice = sale;
+    item.listPrice = list;
+  } else if (prev.salePrice != null) {
+    item.salePrice = prev.salePrice;
+    item.listPrice = prev.listPrice || prev.salePrice;
+  }
   const data = await tyFetch(cfg, "POST", `/integration/inventory/sellers/${cfg.sellerId}/products/price-and-inventory`, {
-    items: [{ barcode, quantity: qty, salePrice: sale, listPrice: list }],
+    items: [item],
   });
   cfg.products = cfg.products || {};
-  cfg.products[slug] = { ...(cfg.products[slug] || {}), barcode, stockAt: new Date().toISOString(), qty };
+  cfg.products[slug] = {
+    ...prev,
+    barcode,
+    stockAt: new Date().toISOString(),
+    ...(fields.stock ? { qty } : {}),
+    ...(fields.price ? { salePrice: sale, listPrice: list } : {}),
+  };
   saveTy(root, cfg);
-  return { ok: true, barcode, qty, batchRequestId: data?.batchRequestId || "" };
+  return { ok: true, barcode, qty: fields.stock ? qty : prev.qty, batchRequestId: data?.batchRequestId || "" };
 }
 
 export function tyAfterLocalChange(root, slug) {
   const cfg = loadTy(root);
-  if (!ready(cfg) || cfg.autoPush === false || !slug) return;
+  if (!ready(cfg) || cfg.autoPush === false || !slug || !isSharedSlug(cfg, slug)) return;
+  if (!normalizeShareFields(cfg.shareFields).stock && !normalizeShareFields(cfg.shareFields).price) return;
   pushInventory(root, slug).catch((e) => {
     const c = loadTy(root);
     c.lastError = e.message;
@@ -361,7 +392,8 @@ export function tyAfterLocalChange(root, slug) {
 
 export function tyAfterProductSave(root, product) {
   const cfg = loadTy(root);
-  if (!ready(cfg) || cfg.autoPush === false || !product?.slug) return;
+  if (!ready(cfg) || cfg.autoPush === false || !product?.slug || !isSharedSlug(cfg, product.slug)) return;
+  if (!normalizeShareFields(cfg.shareFields).product && !cfg.products?.[product.slug]?.barcode) return;
   pushProduct(root, product.slug).catch((e) => {
     const c = loadTy(root);
     c.lastError = e.message;
@@ -522,7 +554,7 @@ export async function pushAllProducts(root) {
   if (!ready(cfg)) return { ok: false, error: "kapalı" };
   const catalog = loadCatalog(root);
   const out = [];
-  for (const p of catalog.products.filter((x) => x.status === "published")) {
+  for (const p of sharedProducts(catalog, cfg)) {
     try {
       out.push({ slug: p.slug, ...(await pushProduct(root, p.slug)) });
     } catch (e) {

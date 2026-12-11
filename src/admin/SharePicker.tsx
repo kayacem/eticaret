@@ -1,0 +1,114 @@
+import { Check } from "lucide-react";
+
+export type ShareProd = {
+  slug: string;
+  name: string;
+  images?: string[];
+  price?: number;
+  salePrice?: number;
+  stock?: number;
+  status: string;
+};
+
+export type ShareFields = { product: boolean; price: boolean; stock: boolean };
+
+const FIELDS: { id: keyof ShareFields; label: string; hint: string }[] = [
+  { id: "product", label: "Ürün", hint: "Ad, görsel, açıklama" },
+  { id: "price", label: "Fiyat", hint: "Satış fiyatı güncellenir" },
+  { id: "stock", label: "Stok", hint: "Adet pazaryerine gider" },
+];
+
+export default function SharePicker({
+  products,
+  shareSlugs,
+  shareFields,
+  busy,
+  onChange,
+  onPush,
+}: {
+  products: ShareProd[];
+  shareSlugs: string[] | null;
+  shareFields: ShareFields;
+  busy?: boolean;
+  onChange: (next: { shareSlugs: string[] | null; shareFields: ShareFields }) => void;
+  onPush?: () => void;
+}) {
+  const list = products.filter((p) => p.status === "published");
+  const allSlugs = list.map((p) => p.slug);
+  const selected = shareSlugs == null ? new Set(allSlugs) : new Set(shareSlugs);
+  const n = list.filter((p) => selected.has(p.slug)).length;
+
+  function toggle(slug: string) {
+    const next = new Set(selected);
+    if (next.has(slug)) next.delete(slug);
+    else next.add(slug);
+    const arr = allSlugs.filter((s) => next.has(s));
+    onChange({ shareSlugs: arr.length === allSlugs.length ? null : arr, shareFields });
+  }
+
+  function setAll(on: boolean) {
+    onChange({ shareSlugs: on ? null : [], shareFields });
+  }
+
+  function setField(id: keyof ShareFields, on: boolean) {
+    onChange({ shareSlugs, shareFields: { ...shareFields, [id]: on } });
+  }
+
+  return (
+    <div className="ps-share">
+      <div>
+        <div className="ps-share-bar">
+          <p className="ps-sub" style={{ margin: 0 }}>
+            {n}/{list.length} ürün paylaşılıyor
+          </p>
+          <div className="ps-head-actions">
+            <button type="button" className="ps-btn" disabled={busy} onClick={() => setAll(true)}>
+              Tümü
+            </button>
+            <button type="button" className="ps-btn" disabled={busy} onClick={() => setAll(false)}>
+              Hiçbiri
+            </button>
+            {onPush && (
+              <button type="button" className="ps-btn ps-btn-dark" disabled={busy || n === 0} onClick={onPush}>
+                Seçilenleri gönder
+              </button>
+            )}
+          </div>
+        </div>
+        {!list.length && <p className="ps-empty">Yayında ürün yok</p>}
+        <div className="ps-share-grid">
+          {list.map((p) => {
+            const on = selected.has(p.slug);
+            const img = p.images?.[0] || "";
+            return (
+              <button
+                key={p.slug}
+                type="button"
+                className={"ps-share-item" + (on ? " is-on" : "")}
+                onClick={() => toggle(p.slug)}
+                disabled={busy}
+              >
+                <span className={"ps-share-tick" + (on ? " is-on" : "")}>{on ? <Check size={12} /> : null}</span>
+                {img ? <img src={img} alt="" /> : <span className="ps-share-ph" />}
+                <span className="ps-share-cap">{p.name}</span>
+              </button>
+            );
+          })}
+        </div>
+      </div>
+      <aside className="ps-share-side">
+        <h3>Paylaşılan alanlar</h3>
+        <p className="ps-sub">Sınırı siz seçin. Kapalı alan pazaryerine gitmez.</p>
+        {FIELDS.map((f) => (
+          <label key={f.id} className={"ps-share-field" + (shareFields[f.id] ? " is-on" : "")}>
+            <input type="checkbox" checked={shareFields[f.id]} disabled={busy} onChange={(e) => setField(f.id, e.target.checked)} />
+            <span>
+              <strong>{f.label}</strong>
+              <em>{f.hint}</em>
+            </span>
+          </label>
+        ))}
+      </aside>
+    </div>
+  );
+}
