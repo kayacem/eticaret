@@ -6,6 +6,7 @@ import { useCatalog } from "../catalog/CatalogProvider";
 import { KIND_LABEL, money, sellPrice } from "../catalog/types";
 import ProductQuestions from "../components/ProductQuestions";
 import ProductReviews from "../components/ProductReviews";
+import ProductShare from "../components/ProductShare";
 import Breadcrumb from "../components/Breadcrumb";
 import RelatedProducts from "../components/RelatedProducts";
 import Stars from "../components/Stars";
@@ -159,6 +160,7 @@ export default function Product() {
           </button>
           )}
         </div>
+        <ProductShare name={p.name} slug={p.slug} />
         {out && stockAlert && (
           <form
             className="mt-4 flex gap-2"
