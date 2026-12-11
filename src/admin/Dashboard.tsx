@@ -118,7 +118,8 @@ function DashboardNew({ title, onClassic }: { title: string; onClassic: () => vo
   const vs = d.vsYesterday || empty.vsYesterday!;
   const st = d.status || empty.status!;
   const peak = d.peak || empty.peak!;
-  const first = user?.name?.trim().split(/\s+/)[0] || "yönetici";
+  const rawName = user?.name?.trim() || "";
+  const first = !rawName || /^süper\b/i.test(rawName) ? "" : rawName.split(/\s+/)[0];
   const todayLabel = new Date().toLocaleDateString("tr-TR", { day: "2-digit", month: "short", year: "numeric" });
   const aov = t.aov || (t.orders ? Math.round(t.sales / t.orders) : 0);
   const catTotal = d.categories.reduce((s, c) => s + (c.count || 0), 0) || t.volume || 1;
@@ -140,7 +141,7 @@ function DashboardNew({ title, onClassic }: { title: string; onClassic: () => vo
       <div className="ps-dash-hello">
         <div>
           <p className="ps-dash-kicker">{title}</p>
-          <h1>{hello()}, {first}!</h1>
+          <h1>{first ? `${hello()}, ${first}!` : `${hello()}!`}</h1>
           <p className="ps-sub">Bugün mağazada neler olduğu.</p>
         </div>
         <div className="ps-dash-actions">
