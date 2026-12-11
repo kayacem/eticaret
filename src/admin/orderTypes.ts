@@ -18,7 +18,16 @@ export type ShopOrder = {
   payment: string;
   paid: boolean;
   receipt?: string;
-  einvoice?: { no?: string; url?: string; at?: string; status?: string };
+  einvoice?: {
+    no?: string;
+    url?: string;
+    at?: string;
+    status?: string;
+    provider?: string;
+    parasutId?: string;
+    eDoc?: string;
+    error?: string;
+  };
   cargo: {
     company: string;
     tracking: string;

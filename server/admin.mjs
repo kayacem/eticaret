@@ -260,6 +260,13 @@ import {
   saveEiSettings,
 } from "./einvoice.mjs";
 import {
+  disconnectParasut,
+  finishParasutOAuth,
+  refreshParasutDoc,
+  startParasutOAuth,
+  testParasut,
+} from "./parasut.mjs";
+import {
   actMember,
   activateMember,
   adminCredit,
@@ -733,6 +740,11 @@ const server = http.createServer(async (req, res) => {
         return redirect(res, "/hesap?aktivasyon=ok", { "Set-Cookie": out.cookie });
       }
       return redirect(res, `/hesap/aktivasyon?hata=${encodeURIComponent(out.error || "token")}`);
+    }
+    if (req.method === "GET" && url.pathname === "/api/einvoice/parasut/callback") {
+      const out = await finishParasutOAuth(ROOT, Object.fromEntries(url.searchParams));
+      if (out.ok) return redirect(res, "/ps-admin/e-fatura?parasut=ok");
+      return redirect(res, `/ps-admin/e-fatura?parasut=err&hata=${encodeURIComponent(out.error || "oauth")}`);
     }
     if (req.method === "POST" && url.pathname === "/api/member/resend") {
       const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
@@ -1937,9 +1949,26 @@ const server = http.createServer(async (req, res) => {
     }
     if (req.method === "PUT" && url.pathname === "/api/einvoice") {
       const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
-      const out = saveEiSettings(ROOT, body);
-      if (body.enabled != null) saveFeatures(ROOT, { features: { einvoice: !!body.enabled } });
-      return json(res, 200, out);
+      return json(res, 200, saveEiSettings(ROOT, body));
+    }
+    if (req.method === "POST" && url.pathname === "/api/einvoice/parasut/start") {
+      const out = await startParasutOAuth(ROOT);
+      return json(res, out.error ? 400 : 200, out);
+    }
+    if (req.method === "POST" && url.pathname === "/api/einvoice/parasut/disconnect") {
+      disconnectParasut(ROOT);
+      return json(res, 200, publicEi(ROOT));
+    }
+    if (req.method === "POST" && url.pathname === "/api/einvoice/parasut/test") {
+      const out = await testParasut(ROOT);
+      return json(res, out.error ? 400 : 200, { ...publicEi(ROOT), ...out });
+    }
+    const refreshInv = url.pathname.match(/^\/api\/einvoice\/([^/]+)\/refresh$/);
+    if (refreshInv && req.method === "POST") {
+      const o = getOrder(ROOT, decodeURIComponent(refreshInv[1]));
+      if (!o) return json(res, 400, { error: "yok" });
+      const out = await refreshParasutDoc(ROOT, o);
+      return json(res, out.error ? 400 : 200, out);
     }
     const oneInv = url.pathname.match(/^\/api\/einvoice\/([^/]+)$/);
     if (oneInv && req.method === "POST") {

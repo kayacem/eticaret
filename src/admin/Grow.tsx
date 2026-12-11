@@ -18,7 +18,7 @@ const FEATS: { id: string; label: string; hint: string }[] = [
   { id: "orderTrack", label: "Sipariş takip", hint: "Müşteri sipariş sorgusu" },
   { id: "bulkDiscount", label: "Katlı indirim", hint: "Çok al az öde kampanyaları" },
   { id: "hepsiburada", label: "Hepsiburada", hint: "Sipariş çek / stok gönder" },
-  { id: "einvoice", label: "E-fatura / e-arşiv", hint: "Siparişten belge kes" },
+  { id: "einvoice", label: "E-fatura / e-arşiv", hint: "Paraşüt veya siparişten belge kes" },
   { id: "members", label: "Üyelik", hint: "Kayıt, giriş, Google ve aktivasyon e-postası" },
 ];
 

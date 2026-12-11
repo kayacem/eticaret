@@ -1,7 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
-import { featureOn } from "./grow.mjs";
-import { getOrder, patchOrder } from "./ops.mjs";
+import { featureOn, saveFeatures } from "./grow.mjs";
+import { loadOps, getOrder, patchOrder } from "./ops.mjs";
 import { loadShop } from "./system.mjs";
 
 function cfgPath(root) {
@@ -15,6 +15,20 @@ function emptyCfg() {
     webhook: "",
     lastNo: 0,
     lastError: "",
+    provider: "local",
+    clientId: "",
+    clientSecret: "",
+    companyId: "",
+    companyName: "",
+    accessToken: "",
+    refreshToken: "",
+    accessExp: 0,
+    vatRate: 20,
+    vatInclusive: true,
+    formalize: true,
+    oauth: null,
+    contacts: {},
+    products: {},
   };
 }
 
@@ -35,25 +49,63 @@ export function loadEi(root) {
   }
 }
 
-function saveEi(root, cfg) {
+export function saveEi(root, cfg) {
   ensureEinvoice(root);
   fs.writeFileSync(cfgPath(root), JSON.stringify(cfg, null, 2) + "\n");
   return cfg;
 }
 
+function origin() {
+  return String(process.env.SHOP_ORIGIN || "").replace(/\/$/, "");
+}
+
+function recentInvoices(root) {
+  const orders = loadOps(root).orders || [];
+  return orders
+    .filter((o) => o.einvoice?.no || o.einvoice?.parasutId)
+    .slice(0, 20)
+    .map((o) => ({
+      id: o.id,
+      customer: o.customer?.name || o.invoice?.name || "",
+      total: o.total,
+      at: o.einvoice?.at || o.createdAt,
+      no: o.einvoice?.no || "",
+      status: o.einvoice?.status || "",
+      provider: o.einvoice?.provider || "",
+      url: o.einvoice?.url || "",
+      eDoc: o.einvoice?.eDoc || "",
+    }));
+}
+
 export function publicEi(root) {
   const c = loadEi(root);
+  const on = !!(c.enabled && featureOn(root, "einvoice"));
+  let provider = c.provider || "local";
+  if (!["local", "parasut", "webhook"].includes(provider)) provider = c.webhook ? "webhook" : "local";
   return {
-    enabled: !!(c.enabled && featureOn(root, "einvoice")),
+    enabled: on,
     prefix: c.prefix || "EA",
     webhook: c.webhook || "",
     lastNo: c.lastNo || 0,
     lastError: c.lastError || "",
+    provider,
+    clientId: c.clientId || "",
+    hasSecret: !!c.clientSecret,
+    companyId: c.companyId || "",
+    companyName: c.companyName || "",
+    connected: !!(c.refreshToken && c.companyId && c.clientId),
+    vatRate: Number(c.vatRate) || 20,
+    vatInclusive: c.vatInclusive !== false,
+    formalize: c.formalize !== false,
+    redirectUri: `${origin()}/api/einvoice/parasut/callback`,
+    recent: recentInvoices(root),
   };
 }
 
 export function saveEiSettings(root, body) {
   const prev = loadEi(root);
+  const provider = ["local", "parasut", "webhook"].includes(body.provider) ? body.provider : prev.provider || "local";
+  const secret = String(body.clientSecret || "").trim();
   const next = {
     ...prev,
     enabled: body.enabled != null ? !!body.enabled : prev.enabled,
@@ -62,8 +114,16 @@ export function saveEiSettings(root, body) {
       .replace(/[^A-Z0-9]/g, "")
       .slice(0, 8) || "EA",
     webhook: String(body.webhook ?? prev.webhook).trim().slice(0, 240),
+    provider,
+    clientId: String(body.clientId ?? prev.clientId).trim().slice(0, 120),
+    clientSecret: secret || prev.clientSecret,
+    companyId: String(body.companyId ?? prev.companyId).replace(/\D/g, "").slice(0, 16) || prev.companyId,
+    vatRate: Math.min(20, Math.max(0, Number(body.vatRate ?? prev.vatRate) || 0)),
+    vatInclusive: body.vatInclusive != null ? !!body.vatInclusive : prev.vatInclusive !== false,
+    formalize: body.formalize != null ? !!body.formalize : prev.formalize !== false,
   };
   saveEi(root, next);
+  if (body.enabled != null) saveFeatures(root, { features: { einvoice: !!body.enabled } });
   return publicEi(root);
 }
 
@@ -124,17 +184,11 @@ th,td{border-bottom:1px solid #ddd;padding:8px 4px;text-align:left;font-size:14p
   <tbody>${lines}</tbody>
 </table>
 <p style="margin-top:16px"><b>Toplam ${esc(money(order.total))}</b> · ${esc(order.payment || "")} · ${order.paid ? "Ödendi" : "Ödenmedi"}</p>
-<p class="muted">Bu belge mağaza e-arşiv çıktısıdır. GİB gönderimi için entegratör webhook’u kullanılır.</p>
+<p class="muted">Yerel e-arşiv çıktısı. GİB gönderimi Paraşüt veya entegratör üzerinden yapılır.</p>
 </body></html>`;
 }
 
-export async function issueInvoice(root, orderId) {
-  if (!featureOn(root, "einvoice")) return { error: "kapalı" };
-  const cfg = loadEi(root);
-  if (!cfg.enabled) return { error: "kapalı" };
-  const order = getOrder(root, String(orderId || "").slice(0, 24));
-  if (!order) return { error: "yok" };
-  if (order.einvoice?.url) return { ok: true, einvoice: order.einvoice, exists: true };
+function writeLocal(root, order, cfg) {
   const y = new Date().getFullYear();
   cfg.lastNo = Math.max(0, Number(cfg.lastNo) || 0) + 1;
   const no = `${cfg.prefix || "EA"}${y}${String(cfg.lastNo).padStart(6, "0")}`;
@@ -144,8 +198,46 @@ export async function issueInvoice(root, orderId) {
   fs.mkdirSync(dir, { recursive: true });
   const name = `efatura-${order.id}.html`;
   fs.writeFileSync(path.join(dir, name), html);
-  const einvoice = { no, url: `/uploads/${name}`, at: new Date().toISOString(), status: "local" };
-  if (cfg.webhook) {
+  return { no, url: `/uploads/${name}` };
+}
+
+export async function issueInvoice(root, orderId) {
+  if (!featureOn(root, "einvoice")) return { error: "kapalı" };
+  const cfg = loadEi(root);
+  if (!cfg.enabled) return { error: "kapalı" };
+  const order = getOrder(root, String(orderId || "").slice(0, 24));
+  if (!order) return { error: "yok" };
+  const provider = cfg.provider || (cfg.webhook ? "webhook" : "local");
+
+  if (provider === "parasut") {
+    const { sendParasutInvoice } = await import("./parasut.mjs");
+    let local = order.einvoice?.url ? { no: order.einvoice.no, url: order.einvoice.url } : null;
+    if (!local) {
+      local = writeLocal(root, order, cfg);
+      saveEi(root, cfg);
+      patchOrder(root, order.id, { einvoice: { ...(order.einvoice || {}), ...local, provider: "parasut", status: "local" } });
+    }
+    const fresh = getOrder(root, order.id);
+    const out = await sendParasutInvoice(root, fresh);
+    if (out.error) {
+      saveEi(root, { ...loadEi(root), lastError: out.error });
+      return { error: out.error, einvoice: out.einvoice || fresh.einvoice };
+    }
+    saveEi(root, { ...loadEi(root), lastError: "" });
+    const ei = out.einvoice || {};
+    if (!ei.url && local.url) {
+      const merged = patchOrder(root, order.id, { einvoice: { ...ei, url: local.url } });
+      return { ok: true, exists: !!out.exists, einvoice: merged?.einvoice || { ...ei, url: local.url } };
+    }
+    return { ok: true, exists: !!out.exists, einvoice: ei };
+  }
+
+  if (order.einvoice?.url && provider !== "parasut") {
+    return { ok: true, einvoice: order.einvoice, exists: true };
+  }
+  const local = writeLocal(root, order, cfg);
+  const einvoice = { no: local.no, url: local.url, at: new Date().toISOString(), status: "local", provider };
+  if (provider === "webhook" && cfg.webhook) {
     try {
       const ac = new AbortController();
       const t = setTimeout(() => ac.abort(), 15000);
@@ -153,7 +245,7 @@ export async function issueInvoice(root, orderId) {
         method: "POST",
         signal: ac.signal,
         headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({ type: "earchive", no, order, htmlUrl: einvoice.url }),
+        body: JSON.stringify({ type: "earchive", no: local.no, order, htmlUrl: local.url }),
       });
       clearTimeout(t);
       einvoice.status = res.ok ? "sent" : "webhook-error";

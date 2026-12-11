@@ -19,7 +19,7 @@ export function histLabel(h: { action: string; from?: string; to?: string }) {
   if (h.action === "cargo") return `Kargo: ${h.to || "—"}`;
   if (h.action === "note") return `Not: ${h.to || ""}`;
   if (h.action === "invoice") return "Fatura güncellendi";
-  if (h.action === "einvoice") return `E-arşiv: ${h.to || ""}`;
+  if (h.action === "einvoice") return `Fatura: ${h.to || ""}`;
   return h.action;
 }
 

@@ -5,6 +5,16 @@ import { useShop } from "../shop/ShopProvider";
 import { CARGO_FIRMS, day, histLabel, STATUS, STATUS_FLOW, tl } from "./format";
 import type { ShopOrder } from "./orderTypes";
 
+const EI_ERR: Record<string, string> = {
+  kapalı: "E-fatura kapalı — E-fatura sayfasından aç",
+  bağla: "Önce Paraşüt hesabını bağla",
+  oauth: "Paraşüt oturumu düştü, yeniden bağla",
+  yok: "Sipariş yok",
+  kalem: "Faturaya çevrilecek kalem yok",
+  api: "Paraşüt Client ID / Secret eksik",
+  gib: "GİB kontrolü şu an yapılamıyor",
+};
+
 export default function OrderDetail() {
   const { shop } = useShop();
   const { id } = useParams();
@@ -14,6 +24,7 @@ export default function OrderDetail() {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
   const [shot, setShot] = useState("");
+  const [ei, setEi] = useState<{ provider?: string; connected?: boolean; enabled?: boolean }>({});
 
   function load() {
     fetch(`/api/orders/${id}`, { credentials: "include" })
@@ -23,6 +34,12 @@ export default function OrderDetail() {
   }
 
   useEffect(load, [id]);
+  useEffect(() => {
+    fetch("/api/einvoice", { credentials: "include" })
+      .then((r) => r.json())
+      .then((d) => setEi({ provider: d.provider, connected: d.connected, enabled: d.enabled }))
+      .catch(() => {});
+  }, []);
 
   async function patch(body: Record<string, unknown>) {
     if (!id) return;
@@ -349,13 +366,23 @@ export default function OrderDetail() {
               {shop.invoice.phone && <p className="ps-sub">{shop.invoice.phone}</p>}
             </div>
           )}
-          {o.einvoice?.url && (
+          {o.einvoice?.no && (
             <p style={{ marginTop: 10 }}>
-              <a className="ps-more" href={o.einvoice.url} target="_blank" rel="noreferrer">
-                E-arşiv {o.einvoice.no || ""}
-              </a>
+              {o.einvoice.url ? (
+                <a className="ps-more" href={o.einvoice.url} target="_blank" rel="noreferrer">
+                  {o.einvoice.eDoc === "einvoice" ? "e-Fatura" : "e-Arşiv"} {o.einvoice.no}
+                </a>
+              ) : (
+                <span className="ps-sub">{o.einvoice.eDoc === "einvoice" ? "e-Fatura" : "Fatura"} {o.einvoice.no}</span>
+              )}
+              {o.einvoice.status && (
+                <span className={o.einvoice.status === "sent" ? "ps-pill ps-pill-ok" : o.einvoice.status === "error" ? "ps-pill ps-pill-off" : "ps-pill ps-pill-wait"} style={{ marginLeft: 8 }}>
+                  {o.einvoice.status === "sent" ? (o.einvoice.provider === "parasut" ? "Paraşüt" : "Kesildi") : o.einvoice.status === "pending" ? "Gönderiliyor" : o.einvoice.status === "error" ? "Hata" : o.einvoice.status}
+                </span>
+              )}
             </p>
           )}
+          {o.einvoice?.error && <p className="ps-sub is-warn">{o.einvoice.error}</p>}
           <div className="ps-quick" style={{ marginTop: 12 }}>
             <button type="button" className="ps-btn" onClick={() => window.print()}>Yazdır</button>
             <button
@@ -365,20 +392,34 @@ export default function OrderDetail() {
               onClick={async () => {
                 setBusy(true);
                 setMsg("");
-                const r = await fetch(`/api/einvoice/${encodeURIComponent(o.id)}`, { method: "POST", credentials: "include" });
+                const already = ei.provider === "parasut" ? o.einvoice?.parasutId : o.einvoice?.url;
+                const path = already && o.einvoice?.status === "pending"
+                  ? `/api/einvoice/${encodeURIComponent(o.id)}/refresh`
+                  : `/api/einvoice/${encodeURIComponent(o.id)}`;
+                const r = await fetch(path, { method: "POST", credentials: "include" });
                 const d = await r.json();
                 setBusy(false);
                 if (!r.ok) {
-                  setMsg(d.error === "kapalı" ? "E-fatura kapalı" : "E-arşiv kesilemedi");
+                  setMsg(EI_ERR[d.error] || d.error || "Fatura gönderilemedi");
+                  load();
                   return;
                 }
-                setMsg(d.exists ? "Belge zaten var" : "E-arşiv kesildi");
+                setMsg(d.exists ? "Fatura zaten var" : ei.provider === "parasut" ? "Paraşüt’e gönderildi" : "E-arşiv kesildi");
                 load();
                 if (d.einvoice?.url) window.open(d.einvoice.url, "_blank");
               }}
             >
-              E-arşiv kes
+              {ei.provider === "parasut"
+                ? o.einvoice?.parasutId
+                  ? o.einvoice.status === "pending"
+                    ? "Durumu yenile"
+                    : "Paraşüt faturası"
+                  : "Paraşüt’e fatura gönder"
+                : "E-arşiv kes"}
             </button>
+            {ei.provider === "parasut" && !ei.connected && (
+              <Link to="/ps-admin/e-fatura" className="ps-btn">Paraşüt’ü bağla</Link>
+            )}
           </div>
         </article>
       </div>

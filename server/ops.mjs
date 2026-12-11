@@ -153,13 +153,22 @@ export function patchOrder(root, id, patch, by = "Yönetici") {
     hist.push({ at, action: "invoice", by });
   }
   if (patch.einvoice && typeof patch.einvoice === "object") {
+    const ev = { ...(prev.einvoice || {}), ...patch.einvoice };
     next.einvoice = {
-      no: String(patch.einvoice.no || prev.einvoice?.no || "").slice(0, 32),
-      url: String(patch.einvoice.url || prev.einvoice?.url || "").slice(0, 240),
-      at: String(patch.einvoice.at || at),
-      status: String(patch.einvoice.status || prev.einvoice?.status || "").slice(0, 32),
+      no: String(ev.no || "").slice(0, 48),
+      url: String(ev.url || "").slice(0, 500),
+      at: String(ev.at || at),
+      status: String(ev.status || "").slice(0, 32),
+      provider: String(ev.provider || "").slice(0, 24),
+      parasutId: String(ev.parasutId || "").slice(0, 32),
+      contactId: String(ev.contactId || "").slice(0, 32),
+      eDoc: String(ev.eDoc || "").slice(0, 16),
+      eDocId: String(ev.eDocId || "").slice(0, 32),
+      jobId: String(ev.jobId || "").slice(0, 32),
+      refKey: String(ev.refKey || "").slice(0, 48),
+      error: String(ev.error || "").slice(0, 240),
     };
-    hist.push({ at, action: "einvoice", to: next.einvoice.no, by });
+    hist.push({ at, action: "einvoice", to: next.einvoice.no || next.einvoice.status, by });
   }
   next.history = [...prev.history, ...hist];
   ops.orders[i] = next;

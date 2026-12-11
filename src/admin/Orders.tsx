@@ -262,6 +262,7 @@ export default function Orders() {
                       <td className="ps-mono">
                         #{o.id}
                         {o.invoice?.type === "kurumsal" ? <div className="ps-sub">Kurumsal</div> : null}
+                        {o.einvoice?.parasutId ? <div className="ps-sub">Paraşüt</div> : o.einvoice?.no ? <div className="ps-sub">e-Fatura</div> : null}
                       </td>
                       <td>{day(o.createdAt)}</td>
                       <td>{itemCount(o)}</td>
@@ -323,6 +324,7 @@ export default function Orders() {
                         <span className={o.paid ? "ps-pill ps-pill-ok" : "ps-pill ps-pill-wait"}>
                           {o.paid ? "Ödendi" : "Ödeme bekliyor"}
                         </span>
+                        {o.einvoice?.parasutId ? <span className="ps-pill ps-pill-ok">Paraşüt</span> : o.einvoice?.no ? <span className="ps-pill ps-pill-prog">e-Fatura</span> : null}
                       </div>
                       <div className="ps-ocard-meta">
                         <span>{when(o.createdAt)}</span>
