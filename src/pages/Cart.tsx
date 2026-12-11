@@ -91,6 +91,7 @@ export default function Cart() {
   const [company, setCompany] = useState("");
   const [taxOffice, setTaxOffice] = useState("");
   const [taxNo, setTaxNo] = useState("");
+  const [addrId, setAddrId] = useState("");
 
   useEffect(() => {
     fetch("/api/payments/methods")
@@ -104,6 +105,14 @@ export default function Cart() {
     if (!name) setName(member.name || "");
     if (!email) setEmail(member.email || "");
     if (!phone) setPhone(member.phone || "");
+    const saved = member.addresses || [];
+    if (!address && saved.length) {
+      const def = saved.find((a) => a.isDefault) || saved[0];
+      setAddrId(def.id);
+      setAddress(def.line);
+      setCity(def.city || "");
+      if (def.phone && !phone) setPhone(def.phone);
+    }
   }, [member]);
 
   const openPays = useMemo(() => {
@@ -640,8 +649,52 @@ export default function Cart() {
         <div className="mt-5 grid gap-3 sm:grid-cols-2">
           <input value={name} onChange={(e) => setName(e.target.value)} placeholder="Ad soyad" className="border border-sand rounded-full px-4 py-2.5 bg-paper outline-none text-sm" required />
           <input value={phone} onChange={(e) => { setPhone(e.target.value); setOtpSent(false); setOtpOk(false); }} placeholder="Telefon" className="border border-sand rounded-full px-4 py-2.5 bg-paper outline-none text-sm" required />
-          <input value={city} onChange={(e) => setCity(e.target.value)} placeholder="İl" className="border border-sand rounded-full px-4 py-2.5 bg-paper outline-none text-sm" />
-          <input value={address} onChange={(e) => setAddress(e.target.value)} placeholder="Adres" className="border border-sand rounded-full px-4 py-2.5 bg-paper outline-none text-sm sm:col-span-2" />
+          {member && (member.addresses || []).length > 0 && (
+            <div className="sm:col-span-2 grid gap-2">
+              <p className="text-sm text-mute">Kayıtlı adres</p>
+              <div className="grid gap-2 sm:grid-cols-2">
+                {(member.addresses || []).map((a) => (
+                  <button
+                    key={a.id}
+                    type="button"
+                    className={
+                      "text-left rounded-2xl border px-4 py-3 " +
+                      (addrId === a.id ? "border-forest bg-foam" : "border-sand")
+                    }
+                    onClick={() => {
+                      setAddrId(a.id);
+                      setAddress(a.line);
+                      setCity(a.city || "");
+                      if (a.phone) setPhone(a.phone);
+                    }}
+                  >
+                    <span className="block text-sm font-medium text-forest">{a.title}</span>
+                    <span className="block text-xs text-mute mt-1">
+                      {a.line}
+                      {a.city ? ` · ${a.city}` : ""}
+                    </span>
+                  </button>
+                ))}
+                <button
+                  type="button"
+                  className={"text-left rounded-2xl border px-4 py-3 " + (addrId === "yeni" ? "border-forest bg-foam" : "border-sand")}
+                  onClick={() => {
+                    setAddrId("yeni");
+                    setAddress("");
+                    setCity("");
+                  }}
+                >
+                  <span className="block text-sm font-medium text-forest">Yeni adres</span>
+                  <span className="block text-xs text-mute mt-1">Bu sipariş için farklı yazın</span>
+                </button>
+              </div>
+              <Link to="/hesap#adreslerim" className="text-xs underline text-mute">
+                Adreslerimi yönet
+              </Link>
+            </div>
+          )}
+          <input value={city} onChange={(e) => { setCity(e.target.value); setAddrId("yeni"); }} placeholder="İl" className="border border-sand rounded-full px-4 py-2.5 bg-paper outline-none text-sm" />
+          <input value={address} onChange={(e) => { setAddress(e.target.value); setAddrId((id) => (id && id !== "yeni" ? id : "yeni")); }} placeholder="Adres" className="border border-sand rounded-full px-4 py-2.5 bg-paper outline-none text-sm sm:col-span-2" />
           <input value={email} onChange={(e) => setEmail(e.target.value)} placeholder="E-posta" type="email" className="border border-sand rounded-full px-4 py-2.5 bg-paper outline-none text-sm sm:col-span-2" />
         </div>
       )}

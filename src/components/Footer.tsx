@@ -3,11 +3,13 @@ import { Link } from "react-router-dom";
 import { useCms } from "../cms/CmsProvider";
 import { t } from "../shop/i18n";
 import { useGrow } from "../grow/GrowProvider";
+import { useMember } from "../member/MemberProvider";
 import { useShop } from "../shop/ShopProvider";
 
 export default function Footer() {
   const { brand, shop } = useShop();
   const { newsletter, favorites, orderTrack, members } = useGrow();
+  const { member } = useMember();
   const { footer: f } = useCms();
   const [email, setEmail] = useState("");
   const [news, setNews] = useState("");
@@ -74,7 +76,7 @@ export default function Footer() {
       <div className="bg-forest text-foam/70 text-[11px] tracking-wide py-4 px-6 flex flex-wrap justify-between gap-3">
         <span>© {new Date().getFullYear()} {brand.name}. {t(shop.locale, "rights")}</span>
         <span className="flex flex-wrap gap-4">
-          {members && <Link to="/giris">Üyelik</Link>}
+          {members && <Link to={member ? "/hesap" : "/giris"}>Üyelik</Link>}
           {orderTrack && <Link to="/siparis-takip">Sipariş takip</Link>}
           <Link to="/iade">İade talebi</Link>
           {favorites && <Link to="/favoriler">Favoriler</Link>}

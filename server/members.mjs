@@ -156,6 +156,52 @@ export function adminGoogle(root) {
   return { clientId: g.clientId, clientSecret: g.clientSecret ? MASK : "", secretSet: !!g.clientSecret };
 }
 
+function addrId() {
+  return `adr-${Date.now().toString(36)}${randomBytes(2).toString("hex")}`;
+}
+
+export function normalizeMemberAddr(a, i = 0) {
+  return {
+    id: str(a?.id, 40) || addrId(),
+    title: str(a?.title || a?.label, 40) || (i === 0 ? "Ev" : "Adres"),
+    line: str(a?.line, 160),
+    city: str(a?.city, 80),
+    zip: str(a?.zip, 12),
+    phone: str(a?.phone, 20),
+    isDefault: !!a?.isDefault,
+  };
+}
+
+export function memberAddresses(m) {
+  const list = Array.isArray(m?.addresses)
+    ? m.addresses.map(normalizeMemberAddr).filter((a) => a.line || a.city)
+    : [];
+  if (!list.length) return [];
+  const clipped = list.slice(0, 12);
+  if (!clipped.some((a) => a.isDefault)) clipped[0].isDefault = true;
+  let seen = false;
+  return clipped.map((a) => {
+    if (!a.isDefault) return a;
+    if (seen) return { ...a, isDefault: false };
+    seen = true;
+    return a;
+  });
+}
+
+function walletPublic(m) {
+  const log = Array.isArray(m?.creditLog) ? m.creditLog : [];
+  return {
+    credit: creditOf(m),
+    log: log.slice(0, 20).map((x) => ({
+      at: str(x?.at, 40),
+      delta: money(x?.delta),
+      balance: money(x?.balance),
+      note: str(x?.note, 160),
+      orderId: str(x?.orderId, 24),
+    })),
+  };
+}
+
 export function publicOf(m) {
   if (!m) return null;
   return {
@@ -167,10 +213,13 @@ export function publicOf(m) {
     lastName: m.lastName || "",
     activated: !!m.activated,
     google: !!m.googleId,
+    hasPassword: !!m.hash,
     provider: m.googleId ? (m.hash ? "both" : "google") : "email",
     createdAt: m.createdAt || "",
     lastLoginAt: m.lastLoginAt || "",
     credit: creditOf(m),
+    addresses: memberAddresses(m),
+    wallet: walletPublic(m),
   };
 }
 
@@ -276,15 +325,24 @@ function sessionJson(root, member, extra = {}) {
   return { body: { ok: true, member: publicOf(member), ...extra }, cookie: memberCookie(t) };
 }
 
-function touchCrm(root, member, isNew) {
+function touchCrm(root, member, isNew, oldEmail) {
   const body = {
     name: member.name,
     firstName: member.firstName,
     lastName: member.lastName,
     email: member.email,
     phone: member.phone,
+    addresses: memberAddresses(member).map((a) => ({
+      id: a.id,
+      label: a.title,
+      line: a.line,
+      city: a.city,
+      zip: a.zip,
+    })),
   };
-  upsertCustomer(root, body);
+  const oldId =
+    oldEmail && oldEmail !== member.email && !member.phone ? customerId({ email: oldEmail }) : undefined;
+  upsertCustomer(root, body, oldId);
   if (isNew) onNewCustomer(root, { ...body, id: customerId(body) });
 }
 
@@ -371,6 +429,7 @@ export async function registerMember(root, body, req) {
     resetExp: 0,
     credit: 0,
     creditLog: [],
+    addresses: [],
     createdAt: new Date().toISOString(),
     lastLoginAt: "",
   };
@@ -472,6 +531,7 @@ export function patchMe(root, member, body) {
   const store = loadMembers(root);
   const m = findById(store, member.id);
   if (!m) return { error: "yok" };
+  const prevEmail = m.email;
   if (body?.name != null || body?.firstName != null || body?.lastName != null) {
     const name = str(body.name || `${body.firstName || m.firstName} ${body.lastName || m.lastName}`, 80);
     const parts = splitName(name);
@@ -480,13 +540,27 @@ export function patchMe(root, member, body) {
     m.lastName = str(body.lastName, 40) || parts.lastName;
   }
   if (body?.phone != null) m.phone = phoneOk(body.phone);
+  if (body?.email != null) {
+    const next = emailOk(body.email);
+    if (!next) return { error: "email" };
+    if (next !== m.email) {
+      if (!m.hash) return { error: "sifre-yok" };
+      if (!body.current || !checkPass(String(body.current), m.hash)) return { error: "mevcut" };
+      const taken = findByEmail(store, next);
+      if (taken && taken.id !== m.id) return { error: "var" };
+      m.email = next;
+    }
+  }
   if (body?.password) {
     if (String(body.password).length < 8) return { error: "sifre" };
-    if (m.hash && body.current && !checkPass(String(body.current), m.hash)) return { error: "mevcut" };
+    if (m.hash && (!body.current || !checkPass(String(body.current), m.hash))) return { error: "mevcut" };
     m.hash = hashPass(String(body.password));
   }
+  if (Array.isArray(body?.addresses)) {
+    m.addresses = memberAddresses({ addresses: body.addresses });
+  }
   persistMember(root, store, m);
-  touchCrm(root, m, false);
+  touchCrm(root, m, false, prevEmail);
   return { ok: true, member: publicOf(m) };
 }
 
@@ -679,6 +753,7 @@ function upsertGoogleMember(root, info) {
       lastLoginAt: new Date().toISOString(),
       credit: 0,
       creditLog: [],
+      addresses: [],
     };
   } else {
     m.googleId = m.googleId || info.sub;

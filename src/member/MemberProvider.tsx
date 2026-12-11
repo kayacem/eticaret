@@ -1,5 +1,17 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from "react";
 
+export type MemberAddr = {
+  id: string;
+  title: string;
+  line: string;
+  city: string;
+  zip: string;
+  phone: string;
+  isDefault?: boolean;
+};
+
+export type WalletRow = { at: string; delta: number; balance: number; note: string; orderId: string };
+
 export type ShopMember = {
   id: string;
   email: string;
@@ -9,7 +21,10 @@ export type ShopMember = {
   lastName: string;
   activated: boolean;
   google: boolean;
+  hasPassword?: boolean;
   credit: number;
+  addresses?: MemberAddr[];
+  wallet?: { credit: number; log: WalletRow[] };
 };
 
 type Cfg = { members: boolean; google: boolean; clientId: string; googleRedirect: boolean };
