@@ -90,17 +90,20 @@ export default function OrderDetail() {
               <tr><th>Ürün</th><th>Adet</th><th>Fiyat</th><th>Toplam</th></tr>
             </thead>
             <tbody>
-              {(o.items || []).map((it) => (
-                <tr key={it.slug}>
+              {(o.items || []).map((it, i) => (
+                <tr key={`${it.slug}-${it.gift ? "g" : "p"}-${i}`}>
                   <td>
                     <div className="ps-prod">
                       {it.image && <img src={it.image} alt="" />}
-                      <span>{it.name}</span>
+                      <span>
+                        {it.name}
+                        {it.gift || it.price === 0 ? <em className="ps-sub"> · Hediye</em> : null}
+                      </span>
                     </div>
                   </td>
                   <td>{it.qty}</td>
-                  <td>{tl(it.price)}</td>
-                  <td>{tl(it.qty * it.price)}</td>
+                  <td>{it.gift || it.price === 0 ? "Ücretsiz" : tl(it.price)}</td>
+                  <td>{it.gift || it.price === 0 ? "—" : tl(it.qty * it.price)}</td>
                 </tr>
               ))}
             </tbody>

@@ -5,6 +5,7 @@ export type OrderItem = {
   price: number;
   image: string;
   kind?: string;
+  gift?: boolean;
 };
 
 export type ShopOrder = {

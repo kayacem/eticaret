@@ -6,6 +6,7 @@ export const CAMP_TYPES: { id: string; label: string }[] = [
   { id: "free_ship", label: "Ücretsiz kargo" },
   { id: "first", label: "İlk alışveriş" },
   { id: "bulk", label: "Çok al az öde" },
+  { id: "gift", label: "Hediye ürün" },
 ];
 
 export type Campaign = {

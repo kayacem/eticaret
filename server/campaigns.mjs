@@ -3,9 +3,10 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { loadCatalog } from "./catalog.mjs";
 import { featureOn } from "./grow.mjs";
+import { availableOf } from "./stock.mjs";
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
-export const TYPES = ["percent", "fixed", "product", "category", "free_ship", "first", "bulk"];
+export const TYPES = ["percent", "fixed", "product", "category", "free_ship", "first", "bulk", "gift"];
 
 export function campaignsPath(root) {
   return path.join(root, "data", "campaigns.json");
@@ -97,7 +98,9 @@ export function normalizeCampaign(c) {
     valueKind: type === "free_ship" ? "percent" : valueKind,
     value: Math.max(0, num(c?.value)),
     minCart: Math.max(0, num(c?.minCart)),
-    productSlugs: Array.isArray(c?.productSlugs) ? c.productSlugs.map((s) => str(s, 64)).filter(Boolean).slice(0, 40) : [],
+    productSlugs: Array.isArray(c?.productSlugs)
+      ? c.productSlugs.map((s) => str(s, 64)).filter(Boolean).slice(0, type === "gift" ? 1 : 40)
+      : [],
     categoryIds: Array.isArray(c?.categoryIds) ? c.categoryIds.map((s) => str(s, 64)).filter(Boolean).slice(0, 20) : [],
     start: str(c?.start, 16),
     end: str(c?.end, 16),
@@ -106,7 +109,7 @@ export function normalizeCampaign(c) {
     sales: Math.max(0, num(c?.sales)),
     active: c?.active !== false,
     firstOrder: type === "first" ? true : !!c?.firstOrder,
-    autoApply: type === "bulk" ? c?.autoApply !== false : !!c?.autoApply,
+    autoApply: type === "gift" ? true : type === "bulk" ? c?.autoApply !== false : !!c?.autoApply,
     tiers: type === "bulk" ? (normalizeTiers(c?.tiers).length ? normalizeTiers(c?.tiers) : emptyCampaign().tiers) : [],
   };
 }
@@ -184,6 +187,22 @@ function applyCampaign(c, items, body, root) {
     return { ok: false, error: "min", minCart: c.minCart, subtotal };
   }
 
+  if (c.type === "gift") {
+    const gift = giftFromCampaign(root, c, items);
+    if (!gift.ok) return gift;
+    return {
+      ok: true,
+      code: c.code,
+      type: "gift",
+      discount: 0,
+      freeShip: false,
+      auto: true,
+      gift: gift.gift,
+      label: describeCampaign(c),
+      total: subtotal,
+    };
+  }
+
   let eligibleItems = items;
   if ((c.type === "product" || c.type === "bulk") && c.productSlugs.length) {
     eligibleItems = items.filter((i) => c.productSlugs.includes(i.slug));
@@ -256,8 +275,91 @@ export function redeemCoupon(root, code, amount) {
   return store.campaigns[i];
 }
 
+function catalogProduct(root, slug) {
+  return loadCatalog(root).products.find((p) => p.slug === slug && p.status === "published") || null;
+}
+
+function giftLine(p) {
+  return {
+    slug: p.slug,
+    name: p.name,
+    image: (p.images && p.images[0]) || "",
+    kind: p.kind || "",
+    price: 0,
+  };
+}
+
+function paidSubtotal(items, giftSlugs) {
+  return (items || []).reduce((s, i) => {
+    if (giftSlugs.has(i.slug) && (i.gift || Number(i.price) === 0)) return s;
+    return s + Math.max(0, Number(i.price) || 0) * Math.max(0, Number(i.qty) || 0);
+  }, 0);
+}
+
+function stockAllowsGift(root, slug, alreadyQty) {
+  const avail = availableOf(root, slug);
+  if (avail.mode === "out") return false;
+  if (avail.mode === "preorder") return true;
+  return avail.stock >= alreadyQty + 1;
+}
+
+function giftFromCampaign(root, c, items) {
+  const slug = (c.productSlugs || [])[0];
+  if (!slug) return { ok: false, error: "ürün" };
+  const p = catalogProduct(root, slug);
+  if (!p) return { ok: false, error: "ürün" };
+  const already = (items || []).filter((i) => i.slug === slug && !i.gift && Number(i.price) !== 0).reduce((s, i) => s + Math.max(0, Number(i.qty) || 0), 0);
+  if (!stockAllowsGift(root, slug, already)) return { ok: false, error: "stok" };
+  const subtotal = paidSubtotal(items, new Set([slug]));
+  if (c.minCart > 0 && subtotal < c.minCart) {
+    return { ok: false, error: "min", minCart: c.minCart, subtotal, remain: Math.max(0, c.minCart - subtotal), gift: giftLine(p) };
+  }
+  return { ok: true, gift: giftLine(p), minCart: c.minCart, subtotal };
+}
+
+export function checkGift(root, body) {
+  const items = Array.isArray(body?.items) ? body.items : [];
+  const camps = loadCampaigns(root).campaigns
+    .filter((c) => c.type === "gift" && c.active && inWindow(c) && (c.productSlugs || [])[0])
+    .sort((a, b) => b.minCart - a.minCart);
+  if (!camps.length) return { ok: false, error: "yok" };
+  let hint = null;
+  for (const c of camps) {
+    const r = giftFromCampaign(root, c, items);
+    if (r.ok) {
+      return {
+        ok: true,
+        code: c.code,
+        type: "gift",
+        label: describeCampaign(c),
+        minCart: c.minCart,
+        gift: r.gift,
+      };
+    }
+    if (r.error === "min" && r.remain != null && (!hint || r.minCart < hint.minCart)) {
+      hint = { minCart: r.minCart, remain: r.remain, name: r.gift?.name || "", code: c.code };
+    }
+  }
+  return hint ? { ok: false, error: "min", ...hint } : { ok: false, error: "yok" };
+}
+
+export function attachGift(root, items) {
+  const r = checkGift(root, { items });
+  if (!r.ok || !r.gift) return { items, note: "", code: "" };
+  const g = r.gift;
+  if ((items || []).some((i) => i.gift && i.slug === g.slug)) return { items, note: `Hediye: ${g.name}`, code: r.code };
+  return {
+    items: [...items, { ...g, qty: 1, gift: true }],
+    note: `Hediye: ${g.name}`,
+    code: r.code,
+  };
+}
+
 export function describeCampaign(c) {
   const min = c.minCart ? ` (min. ${c.minCart} ₺)` : "";
+  if (c.type === "gift") {
+    return c.minCart ? `${c.minCart} ₺ üzeri sepete hediye` : "Sepete hediye ürün";
+  }
   if (c.type === "bulk") {
     const t = (c.tiers || []).map((x) => `${x.qty}+ %${x.value}`).join(" · ");
     return `Çok al az öde${t ? ` (${t})` : ""}${c.autoApply ? " · otomatik" : ""}${min}`;

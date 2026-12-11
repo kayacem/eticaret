@@ -64,8 +64,10 @@ import {
   upsertCustomer,
 } from "./customers.mjs";
 import {
+  attachGift,
   checkAutoDeals,
   checkCoupon,
+  checkGift,
   deleteCampaign,
   describeCampaign,
   ensureCampaigns,
@@ -647,6 +649,10 @@ const server = http.createServer(async (req, res) => {
       const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
       return json(res, 200, checkAutoDeals(ROOT, body));
     }
+    if (req.method === "POST" && url.pathname === "/api/coupon/gift") {
+      const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+      return json(res, 200, checkGift(ROOT, body));
+    }
 
     if (req.method === "GET" && url.pathname === "/api/payments/methods") {
       return json(res, 200, publicMethods(ROOT));
@@ -895,7 +901,7 @@ const server = http.createServer(async (req, res) => {
       const cat = loadCatalog(ROOT);
       const rawItems = Array.isArray(body.items) ? body.items : [];
       if (!rawItems.length) return json(res, 400, { error: "sepet" });
-      const items = [];
+      let items = [];
       for (const raw of rawItems) {
         const p = cat.products.find((x) => x.slug === raw.slug && x.status === "published");
         if (!p) return json(res, 400, { error: "urun", slug: raw.slug });
@@ -915,8 +921,10 @@ const server = http.createServer(async (req, res) => {
           kind: p.kind,
         });
       }
+      const bag = attachGift(ROOT, items);
+      items = bag.items;
       const itemsTotal = items.reduce((s, i) => s + i.qty * i.price, 0);
-      const dealItems = items.map((i) => ({ slug: i.slug, qty: i.qty, price: i.price, kind: i.kind }));
+      const dealItems = items.filter((i) => !i.gift).map((i) => ({ slug: i.slug, qty: i.qty, price: i.price, kind: i.kind }));
       const hasCode = String(body.code || "").trim();
       const coupon = hasCode ? checkCoupon(ROOT, { code: body.code, items: dealItems }) : checkAutoDeals(ROOT, { items: dealItems });
       if (hasCode && !coupon.ok) return json(res, 400, { error: "kupon", reason: coupon.error });
@@ -954,6 +962,7 @@ const server = http.createServer(async (req, res) => {
       const noteParts = [
         body.note,
         coupon.ok ? `Kupon ${coupon.code} (−${discount} ₺)` : "",
+        bag.note || "",
         receipt ? "Havale dekontu yüklendi" : "",
       ].filter(Boolean);
       const mem = currentMember(ROOT, req);
@@ -984,6 +993,7 @@ const server = http.createServer(async (req, res) => {
         },
       });
       if (coupon.ok) redeemCoupon(ROOT, coupon.code, afterDeal);
+      if (bag.code && bag.code !== (coupon.ok ? coupon.code : "")) redeemCoupon(ROOT, bag.code, afterDeal);
       const sold = applyOrderStock(ROOT, order, "sale");
       const tx = recordCheckout(ROOT, order, plan.method);
       onOrderCargo(ROOT, { cargo: {}, status: "pending" }, order, "vitrin");

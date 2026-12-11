@@ -21,6 +21,8 @@ const COUPON_ERR: Record<string, string> = {
 };
 
 type Deal = { code: string; discount: number; freeShip: boolean; label: string; total: number; auto?: boolean };
+type GiftDeal = { slug: string; name: string; image: string; code: string; label: string };
+type GiftHint = { remain: number; minCart: number; name: string };
 type PayMethods = {
   card: { enabled: boolean; title: string; provider: string; providerLabel?: string };
   transfer: { enabled: boolean; title: string; fee: number; iban: string; accountName: string; bank: string; instruction: string };
@@ -62,6 +64,8 @@ export default function Cart() {
   const [sp] = useSearchParams();
   const [code, setCode] = useState(sp.get("kupon") || "");
   const [deal, setDeal] = useState<Deal | null>(null);
+  const [gift, setGift] = useState<GiftDeal | null>(null);
+  const [giftHint, setGiftHint] = useState<GiftHint | null>(null);
   const [err, setErr] = useState("");
   const [busy, setBusy] = useState(false);
   const [otpBusy, setOtpBusy] = useState(false);
@@ -200,6 +204,37 @@ export default function Cart() {
     if (deal) apply(deal.code);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [total]);
+
+  useEffect(() => {
+    if (!items.length) {
+      setGift(null);
+      setGiftHint(null);
+      return;
+    }
+    fetch("/api/coupon/gift", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+    })
+      .then((r) => r.json())
+      .then((d) => {
+        if (d.ok && d.gift) {
+          setGift({ slug: d.gift.slug, name: d.gift.name, image: d.gift.image, code: d.code, label: d.label });
+          setGiftHint(null);
+          return;
+        }
+        setGift(null);
+        if (d.error === "min" && d.remain > 0) {
+          setGiftHint({ remain: d.remain, minCart: d.minCart, name: d.name || "" });
+        } else {
+          setGiftHint(null);
+        }
+      })
+      .catch(() => {
+        setGift(null);
+        setGiftHint(null);
+      });
+  }, [payload]);
 
   const sum = deal ? deal.total : total;
   const fee = pay === "transfer" ? methods?.transfer.fee || 0 : pay === "cod" ? methods?.cod.fee || 0 : 0;
@@ -465,7 +500,22 @@ export default function Cart() {
             </div>
           </li>
         ))}
+        {gift && (
+          <li className="flex gap-4 bg-cream rounded-2xl p-3 border border-sand">
+            {gift.image ? <img src={gift.image} alt="" className="w-20 h-20 rounded-xl object-cover" /> : <span className="w-20 h-20 rounded-xl bg-foam" />}
+            <div className="flex-1">
+              <div className="font-medium text-forest">{gift.name}</div>
+              <div className="text-sm text-sage">Hediye · Ücretsiz</div>
+              <p className="text-xs text-mute mt-1">{gift.label}</p>
+            </div>
+          </li>
+        )}
       </ul>
+      {giftHint && (
+        <p className="text-sm text-sage mt-4">
+          {money(giftHint.remain)} daha ekle{giftHint.name ? ` — sepete ${giftHint.name} hediye` : " — sepete hediye ürün"}.
+        </p>
+      )}
 
       <form
         className="mt-8 flex gap-2"

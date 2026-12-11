@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { Copy, Plus, Search, TicketPercent, Trash2 } from "lucide-react";
+import { Copy, Gift, Plus, Search, TicketPercent, Trash2 } from "lucide-react";
 import { num, tl } from "./format";
 import { CAMP_TYPES, emptyCampaign, validLabel, type Campaign } from "./campaignTypes";
 
@@ -56,6 +56,10 @@ export default function Campaigns() {
     if (!edit) return;
     if (!edit.code.trim()) {
       setMsg("Kod gerekli");
+      return;
+    }
+    if (edit.type === "gift" && !edit.productSlugs[0]) {
+      setMsg("Hediye ürün seçin");
       return;
     }
     setBusy(true);
@@ -155,14 +159,33 @@ export default function Campaigns() {
               <input className="ps-input" value={edit.code} onChange={(e) => setEdit({ ...edit, code: e.target.value.toUpperCase() })} placeholder="INDIRIM10" />
             </div>
             <div>
-              <label className="ps-lab">Başlık</label>
-              <input className="ps-input" value={edit.title} onChange={(e) => setEdit({ ...edit, title: e.target.value })} />
+              <label className="ps-lab">{edit.type === "gift" ? "Hediye koşulu" : "Başlık"}</label>
+              <input
+                className="ps-input"
+                value={edit.title}
+                onChange={(e) => setEdit({ ...edit, title: e.target.value })}
+                placeholder={edit.type === "gift" ? "Örn. 500 ₺ üzeri sepete hediye" : ""}
+              />
             </div>
           </div>
           <div className="ps-split">
             <div>
               <label className="ps-lab">Tür</label>
-              <select className="ps-select" value={edit.type} onChange={(e) => setEdit({ ...edit, type: e.target.value, firstOrder: e.target.value === "first" })}>
+              <select
+                className="ps-select"
+                value={edit.type}
+                onChange={(e) => {
+                  const t = e.target.value;
+                  setEdit({
+                    ...edit,
+                    type: t,
+                    firstOrder: t === "first",
+                    autoApply: t === "gift" ? true : edit.autoApply,
+                    minCart: t === "gift" && !edit.minCart ? 500 : edit.minCart,
+                    productSlugs: t === "gift" ? edit.productSlugs.slice(0, 1) : edit.productSlugs,
+                  });
+                }}
+              >
                 {CAMP_TYPES.map((t) => (
                   <option key={t.id} value={t.id}>{t.label}</option>
                 ))}
@@ -173,7 +196,7 @@ export default function Campaigns() {
               <select
                 className="ps-select"
                 value={edit.valueKind}
-                disabled={edit.type === "free_ship" || edit.type === "bulk"}
+                disabled={edit.type === "free_ship" || edit.type === "bulk" || edit.type === "gift"}
                 onChange={(e) => setEdit({ ...edit, valueKind: e.target.value as "percent" | "fixed" })}
               >
                 <option value="percent">Yüzde</option>
@@ -253,7 +276,7 @@ export default function Campaigns() {
               </div>
             </div>
           )}
-          {edit.type !== "free_ship" && edit.type !== "bulk" && (
+          {edit.type !== "free_ship" && edit.type !== "bulk" && edit.type !== "gift" && (
             <div className="ps-split">
               <div>
                 <label className="ps-lab">{edit.valueKind === "fixed" ? "Tutar (₺)" : "Yüzde"}</label>
@@ -263,6 +286,30 @@ export default function Campaigns() {
                 <label className="ps-lab">Min. sepet (₺)</label>
                 <input className="ps-input" type="number" value={edit.minCart} onChange={(e) => setEdit({ ...edit, minCart: Number(e.target.value) })} />
               </div>
+            </div>
+          )}
+          {edit.type === "gift" && (
+            <div>
+              <div>
+                <label className="ps-lab">Sepet tutarı (₺)</label>
+                <input className="ps-input" type="number" min={0} value={edit.minCart} onChange={(e) => setEdit({ ...edit, minCart: Number(e.target.value) })} />
+                <p className="ps-sub">Bu tutarın üzerindeki sepete hediye ürün eklenir.</p>
+              </div>
+              <label className="ps-lab">Hediye ürün</label>
+              <div className="ps-pick">
+                {prods.map((p) => (
+                  <label key={p.slug} className="ps-check">
+                    <input
+                      type="radio"
+                      name="gift-product"
+                      checked={edit.productSlugs[0] === p.slug}
+                      onChange={() => setEdit({ ...edit, productSlugs: [p.slug] })}
+                    />
+                    {p.name}
+                  </label>
+                ))}
+              </div>
+              {!edit.productSlugs[0] && <p className="ps-sub is-warn">Bir hediye ürün seçin</p>}
             </div>
           )}
           {edit.type === "free_ship" && (
@@ -363,7 +410,7 @@ export default function Campaigns() {
         {filtered.map((c) => (
           <article key={c.code} className={"ps-coup" + (c.active ? "" : " is-off")}>
             <div className="ps-coup-top">
-              <span className="ps-coup-ico"><TicketPercent size={16} /></span>
+              <span className="ps-coup-ico">{c.type === "gift" ? <Gift size={16} /> : <TicketPercent size={16} />}</span>
               <strong>{c.code}</strong>
               <button type="button" className={"ps-switch" + (c.active ? " is-on" : "")} onClick={() => toggle(c)} />
             </div>

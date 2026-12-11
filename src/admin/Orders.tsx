@@ -351,14 +351,14 @@ export default function Orders() {
 
                   {shown.length > 0 && (
                     <div className={"ps-ocard-items" + (shown.length === 1 ? " is-one" : shown.length === 2 ? " is-two" : "")}>
-                      {shown.map((it) => (
-                        <div key={it.slug} className="ps-ocard-item">
+                      {shown.map((it, i) => (
+                        <div key={`${it.slug}-${i}`} className="ps-ocard-item">
                           {it.image ? <img src={it.image} alt="" /> : <span className="ps-thumb-empty" />}
                           <div>
-                            <div className="ps-ocard-pname">{it.name}</div>
+                            <div className="ps-ocard-pname">{it.name}{it.gift || it.price === 0 ? " · Hediye" : ""}</div>
                             <div className="ps-sub">Adet: {it.qty}</div>
                           </div>
-                          <div className="ps-ocard-iprice">{tl(it.price * it.qty)}</div>
+                          <div className="ps-ocard-iprice">{it.gift || it.price === 0 ? "Hediye" : tl(it.price * it.qty)}</div>
                         </div>
                       ))}
                       {rest > 0 && (
