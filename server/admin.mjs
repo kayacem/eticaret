@@ -18,7 +18,8 @@ import {
   ordersExcel,
   patchOrder,
 } from "./ops.mjs";
-import { computeReports } from "./reports.mjs";
+import { computeReports, reportsCsv, reportsExcel, reportsPdf, reportsPrintHtml } from "./reports.mjs";
+import { addCash, deleteCash, ensureCash } from "./cash.mjs";
 import {
   addRedirect,
   ensureSeo,
@@ -341,6 +342,18 @@ function brandName() {
   }
 }
 
+function reportQ(url) {
+  return {
+    from: url.searchParams.get("from") || "",
+    to: url.searchParams.get("to") || "",
+    grain: url.searchParams.get("grain") || "day",
+    pay: url.searchParams.get("pay") || "all",
+    status: url.searchParams.get("status") || "all",
+    city: url.searchParams.get("city") || "all",
+    q: url.searchParams.get("q") || "",
+  };
+}
+
 function sessionSecs() {
   return (loadSecurity(ROOT).sessionHours || 720) * 3600;
 }
@@ -550,6 +563,7 @@ function ensureDirs() {
   ensureReturns(ROOT);
   ensureMembers(ROOT);
   ensureLabels(ROOT);
+  ensureCash(ROOT);
 }
 
 function tyStock(slugs) {
@@ -1258,11 +1272,68 @@ const server = http.createServer(async (req, res) => {
     }
 
     if (req.method === "GET" && url.pathname === "/api/reports") {
-      return json(res, 200, computeReports(ROOT, {
-        from: url.searchParams.get("from") || "",
-        to: url.searchParams.get("to") || "",
-        grain: url.searchParams.get("grain") || "day",
-      }));
+      return json(res, 200, computeReports(ROOT, reportQ(url)));
+    }
+    if (req.method === "GET" && url.pathname === "/api/reports.csv") {
+      const csv = reportsCsv(computeReports(ROOT, reportQ(url)));
+      res.writeHead(200, {
+        "Content-Type": "text/csv; charset=utf-8",
+        "Content-Disposition": "attachment; filename=rapor.csv",
+        "Cache-Control": "no-store",
+      });
+      res.end(csv);
+      return;
+    }
+    if (req.method === "GET" && url.pathname === "/api/reports.xls") {
+      const xls = reportsExcel(computeReports(ROOT, reportQ(url)));
+      res.writeHead(200, {
+        "Content-Type": "application/vnd.ms-excel; charset=utf-8",
+        "Content-Disposition": "attachment; filename=rapor.xls",
+        "Cache-Control": "no-store",
+      });
+      res.end(xls);
+      return;
+    }
+    if (req.method === "GET" && url.pathname === "/api/reports/print") {
+      const html = reportsPrintHtml(computeReports(ROOT, reportQ(url)), brandName());
+      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+      res.end(html);
+      return;
+    }
+    if (req.method === "GET" && url.pathname === "/api/reports.pdf") {
+      const q = reportQ(url);
+      try {
+        const out = await reportsPdf(computeReports(ROOT, q), brandName());
+        if (out.pdf) {
+          res.writeHead(200, {
+            "Content-Type": "application/pdf",
+            "Content-Disposition": "attachment; filename=rapor.pdf",
+            "Cache-Control": "no-store",
+          });
+          res.end(out.pdf);
+          return;
+        }
+        res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+        res.end(out.html);
+        return;
+      } catch {
+        const html = reportsPrintHtml(computeReports(ROOT, q), brandName());
+        res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store" });
+        res.end(html);
+        return;
+      }
+    }
+    if (req.method === "POST" && url.pathname === "/api/reports/cash") {
+      const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+      const out = addCash(ROOT, body, me.name || me.username);
+      if (out.error) return json(res, 400, out);
+      return json(res, 200, { ...out, ...computeReports(ROOT, reportQ(url)) });
+    }
+    const cashDel = url.pathname.match(/^\/api\/reports\/cash\/([^/]+)$/);
+    if (cashDel && req.method === "DELETE") {
+      const out = deleteCash(ROOT, decodeURIComponent(cashDel[1]));
+      if (out.error) return json(res, 400, out);
+      return json(res, 200, { ...out, ...computeReports(ROOT, reportQ(url)) });
     }
 
     if (req.method === "GET" && url.pathname === "/api/catalog/admin") {
