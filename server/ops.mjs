@@ -278,10 +278,19 @@ export function computeDashboard(ops, now = new Date()) {
     return t >= from && t < to;
   });
 
-  const today = inRange(day0, new Date(day0.getTime() + 86400000));
-  const week = inRange(week0, new Date(day0.getTime() + 86400000));
+  const todayEnd = new Date(day0.getTime() + 86400000);
+  const yest0 = new Date(day0);
+  yest0.setDate(yest0.getDate() - 1);
+  const today = inRange(day0, todayEnd);
+  const yesterday = inRange(yest0, day0);
+  const week = inRange(week0, todayEnd);
   const month = inRange(month0, new Date(now.getFullYear(), now.getMonth() + 1, 1));
   const prevMonth = inRange(prevMonth0, prevMonth1);
+
+  function pct(nowN, prevN) {
+    if (!prevN) return nowN ? 100 : 0;
+    return Math.round(((nowN - prevN) / prevN) * 100);
+  }
 
   const sales = revenueOf(live);
   const monthSales = revenueOf(month);
@@ -318,23 +327,26 @@ export function computeDashboard(ops, now = new Date()) {
       sold.set(it.slug, cur);
     }
   }
-  const topProducts = [...sold.values()].sort((a, b) => b.qty - a.qty).slice(0, 4);
+  const topProducts = [...sold.values()].sort((a, b) => b.qty - a.qty).slice(0, 5);
   for (const p of topProducts) {
     const inv = inventory.find((i) => i.slug === p.slug);
     p.stock = inv ? inv.stock : null;
   }
 
   const cats = { ucucu: 0, sabit: 0, karisim: 0 };
+  const catCount = { ucucu: 0, sabit: 0, karisim: 0 };
   for (const o of live) {
     for (const it of o.items || []) {
       const k = it.kind && cats[it.kind] != null ? it.kind : "ucucu";
       cats[k] += it.qty * it.price;
+      catCount[k] += it.qty;
     }
   }
   const categories = Object.entries(cats).map(([id, value]) => ({
     id,
     name: KIND_LABEL[id] || id,
     value,
+    count: catCount[id] || 0,
   }));
 
   const months = [];
@@ -348,6 +360,7 @@ export function computeDashboard(ops, now = new Date()) {
       label: TR_MONTH[d.getMonth()],
       revenue,
       profit: Math.round(revenue * 0.62),
+      orders: list.length,
     });
   }
 
@@ -383,6 +396,57 @@ export function computeDashboard(ops, now = new Date()) {
     .filter((i) => i.stock <= (i.low ?? lowAt))
     .sort((a, b) => a.stock - b.stock);
 
+  const firstAt = new Map();
+  for (const o of orders) {
+    const key = o.customer?.phone || o.customer?.email || o.customer?.name;
+    if (!key) continue;
+    const t = parseDate(o.createdAt);
+    const prev = firstAt.get(key);
+    if (!prev || t < prev) firstAt.set(key, t);
+  }
+  function newCust(from, to) {
+    let n = 0;
+    for (const t of firstAt.values()) if (t >= from && t < to) n += 1;
+    return n;
+  }
+
+  const hours = [];
+  let peakSales = { h: 12, sales: 0, orders: 0 };
+  let peakOrders = { h: 12, sales: 0, orders: 0 };
+  for (let h = 0; h < 24; h += 2) {
+    const from = new Date(day0.getTime() + h * 3600000);
+    const to = new Date(from.getTime() + 2 * 3600000);
+    const list = inRange(from, to);
+    const salesH = revenueOf(list);
+    const row = { h, label: `${String(h).padStart(2, "0")}:00`, sales: salesH, orders: list.length };
+    hours.push(row);
+    if (salesH >= peakSales.sales) peakSales = { h, sales: salesH, orders: list.length };
+    if (list.length >= peakOrders.orders) peakOrders = { h, sales: salesH, orders: list.length };
+  }
+
+  const sparks = { sales: [], orders: [], customers: [], aov: [] };
+  for (let i = 6; i >= 0; i--) {
+    const d = new Date(day0);
+    d.setDate(d.getDate() - i);
+    const next = new Date(d.getTime() + 86400000);
+    const list = inRange(d, next);
+    const rev = revenueOf(list);
+    sparks.sales.push(rev);
+    sparks.orders.push(list.length);
+    sparks.customers.push(newCust(d, next));
+    sparks.aov.push(list.length ? Math.round(rev / list.length) : 0);
+  }
+
+  const aovToday = today.length ? Math.round(revenueOf(today) / today.length) : 0;
+  const aovYest = yesterday.length ? Math.round(revenueOf(yesterday) / yesterday.length) : 0;
+  const completeN = orders.filter((o) => o.status === "complete").length;
+  const pendingN = orders.filter((o) => o.status === "pending").length;
+  const packingN = orders.filter((o) => o.status === "packing").length;
+  const shippingN = orders.filter((o) => o.status === "shipping").length;
+  const cancelN = orders.filter((o) => o.status === "cancel").length;
+  const prepN = packingN + shippingN;
+  const statusTotal = completeN + prepN + pendingN + cancelN;
+
   return {
     totals: {
       sales,
@@ -391,12 +455,36 @@ export function computeDashboard(ops, now = new Date()) {
       orderDelta,
       volume: live.reduce((s, o) => s + (o.items || []).reduce((n, i) => n + i.qty, 0), 0),
       customers: customers.size,
-      pending: orders.filter((o) => o.status === "pending").length,
-      ship: orders.filter((o) => o.status === "packing").length,
-      shipping: orders.filter((o) => o.status === "shipping").length,
+      pending: pendingN,
+      ship: packingN,
+      shipping: shippingN,
+      complete: completeN,
       returns: orders.filter((o) => o.status === "return").length,
-      cancels: orders.filter((o) => o.status === "cancel").length,
+      cancels: cancelN,
       lowStock: stockAlerts.length,
+      aov: live.length ? Math.round(sales / live.length) : 0,
+    },
+    vsYesterday: {
+      sales: pct(revenueOf(today), revenueOf(yesterday)),
+      orders: pct(today.length, yesterday.length),
+      customers: pct(newCust(day0, todayEnd), newCust(yest0, day0)),
+      aov: pct(aovToday, aovYest),
+    },
+    todayNew: newCust(day0, todayEnd),
+    hours,
+    sparks,
+    peak: {
+      salesHour: peakSales.h,
+      sales: peakSales.sales,
+      ordersHour: peakOrders.h,
+      orders: peakOrders.orders,
+    },
+    status: {
+      complete: completeN,
+      preparing: prepN,
+      pending: pendingN,
+      cancel: cancelN,
+      total: statusTotal,
     },
     periods: {
       day: { sales: revenueOf(today), orders: today.length },

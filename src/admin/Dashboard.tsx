@@ -1,58 +1,35 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import {
-  ArrowRight,
+  Calendar,
   Download,
-  MoreHorizontal,
-  Package,
-  Search,
-  Store,
+  Plus,
+  ShoppingBag,
   TrendingUp,
+  UserPlus,
+  Wallet,
 } from "lucide-react";
-import { day, delta, num, STATUS, tl } from "./format";
+import { useAuth } from "./auth";
+import DashboardClassic from "./DashboardClassic";
+import { num, tl } from "./format";
+import type { Dash as ClassicDash } from "./DashboardClassic";
 
-export type Dash = {
-  totals: {
-    sales: number;
-    salesDelta: number;
-    orders: number;
-    orderDelta: number;
-    volume: number;
-    customers: number;
-    pending: number;
-    ship: number;
-    shipping: number;
-    returns: number;
-    cancels: number;
-    lowStock: number;
-  };
-  periods: {
-    day: { sales: number; orders: number };
-    week: { sales: number; orders: number };
-    month: { sales: number; orders: number };
-  };
-  months: { label: string; revenue: number; profit: number }[];
-  categories: { id: string; name: string; value: number }[];
-  weekDays: { label: string; revenue: number; orders: number }[];
-  recent: {
-    id: string;
-    createdAt: string;
-    product: string;
-    image: string;
-    extra: number;
-    payment: string;
-    total: number;
-    status: string;
-    customer: string;
-  }[];
-  topProducts: { slug: string; name: string; image: string; qty: number; price: number; stock: number | null }[];
-  stockAlerts: { slug: string; name: string; image: string; stock: number }[];
+type Dash = ClassicDash & {
+  totals: ClassicDash["totals"] & { complete?: number; aov?: number };
+  vsYesterday?: { sales: number; orders: number; customers: number; aov: number };
+  todayNew?: number;
+  hours?: { h: number; label: string; sales: number; orders: number }[];
+  sparks?: { sales: number[]; orders: number[]; customers: number[]; aov: number[] };
+  peak?: { salesHour: number; sales: number; ordersHour: number; orders: number };
+  status?: { complete: number; preparing: number; pending: number; cancel: number; total: number };
+  categories: { id: string; name: string; value: number; count?: number }[];
+  months: { label: string; revenue: number; profit: number; orders?: number }[];
 };
 
 const empty: Dash = {
   totals: {
     sales: 0, salesDelta: 0, orders: 0, orderDelta: 0, volume: 0,
-    customers: 0, pending: 0, ship: 0, shipping: 0, returns: 0, cancels: 0, lowStock: 0,
+    customers: 0, pending: 0, ship: 0, shipping: 0, returns: 0, cancels: 0, lowStock: 0, aov: 0, complete: 0,
   },
   periods: { day: { sales: 0, orders: 0 }, week: { sales: 0, orders: 0 }, month: { sales: 0, orders: 0 } },
   months: [],
@@ -61,11 +38,53 @@ const empty: Dash = {
   recent: [],
   topProducts: [],
   stockAlerts: [],
+  vsYesterday: { sales: 0, orders: 0, customers: 0, aov: 0 },
+  todayNew: 0,
+  hours: [],
+  sparks: { sales: [], orders: [], customers: [], aov: [] },
+  peak: { salesHour: 12, sales: 0, ordersHour: 12, orders: 0 },
+  status: { complete: 0, preparing: 0, pending: 0, cancel: 0, total: 0 },
 };
 
-export default function Dashboard({ title = "Anasayfa" }: { title?: string }) {
+const CAT_COLORS = ["#ff6b35", "#f5b942", "#4ade80", "#a8a29e"];
+
+function hello() {
+  const h = new Date().getHours();
+  if (h < 12) return "Günaydın";
+  if (h < 18) return "İyi günler";
+  return "İyi akşamlar";
+}
+
+function clock(h: number) {
+  return `${String(h).padStart(2, "0")}:00`;
+}
+
+function readMode() {
+  try {
+    return localStorage.getItem("ps-dash") === "classic" ? "classic" : "new";
+  } catch {
+    return "new";
+  }
+}
+
+export default function Dashboard({ title = "Dashboard" }: { title?: string }) {
+  const [mode, setMode] = useState<"new" | "classic">(readMode);
+  function layout(next: "new" | "classic") {
+    try {
+      localStorage.setItem("ps-dash", next);
+    } catch {
+      /* */
+    }
+    setMode(next);
+  }
+  if (mode === "classic") return <DashboardClassic title={title} onLayout={() => layout("new")} />;
+  return <DashboardNew title={title} onClassic={() => layout("classic")} />;
+}
+
+function DashboardNew({ title, onClassic }: { title: string; onClassic: () => void }) {
+  const { user } = useAuth();
   const [d, setD] = useState<Dash>(empty);
-  const [q, setQ] = useState("");
+  const [range, setRange] = useState<"day" | "week" | "month">("week");
 
   useEffect(() => {
     fetch("/api/dashboard", { credentials: "include" })
@@ -73,27 +92,6 @@ export default function Dashboard({ title = "Anasayfa" }: { title?: string }) {
       .then((x) => x && setD(x))
       .catch(() => {});
   }, []);
-
-  const recent = useMemo(() => {
-    const s = q.trim().toLocaleLowerCase("tr");
-    if (!s) return d.recent;
-    return d.recent.filter(
-      (o) =>
-        o.product.toLocaleLowerCase("tr").includes(s) ||
-        o.id.includes(s) ||
-        o.customer.toLocaleLowerCase("tr").includes(s),
-    );
-  }, [d.recent, q]);
-
-  async function downloadCsv() {
-    const r = await fetch("/api/orders.csv", { credentials: "include" });
-    const blob = await r.blob();
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "siparisler.csv";
-    a.click();
-    URL.revokeObjectURL(a.href);
-  }
 
   function downloadReport() {
     const t = d.totals;
@@ -105,11 +103,7 @@ export default function Dashboard({ title = "Anasayfa" }: { title?: string }) {
       `Hafta: ${tl(p.week.sales)} (${p.week.orders} sipariş)`,
       `Ay: ${tl(p.month.sales)} (${p.month.orders} sipariş)`,
       `Sipariş: ${t.orders}`,
-      `Bekleyen: ${t.pending}`,
-      `Kargoya hazır: ${t.ship}`,
-      `İade: ${t.returns} · İptal: ${t.cancels}`,
       `Müşteri: ${t.customers}`,
-      `Stok uyarısı: ${t.lowStock}`,
     ];
     const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
     const a = document.createElement("a");
@@ -121,280 +115,378 @@ export default function Dashboard({ title = "Anasayfa" }: { title?: string }) {
 
   const t = d.totals;
   const p = d.periods;
+  const vs = d.vsYesterday || empty.vsYesterday!;
+  const st = d.status || empty.status!;
+  const peak = d.peak || empty.peak!;
+  const first = user?.name?.trim().split(/\s+/)[0] || "yönetici";
+  const todayLabel = new Date().toLocaleDateString("tr-TR", { day: "2-digit", month: "short", year: "numeric" });
+  const aov = t.aov || (t.orders ? Math.round(t.sales / t.orders) : 0);
+  const catTotal = d.categories.reduce((s, c) => s + (c.count || 0), 0) || t.volume || 1;
+  const topCat = [...d.categories].sort((a, b) => (b.count || 0) - (a.count || 0))[0];
+  const top = d.topProducts[0];
+
+  const series = useMemo(() => {
+    if (range === "day") {
+      return (d.hours || []).map((h) => ({ label: h.label, sales: h.sales, orders: h.orders }));
+    }
+    if (range === "month") {
+      return d.months.map((m) => ({ label: m.label, sales: m.revenue, orders: m.orders || 0 }));
+    }
+    return d.weekDays.map((w) => ({ label: w.label, sales: w.revenue, orders: w.orders }));
+  }, [range, d.hours, d.months, d.weekDays]);
 
   return (
-    <div className="ps-page">
-      <div className="ps-head">
-        <h1>{title}</h1>
-        <div className="ps-head-actions">
-          <label className="ps-search">
-            <Search size={16} />
-            <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Sipariş veya ürün ara…" />
-          </label>
-          <button type="button" className="ps-btn" onClick={downloadCsv}>
-            <Download size={15} /> CSV
-          </button>
-          <button type="button" className="ps-btn ps-btn-dark" onClick={downloadReport}>
+    <div className="ps-page ps-dash">
+      <div className="ps-dash-hello">
+        <div>
+          <p className="ps-dash-kicker">{title}</p>
+          <h1>{hello()}, {first}!</h1>
+          <p className="ps-sub">Bugün mağazada neler olduğu.</p>
+        </div>
+        <div className="ps-dash-actions">
+          <span className="ps-dash-date"><Calendar size={15} /> {todayLabel}</span>
+          <button type="button" className="ps-btn" onClick={onClassic}>Eski görünüm</button>
+          <button type="button" className="ps-btn ps-dash-orange" onClick={downloadReport}>
             <Download size={15} /> Rapor indir
           </button>
+          <Link to="/ps-admin/urunler/yeni" className="ps-btn ps-btn-dark">
+            <Plus size={15} /> Ürün ekle
+          </Link>
         </div>
       </div>
 
-      <div className="ps-kpis">
-        <Kpi k="Bugün" v={tl(p.day.sales)} s={`${p.day.orders} sipariş`} />
-        <Kpi k="Bu hafta" v={tl(p.week.sales)} s={`${p.week.orders} sipariş`} />
-        <Kpi k="Bu ay" v={tl(p.month.sales)} s={`${p.month.orders} sipariş`} />
-        <Kpi k="Bekleyen" v={String(t.pending)} s="onay bekliyor" to="/ps-admin/siparisler" />
-        <Kpi k="Kargoya hazır" v={String(t.ship)} s="çıkış bekliyor" to="/ps-admin/siparisler" />
-        <Kpi k="İade / iptal" v={`${t.returns + t.cancels}`} s={`${t.returns} iade · ${t.cancels} iptal`} />
-        <Kpi k="Müşteri" v={num(t.customers)} s="kayıtlı" to="/ps-admin/musteriler" />
-        <Kpi k="Stok uyarısı" v={String(t.lowStock)} s="kritik stok" to="/ps-admin/stok" warn={t.lowStock > 0} />
+      <div className="ps-dash-kpis">
+        <Stat
+          icon={<Wallet size={16} />}
+          k="Toplam ciro"
+          v={tl(t.sales)}
+          d={vs.sales}
+          spark={d.sparks?.sales}
+          to="/ps-admin/raporlar"
+        />
+        <Stat
+          icon={<ShoppingBag size={16} />}
+          k="Toplam sipariş"
+          v={num(t.orders)}
+          d={vs.orders}
+          spark={d.sparks?.orders}
+          to="/ps-admin/siparisler"
+        />
+        <Stat
+          icon={<UserPlus size={16} />}
+          k="Yeni müşteri"
+          v={num(d.todayNew || 0)}
+          d={vs.customers}
+          spark={d.sparks?.customers}
+          to="/ps-admin/musteriler"
+        />
+        <Stat
+          icon={<TrendingUp size={16} />}
+          k="Ort. sepet"
+          v={tl(aov)}
+          d={vs.aov}
+          spark={d.sparks?.aov}
+        />
       </div>
 
-      <div className="ps-grid">
-        <div className="ps-col-left">
-          <article className="ps-card ps-stat">
-            <div className="ps-stat-top">
-              <div>
-                <div className="ps-k">Toplam satış tutarı</div>
-                <div className="ps-big">{tl(t.sales)}</div>
-                <Delta n={t.salesDelta} />
-              </div>
-              <span className="ps-ico"><TrendingUp size={18} /></span>
-            </div>
-            <Link to="/ps-admin/raporlar" className="ps-more">
-              Satış detayı <ArrowRight size={14} />
-            </Link>
-          </article>
-          <article className="ps-card ps-stat">
-            <div className="ps-stat-top">
-              <div>
-                <div className="ps-k">Toplam sipariş</div>
-                <div className="ps-big">{num(t.orders)}</div>
-                <Delta n={t.orderDelta} />
-              </div>
-              <span className="ps-ico"><Store size={18} /></span>
-            </div>
-            <Link to="/ps-admin/siparisler" className="ps-more">
-              Tüm siparişler <ArrowRight size={14} />
-            </Link>
-          </article>
-        </div>
-
-        <article className="ps-card ps-bars">
-          <div className="ps-card-h">
-            <div>
-              <div className="ps-k">Aylık satış</div>
-              <div className="ps-mid">{tl(t.sales)}</div>
-              <Delta n={t.salesDelta} />
-            </div>
-            <button type="button" className="ps-dots" aria-label="menü"><MoreHorizontal size={16} /></button>
-          </div>
-          <div className="ps-legend">
-            <span><i className="ps-lg-h" /> Ciro</span>
-            <span><i className="ps-lg-s" /> Tahmini kâr</span>
-          </div>
-          <BarChart months={d.months} />
-        </article>
-
-        <article className="ps-card ps-donut">
-          <div className="ps-card-h">
-            <div className="ps-k">Satış dağılımı</div>
-            <span className="ps-mini">Aylık</span>
-          </div>
-          <Donut cats={d.categories} center={t.volume} />
-          <div className="ps-donut-foot">
-            Toplam ürün adedi <strong>{num(t.volume)}</strong>
-          </div>
-        </article>
-      </div>
-
-      <div className="ps-grid-2">
+      <div className="ps-dash-mid">
         <article className="ps-card">
           <div className="ps-card-h">
             <div>
-              <h2>Son siparişler</h2>
-              <p className="ps-sub">Son 5 sipariş ve durumları</p>
+              <h2>Ciro ve sipariş</h2>
             </div>
-            <Link to="/ps-admin/siparisler" className="ps-more">
-              Tümü <ArrowRight size={14} />
-            </Link>
+            <div className="ps-dash-tabs">
+              {([["day", "Bugün"], ["week", "Bu hafta"], ["month", "Bu ay"]] as const).map(([id, lab]) => (
+                <button key={id} type="button" className={"ps-dash-tab" + (range === id ? " is-on" : "")} onClick={() => setRange(id)}>
+                  {lab}
+                </button>
+              ))}
+            </div>
           </div>
-          <div className="ps-table-wrap">
-            <table className="ps-table">
-              <thead>
-                <tr>
-                  <th>No</th>
-                  <th>Ürün</th>
-                  <th>Tarih</th>
-                  <th>Ödeme</th>
-                  <th>Tutar</th>
-                  <th>Durum</th>
-                </tr>
-              </thead>
-              <tbody>
-                {recent.length === 0 && (
-                  <tr><td colSpan={6} className="ps-empty">Kayıt yok</td></tr>
-                )}
-                {recent.map((o) => {
-                  const st = STATUS[o.status] || STATUS.pending;
-                  return (
-                    <tr key={o.id}>
-                      <td className="ps-mono">#{o.id}</td>
-                      <td>
-                        <div className="ps-prod">
-                          {o.image ? <img src={o.image} alt="" /> : <Package size={16} />}
-                          <span>
-                            {o.product}
-                            {o.extra > 0 && <em> +{o.extra}</em>}
-                          </span>
-                        </div>
-                      </td>
-                      <td>{day(o.createdAt)}</td>
-                      <td>{o.payment}</td>
-                      <td>{tl(o.total)}</td>
-                      <td><span className={st.cls}>{st.label}</span></td>
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+          <div className="ps-dash-legend">
+            <span><i className="is-rev" /> Ciro</span>
+            <span><i className="is-ord" /> Sipariş</span>
+          </div>
+          <Trend series={series} />
+          <div className="ps-dash-peaks">
+            <div><em>Bugünkü ciro</em><b>{tl(p.day.sales)}</b></div>
+            <div><em>Bugünkü sipariş</em><b>{p.day.orders}</b></div>
+            <div><em>Zirve ciro</em><b>{tl(peak.sales)} · {clock(peak.salesHour)}</b></div>
+            <div><em>Zirve sipariş</em><b>{peak.orders} · {clock(peak.ordersHour)}</b></div>
           </div>
         </article>
 
-        <div className="ps-col-right">
-          <article className="ps-card">
-            <div className="ps-card-h">
-              <h2>En çok satanlar</h2>
-              <span className="ps-mini">Aylık</span>
-            </div>
-            {d.topProducts[0] && (
-              <div className="ps-top1">
-                <img src={d.topProducts[0].image} alt="" />
-                <div>
-                  <div className="ps-top-name">{d.topProducts[0].name}</div>
-                  <div className="ps-sub">{d.topProducts[0].qty} adet · {tl(d.topProducts[0].price)}</div>
-                </div>
-              </div>
-            )}
-            <WeekBars days={d.weekDays} />
-          </article>
+        <article className="ps-card">
+          <div className="ps-card-h">
+            <h2>Kategoriye göre</h2>
+            <span className="ps-mini">Bu hafta</span>
+          </div>
+          <CatDonut cats={d.categories} total={catTotal} />
+          {topCat && (
+            <p className="ps-dash-topcat">
+              En çok satan grup: <b>{topCat.name}</b>
+            </p>
+          )}
+        </article>
+      </div>
 
-          <article className="ps-card">
-            <div className="ps-card-h">
-              <h2>Stok uyarıları</h2>
-              <Link to="/ps-admin/stok" className="ps-more">Stok <ArrowRight size={14} /></Link>
+      <div className="ps-dash-bot">
+        <article className="ps-card">
+          <div className="ps-card-h">
+            <h2>Çok satanlar</h2>
+            <Link to="/ps-admin/urunler" className="ps-more" style={{ marginTop: 0 }}>Tümü</Link>
+          </div>
+          <ol className="ps-dash-top">
+            {d.topProducts.length === 0 && <li className="ps-empty">Kayıt yok</li>}
+            {d.topProducts.map((p, i) => (
+              <li key={p.slug}>
+                <span className="ps-dash-rank">{i + 1}</span>
+                {p.image ? <img src={p.image} alt="" /> : <span className="ps-dash-ph" />}
+                <div>
+                  <b>{p.name}</b>
+                  <em>{p.qty} sipariş</em>
+                </div>
+                <strong>{tl(p.qty * p.price)}</strong>
+              </li>
+            ))}
+          </ol>
+        </article>
+
+        <article className="ps-card">
+          <div className="ps-card-h">
+            <h2>Sipariş durumu</h2>
+            <span className="ps-mini">Tümü</span>
+          </div>
+          <StatusGauge st={st} />
+        </article>
+
+        <article className="ps-card">
+          <div className="ps-card-h">
+            <h2>Özet</h2>
+          </div>
+          <dl className="ps-dash-ins">
+            <div>
+              <dt>Ciro</dt>
+              <dd className={vs.sales >= 0 ? "is-up" : "is-down"}>
+                {vs.sales >= 0 ? "+" : ""}{vs.sales}% <span>düne göre</span>
+              </dd>
             </div>
-            {d.stockAlerts.length === 0 && <p className="ps-empty">Kritik stok yok</p>}
-            <ul className="ps-stock">
-              {d.stockAlerts.slice(0, 4).map((s) => (
-                <li key={s.slug}>
-                  <Link to="/ps-admin/stok" className="contents" style={{ color: "inherit", textDecoration: "none" }}>
-                    <img src={s.image} alt="" />
-                    <span>{s.name}</span>
-                    <em>{s.stock} adet</em>
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </article>
-        </div>
+            <div>
+              <dt>En çok satan</dt>
+              <dd>{top?.name || "—"}</dd>
+            </div>
+            <div>
+              <dt>Zirve saat</dt>
+              <dd>{clock(peak.salesHour)} – {clock(peak.salesHour + 2)}</dd>
+            </div>
+            <div>
+              <dt>Stok uyarısı</dt>
+              <dd>{t.lowStock ? `${t.lowStock} ürün` : "Kritik yok"}</dd>
+            </div>
+          </dl>
+          <p className="ps-dash-cheer">Bugün de devam.</p>
+        </article>
       </div>
     </div>
   );
 }
 
-function Kpi({ k, v, s, to, warn }: { k: string; v: string; s: string; to?: string; warn?: boolean }) {
+function Stat({
+  icon, k, v, d, spark, to,
+}: {
+  icon: ReactNode;
+  k: string;
+  v: string;
+  d: number;
+  spark?: number[];
+  to?: string;
+}) {
   const inner = (
     <>
-      <div className="ps-k">{k}</div>
-      <div className="ps-kpi-v">{v}</div>
-      <div className={"ps-sub" + (warn ? " is-warn" : "")}>{s}</div>
+      <div className="ps-dash-stat-h">
+        <span className="ps-dash-ico">{icon}</span>
+        <span className="ps-k">{k}</span>
+      </div>
+      <div className="ps-dash-stat-v">{v}</div>
+      <div className="ps-dash-stat-f">
+        <span className={"ps-dash-vs" + (d > 0 ? " is-up" : d < 0 ? " is-down" : "")}>
+          {d > 0 ? "↑" : d < 0 ? "↓" : "–"} {Math.abs(d)}% düne göre
+        </span>
+        <Spark values={spark || []} up={d >= 0} />
+      </div>
     </>
   );
-  if (to) return <Link to={to} className="ps-kpi">{inner}</Link>;
-  return <div className="ps-kpi">{inner}</div>;
+  if (to) return <Link to={to} className="ps-card ps-dash-stat">{inner}</Link>;
+  return <div className="ps-card ps-dash-stat">{inner}</div>;
 }
 
-function Delta({ n }: { n: number }) {
-  if (!n) return <span className="ps-delta is-flat">0%</span>;
-  return <span className={"ps-delta" + (n > 0 ? " is-up" : " is-down")}>{delta(n)}</span>;
-}
-
-function BarChart({ months }: { months: Dash["months"] }) {
-  const max = Math.max(1, ...months.map((m) => Math.max(m.revenue, m.profit)));
+function Spark({ values, up }: { values: number[]; up: boolean }) {
+  const max = Math.max(1, ...values);
+  const min = Math.min(0, ...values);
+  const w = 72;
+  const h = 28;
+  const pts = values.map((n, i) => {
+    const x = values.length < 2 ? w / 2 : (i / (values.length - 1)) * w;
+    const y = h - ((n - min) / (max - min || 1)) * (h - 4) - 2;
+    return `${x},${y}`;
+  });
+  const color = up ? "#ff6b35" : "#fb7185";
   return (
-    <div className="ps-bar-chart" role="img" aria-label="Aylık satış grafiği">
-      {months.map((m) => (
-        <div key={m.label} className="ps-bar-col">
-          <div className="ps-bar-pair">
-            <div className="ps-bar ps-bar-rev" style={{ height: `${(m.revenue / max) * 100}%` }} />
-            <div className="ps-bar ps-bar-profit" style={{ height: `${(m.profit / max) * 100}%` }} />
-          </div>
-          <span>{m.label}</span>
-        </div>
-      ))}
-    </div>
+    <svg width={w} height={h} viewBox={`0 0 ${w} ${h}`} className="ps-dash-spark" aria-hidden>
+      <polyline fill="none" stroke={color} strokeWidth="2" strokeLinejoin="round" strokeLinecap="round" points={pts.join(" ")} />
+    </svg>
   );
 }
 
-function Donut({ cats, center }: { cats: Dash["categories"]; center: number }) {
-  const total = cats.reduce((s, c) => s + c.value, 0) || 1;
-  const r = 54;
+function Trend({ series }: { series: { label: string; sales: number; orders: number }[] }) {
+  const w = 640;
+  const h = 220;
+  const pad = { l: 8, r: 8, t: 28, b: 28 };
+  const innerW = w - pad.l - pad.r;
+  const innerH = h - pad.t - pad.b;
+  const maxS = Math.max(1, ...series.map((s) => s.sales));
+  const maxO = Math.max(1, ...series.map((s) => s.orders));
+  const n = Math.max(1, series.length - 1);
+  const xy = (i: number, sales: boolean, v: number) => {
+    const x = pad.l + (series.length < 2 ? innerW / 2 : (i / n) * innerW);
+    const max = sales ? maxS : maxO;
+    const y = pad.t + innerH - (v / max) * innerH;
+    return [x, y] as const;
+  };
+  function line(key: "sales" | "orders") {
+    return series.map((s, i) => xy(i, key === "sales", s[key]).join(",")).join(" ");
+  }
+  function area(key: "sales") {
+    if (!series.length) return "";
+    const top = series.map((s, i) => xy(i, true, s[key]).join(",")).join(" ");
+    const last = xy(series.length - 1, true, 0);
+    const first = xy(0, true, 0);
+    return `${top} ${last[0]},${last[1]} ${first[0]},${first[1]}`;
+  }
+  const peakI = series.reduce((best, s, i) => (s.sales > series[best].sales ? i : best), 0);
+  const peak = series[peakI];
+  const [px, py] = peak ? xy(peakI, true, peak.sales) : [0, 0];
+  const ticks = series.filter((_, i) => i === 0 || i === series.length - 1 || i % Math.ceil(series.length / 6) === 0);
+
+  return (
+    <svg viewBox={`0 0 ${w} ${h}`} className="ps-dash-trend" role="img" aria-label="Ciro ve sipariş grafiği">
+      <defs>
+        <linearGradient id="psRevFill" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#ff6b35" stopOpacity="0.28" />
+          <stop offset="100%" stopColor="#ff6b35" stopOpacity="0" />
+        </linearGradient>
+      </defs>
+      {peak && (
+        <>
+          <line x1={px} y1={pad.t} x2={px} y2={h - pad.b} stroke="#f3d5c8" strokeDasharray="4 4" />
+          <polygon fill="#ff6b35" points={`${px},${py - 18} ${px - 36},${py - 36} ${px + 36},${py - 36}`} opacity="0" />
+          <rect x={px - 34} y={py - 38} width="68" height="22" rx="8" fill="#ff6b35" />
+          <text x={px} y={py - 23} textAnchor="middle" fill="#fff" fontSize="11" fontWeight="700">{tl(peak.sales)}</text>
+        </>
+      )}
+      <polygon fill="url(#psRevFill)" points={area("sales")} />
+      <polyline fill="none" stroke="#ff6b35" strokeWidth="2.4" points={line("sales")} />
+      <polyline fill="none" stroke="#4ade80" strokeWidth="2.2" points={line("orders")} />
+      {ticks.map((s) => {
+        const i = series.indexOf(s);
+        const [x] = xy(i, true, 0);
+        return (
+          <text key={s.label + i} x={x} y={h - 8} textAnchor="middle" fill="#9aa3ad" fontSize="11">{s.label}</text>
+        );
+      })}
+    </svg>
+  );
+}
+
+function CatDonut({ cats, total }: { cats: Dash["categories"]; total: number }) {
+  const sum = cats.reduce((s, c) => s + (c.count || 0), 0) || 1;
+  const r = 58;
   const c = 2 * Math.PI * r;
   let off = 0;
-  const colors = ["#111", "#6b7280", "#d1d5db"];
   return (
-    <div className="ps-donut-row">
-      <ul className="ps-cat">
-        {cats.map((x, i) => (
-          <li key={x.id}>
-            <i style={{ background: colors[i % colors.length] }} />
-            <span>{x.name}</span>
-            <b>{tl(x.value)}</b>
-          </li>
-        ))}
-      </ul>
-      <svg viewBox="0 0 140 140" className="ps-donut-svg">
-        <circle cx="70" cy="70" r={r} fill="none" stroke="#eef1f5" strokeWidth="14" />
+    <div className="ps-dash-donut">
+      <svg viewBox="0 0 160 160" className="ps-dash-donut-svg">
+        <circle cx="80" cy="80" r={r} fill="none" stroke="#f3e8e1" strokeWidth="18" />
         {cats.map((x, i) => {
-          const len = (x.value / total) * c;
+          const len = ((x.count || 0) / sum) * c;
           const el = (
             <circle
               key={x.id}
-              cx="70"
-              cy="70"
+              cx="80"
+              cy="80"
               r={r}
               fill="none"
-              stroke={colors[i % colors.length]}
-              strokeWidth="14"
+              stroke={CAT_COLORS[i % CAT_COLORS.length]}
+              strokeWidth="18"
               strokeDasharray={`${len} ${c - len}`}
               strokeDashoffset={-off}
-              strokeLinecap="butt"
-              transform="rotate(-90 70 70)"
+              transform="rotate(-90 80 80)"
             />
           );
           off += len;
           return el;
         })}
-        <text x="70" y="74" textAnchor="middle" fontSize="16" fontWeight="700" fill="#111">
-          {num(center)}
-        </text>
+        <text x="80" y="78" textAnchor="middle" fontSize="20" fontWeight="800" fill="#111">{num(total)}</text>
+        <text x="80" y="96" textAnchor="middle" fontSize="10" fill="#9aa3ad">SİPARİŞ</text>
       </svg>
+      <ul className="ps-dash-cat">
+        {cats.map((x, i) => {
+          const pct = Math.round(((x.count || 0) / sum) * 100);
+          return (
+            <li key={x.id}>
+              <i style={{ background: CAT_COLORS[i % CAT_COLORS.length] }} />
+              <span>{x.name}</span>
+              <em>{x.count || 0} · %{pct}</em>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }
 
-function WeekBars({ days }: { days: Dash["weekDays"] }) {
-  const max = Math.max(1, ...days.map((d) => d.revenue));
+function StatusGauge({ st }: { st: NonNullable<Dash["status"]> }) {
+  const tot = st.total || 1;
+  const rows = [
+    { id: "complete", label: "Tamamlandı", n: st.complete, color: "#4ade80" },
+    { id: "preparing", label: "Hazırlanıyor", n: st.preparing, color: "#f5b942" },
+    { id: "pending", label: "Bekliyor", n: st.pending, color: "#ff6b35" },
+    { id: "cancel", label: "İptal", n: st.cancel, color: "#e11d48" },
+  ];
+  const r = 70;
+  const cLen = Math.PI * r;
+  let off = 0;
   return (
-    <div className="ps-week">
-      {days.map((d) => (
-        <div key={d.label} className="ps-week-col">
-          <div className="ps-week-bar" style={{ height: `${(d.revenue / max) * 72}px` }} />
-          <span>{d.label}</span>
-        </div>
-      ))}
+    <div>
+      <svg viewBox="0 0 200 120" className="ps-dash-gauge">
+        <path d="M30 100 A70 70 0 0 1 170 100" fill="none" stroke="#f3e8e1" strokeWidth="16" strokeLinecap="round" pathLength={cLen} />
+        {rows.map((row) => {
+          const len = (row.n / tot) * cLen;
+          const el = (
+            <path
+              key={row.id}
+              d="M30 100 A70 70 0 0 1 170 100"
+              fill="none"
+              stroke={row.color}
+              strokeWidth="16"
+              strokeLinecap="butt"
+              pathLength={cLen}
+              strokeDasharray={`${len} ${cLen - len}`}
+              strokeDashoffset={-off}
+            />
+          );
+          off += len;
+          return el;
+        })}
+      </svg>
+      <div className="ps-dash-st">
+        {rows.map((row) => (
+          <div key={row.id}>
+            <b style={{ color: row.color }}>%{Math.round((row.n / tot) * 100)}</b>
+            <em>{row.n} {row.label}</em>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
