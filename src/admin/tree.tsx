@@ -21,6 +21,7 @@ import ProductEdit from "./ProductEdit";
 import Products from "./Products";
 import Reports from "./Reports";
 import Returns from "./Returns";
+import Questions from "./Questions";
 import Reviews from "./Reviews";
 import Seo from "./Seo";
 import Settings from "./Settings";
@@ -58,6 +59,7 @@ export const adminRoute = (
       <Route path="musteriler/:id" element={<CustomerDetail />} />
       <Route path="uyeler" element={<Members />} />
       <Route path="yorumlar" element={<Reviews />} />
+      <Route path="sorular" element={<Questions />} />
       <Route path="kampanyalar" element={<Campaigns />} />
       <Route path="pazarlama" element={<Grow />} />
       <Route path="icerik" element={<Cms />} />

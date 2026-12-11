@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 import Breadcrumb from "../components/Breadcrumb";
 import { useCms } from "../cms/CmsProvider";
 
@@ -25,6 +26,9 @@ export default function Faq() {
         ))}
         {ready && faq.length === 0 && <p className="text-mute">Henüz soru yok.</p>}
       </div>
+      <p className="mt-10 text-sm text-mute">
+        Aradığınız yoksa <Link to="/soru-sor" className="underline text-sage">soru sorun</Link>.
+      </p>
     </div>
   );
 }

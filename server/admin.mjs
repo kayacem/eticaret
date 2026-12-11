@@ -44,6 +44,14 @@ import {
   summaryReviews,
 } from "./reviews.mjs";
 import {
+  addQuestion,
+  adminQuestions,
+  deleteQuestion,
+  ensureQuestions,
+  patchQuestion,
+  publicQuestions,
+} from "./questions.mjs";
+import {
   deleteCategory,
   deleteProduct,
   ensureCatalog,
@@ -477,6 +485,9 @@ function allowedApi(user, path, method) {
   if (path.startsWith("/api/grow")) return canPage(user, "campaigns") || canPage(user, "customers");
   if (path.startsWith("/api/cms")) return canPage(user, "content");
   if (path.startsWith("/api/reviews")) return canPage(user, "reviews");
+  if (path.startsWith("/api/questions")) {
+    return canPage(user, "questions") || canPage(user, "reviews") || canPage(user, "products") || canPage(user, "orders") || canPage(user, "customers");
+  }
   if (path.startsWith("/api/seo")) return canPage(user, "seo") || canPage(user, "content") || canPage(user, "settings");
   if (path === "/api/notify/test") return canPage(user, "notify") || canPage(user, "settings");
   if (path.startsWith("/api/notify")) return canPage(user, "notify");
@@ -556,6 +567,7 @@ function ensureDirs() {
   ensureShipping(ROOT);
   ensureCms(ROOT);
   ensureReviews(ROOT);
+  ensureQuestions(ROOT);
   ensureSeo(ROOT);
   ensureNotify(ROOT);
   ensureAudit(ROOT);
@@ -842,6 +854,15 @@ const server = http.createServer(async (req, res) => {
     if (req.method === "POST" && url.pathname === "/api/reviews") {
       const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
       const out = addReview(ROOT, body);
+      if (out.error) return json(res, 400, out);
+      return json(res, 200, out);
+    }
+    if (req.method === "GET" && url.pathname === "/api/questions") {
+      return json(res, 200, publicQuestions(ROOT, url.searchParams.get("slug") || ""));
+    }
+    if (req.method === "POST" && url.pathname === "/api/questions") {
+      const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+      const out = addQuestion(ROOT, body, req);
       if (out.error) return json(res, 400, out);
       return json(res, 200, out);
     }
@@ -1576,6 +1597,30 @@ const server = http.createServer(async (req, res) => {
 
     if (req.method === "GET" && url.pathname === "/api/reviews/admin") {
       return json(res, 200, adminReviews(ROOT));
+    }
+    if (req.method === "GET" && url.pathname === "/api/questions/admin") {
+      return json(res, 200, adminQuestions(ROOT));
+    }
+    const replyQ = url.pathname.match(/^\/api\/questions\/([^/]+)\/reply$/);
+    if (replyQ && req.method === "POST") {
+      const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+      const out = patchQuestion(ROOT, decodeURIComponent(replyQ[1]), { reply: body.text ?? body.reply }, me.name || me.username || "Yönetici");
+      if (out.error === "missing") return json(res, 404, out);
+      if (out.error) return json(res, 400, out);
+      return json(res, 200, out);
+    }
+    const oneQ = url.pathname.match(/^\/api\/questions\/([^/]+)$/);
+    if (oneQ && req.method === "PATCH") {
+      const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+      const out = patchQuestion(ROOT, decodeURIComponent(oneQ[1]), body, me.name || me.username || "Yönetici");
+      if (out.error === "missing") return json(res, 404, out);
+      if (out.error) return json(res, 400, out);
+      return json(res, 200, out);
+    }
+    if (oneQ && req.method === "DELETE") {
+      const out = deleteQuestion(ROOT, decodeURIComponent(oneQ[1]));
+      if (out.error) return json(res, 404, out);
+      return json(res, 200, out);
     }
     const replyOne = url.pathname.match(/^\/api\/reviews\/([^/]+)\/reply$/);
     if (replyOne && req.method === "POST") {

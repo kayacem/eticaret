@@ -4,6 +4,7 @@ import { Link, useParams } from "react-router-dom";
 import { useCart } from "../cart";
 import { useCatalog } from "../catalog/CatalogProvider";
 import { KIND_LABEL, money, sellPrice } from "../catalog/types";
+import ProductQuestions from "../components/ProductQuestions";
 import ProductReviews from "../components/ProductReviews";
 import Breadcrumb from "../components/Breadcrumb";
 import RelatedProducts from "../components/RelatedProducts";
@@ -207,6 +208,7 @@ export default function Product() {
       </div>
     </div>
     <ProductReviews slug={p.slug} name={p.name} />
+    <ProductQuestions slug={p.slug} name={p.name} />
     <RelatedProducts slug={p.slug} />
     </>
   );

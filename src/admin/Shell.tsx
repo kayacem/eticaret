@@ -23,6 +23,7 @@ import {
   RotateCcw,
   Printer,
   Search,
+  MessageCircle,
   Bell,
   Shield,
   Settings,
@@ -59,6 +60,7 @@ const NAV_GROUPS: NavGroup[] = [
     items: [
       { to: "/ps-admin/musteriler", label: "Müşteriler", icon: Users, page: "customers" },
       { to: "/ps-admin/uyeler", label: "Üyeler", icon: UserRound, page: "customers" },
+      { to: "/ps-admin/sorular", label: "Ürün soruları", icon: MessageCircle, page: "questions" },
     ],
   },
   {

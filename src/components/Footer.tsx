@@ -17,6 +17,7 @@ export default function Footer() {
     : [
         { to: "/kurumsal", label: "Kurumsal" },
         { to: "/iletisim", label: "İletişim" },
+        { to: "/soru-sor", label: "Soru sor" },
         { to: "/magaza", label: "Mağaza" },
       ];
   return (

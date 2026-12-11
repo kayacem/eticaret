@@ -14,6 +14,7 @@ export const PAGES = [
   { id: "einvoice", label: "E-fatura", to: "/ps-admin/e-fatura" },
   { id: "content", label: "İçerik Yönetimi", to: "/ps-admin/icerik" },
   { id: "reviews", label: "Yorumlar", to: "/ps-admin/yorumlar" },
+  { id: "questions", label: "Ürün soruları", to: "/ps-admin/sorular" },
   { id: "reports", label: "Raporlar", to: "/ps-admin/raporlar" },
   { id: "seo", label: "SEO", to: "/ps-admin/seo" },
   { id: "notify", label: "Bildirimler", to: "/ps-admin/bildirimler" },
@@ -24,9 +25,9 @@ export type PageId = (typeof PAGES)[number]["id"];
 
 export const ROLES = [
   { id: "admin", label: "Süper Admin", hint: "Tüm panel", pages: PAGES.map((p) => p.id) },
-  { id: "products", label: "Ürün Yöneticisi", hint: "Ürün ve stok", pages: ["home", "products", "stock", "trendyol", "hepsiburada", "notify"] },
-  { id: "orders", label: "Sipariş Yöneticisi", hint: "Sipariş ve kargo", pages: ["home", "orders", "shipping", "customers", "trendyol", "hepsiburada", "notify"] },
-  { id: "content", label: "İçerik Editörü", hint: "Sayfa ve blog", pages: ["home", "content", "seo", "campaigns", "reviews", "notify"] },
+  { id: "products", label: "Ürün Yöneticisi", hint: "Ürün ve stok", pages: ["home", "products", "stock", "trendyol", "hepsiburada", "questions", "notify"] },
+  { id: "orders", label: "Sipariş Yöneticisi", hint: "Sipariş ve kargo", pages: ["home", "orders", "shipping", "customers", "trendyol", "hepsiburada", "questions", "notify"] },
+  { id: "content", label: "İçerik Editörü", hint: "Sayfa ve blog", pages: ["home", "content", "seo", "campaigns", "reviews", "questions", "notify"] },
   { id: "finance", label: "Muhasebe", hint: "Ödeme ve raporlar", pages: ["home", "payments", "reports", "orders", "einvoice", "notify"] },
   { id: "staff", label: "Özel yetki", hint: "Sayfa bazlı erişim", pages: ["home", "orders", "notify"] },
 ] as const;
@@ -83,6 +84,7 @@ export function pageOf(pathname: string): PageId {
   if (pathname.startsWith("/ps-admin/stok")) return "stock";
   if (pathname.startsWith("/ps-admin/musteriler") || pathname.startsWith("/ps-admin/uyeler")) return "customers";
   if (pathname.startsWith("/ps-admin/yorumlar")) return "reviews";
+  if (pathname.startsWith("/ps-admin/sorular")) return "questions";
   if (pathname.startsWith("/ps-admin/kampanyalar") || pathname.startsWith("/ps-admin/pazarlama")) return "campaigns";
   if (pathname.startsWith("/ps-admin/icerik") || pathname.startsWith("/ps-admin/yasal")) return "content";
   if (pathname.startsWith("/ps-admin/seo")) return "seo";

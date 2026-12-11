@@ -5,6 +5,7 @@ import { SeoRedirects } from "./seo/SeoProvider";
 import Footer from "./components/Footer";
 import Header from "./components/Header";
 import About from "./pages/About";
+import AskQuestion from "./pages/AskQuestion";
 import Blog from "./pages/Blog";
 import BlogPost from "./pages/BlogPost";
 import Cart from "./pages/Cart";
@@ -102,6 +103,7 @@ export default function App() {
         <Route path="/sifre-sifirla" element={<SifreSifirla />} />
         <Route path="/kurumsal" element={<About />} />
         <Route path="/iletisim" element={<Contact />} />
+        <Route path="/soru-sor" element={<AskQuestion />} />
         <Route path="/blog" element={<Blog />} />
         <Route path="/blog/:slug" element={<BlogPost />} />
         <Route path="/sss" element={<Faq />} />

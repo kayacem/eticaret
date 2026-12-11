@@ -1,3 +1,4 @@
+import AskQuestionForm from "../components/AskQuestionForm";
 import Breadcrumb from "../components/Breadcrumb";
 import { useCms } from "../cms/CmsProvider";
 import { useShop } from "../shop/ShopProvider";
@@ -44,6 +45,9 @@ export default function Contact() {
           <a className="underline text-sage" href={shop.contact.map} target="_blank" rel="noreferrer">Harita</a>
         </p>
       )}
+      <div className="mt-10">
+        <AskQuestionForm />
+      </div>
     </div>
   );
 }

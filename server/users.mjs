@@ -17,6 +17,7 @@ export const PAGES = [
   { id: "einvoice", label: "E-fatura" },
   { id: "content", label: "İçerik Yönetimi" },
   { id: "reviews", label: "Yorumlar" },
+  { id: "questions", label: "Ürün soruları" },
   { id: "reports", label: "Raporlar" },
   { id: "seo", label: "SEO" },
   { id: "notify", label: "Bildirimler" },
@@ -27,9 +28,9 @@ export const PAGE_IDS = PAGES.map((p) => p.id);
 
 export const ROLES = [
   { id: "admin", label: "Süper Admin", hint: "Tüm panel", pages: [...PAGE_IDS] },
-  { id: "products", label: "Ürün Yöneticisi", hint: "Ürün ve stok", pages: ["home", "products", "stock", "trendyol", "hepsiburada", "notify"] },
-  { id: "orders", label: "Sipariş Yöneticisi", hint: "Sipariş ve kargo", pages: ["home", "orders", "shipping", "customers", "trendyol", "hepsiburada", "notify"] },
-  { id: "content", label: "İçerik Editörü", hint: "Sayfa ve blog", pages: ["home", "content", "seo", "campaigns", "reviews", "notify"] },
+  { id: "products", label: "Ürün Yöneticisi", hint: "Ürün ve stok", pages: ["home", "products", "stock", "trendyol", "hepsiburada", "questions", "notify"] },
+  { id: "orders", label: "Sipariş Yöneticisi", hint: "Sipariş ve kargo", pages: ["home", "orders", "shipping", "customers", "trendyol", "hepsiburada", "questions", "notify"] },
+  { id: "content", label: "İçerik Editörü", hint: "Sayfa ve blog", pages: ["home", "content", "seo", "campaigns", "reviews", "questions", "notify"] },
   { id: "finance", label: "Muhasebe", hint: "Ödeme ve raporlar", pages: ["home", "payments", "reports", "orders", "einvoice", "notify"] },
   { id: "staff", label: "Özel yetki", hint: "Sayfa bazlı erişim", pages: ["home", "orders", "notify"] },
 ];
