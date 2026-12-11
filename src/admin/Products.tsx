@@ -89,13 +89,18 @@ export default function Products() {
         </div>
         <div className="ps-head-actions">
           {picked.length > 0 && (
-            <button
-              type="button"
-              className="ps-btn"
-              onClick={() => window.open(`/api/labels/products?slugs=${encodeURIComponent(picked.join(","))}&qty=1`, "_blank", "noopener")}
-            >
-              <Printer size={15} /> {picked.length} etiket bas
-            </button>
+            <>
+              <Link to={`/ps-admin/ilan?slugs=${encodeURIComponent(picked.join(","))}`} className="ps-btn">
+                Pazaryerine ilan
+              </Link>
+              <button
+                type="button"
+                className="ps-btn"
+                onClick={() => window.open(`/api/labels/products?slugs=${encodeURIComponent(picked.join(","))}&qty=1`, "_blank", "noopener")}
+              >
+                <Printer size={15} /> {picked.length} etiket bas
+              </button>
+            </>
           )}
           <Link to="/ps-admin/urunler/yeni" className="ps-btn ps-btn-dark">
             <Plus size={15} /> Yeni ürün

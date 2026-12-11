@@ -4,6 +4,7 @@ import { ExternalLink, ImagePlus, Plus, Printer, Trash2, Upload } from "lucide-r
 import { emptyProduct, type CatalogProduct, type Cat } from "../catalog/types";
 import { uploadMedia } from "./upload";
 import ImportUrl from "./ImportUrl";
+import { ProductIlan } from "./Ilan";
 
 export default function ProductEdit() {
   const { slug } = useParams();
@@ -411,6 +412,7 @@ export default function ProductEdit() {
               noindex (arama dışı)
             </label>
           </article>
+          {!isNew && p.slug && p.status === "published" && <ProductIlan slug={p.slug} />}
         </aside>
       </div>
     </div>

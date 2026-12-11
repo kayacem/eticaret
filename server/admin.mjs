@@ -253,6 +253,7 @@ import {
   startHbPoll,
   testHb,
 } from "./hepsiburada.mjs";
+import { publicMarkets, pushMarkets } from "./marketplaces.mjs";
 import {
   ensureEinvoice,
   issueInvoice,
@@ -503,6 +504,16 @@ function allowedApi(user, path, method) {
   }
   if (path.startsWith("/api/hepsiburada")) {
     return canPage(user, "hepsiburada") || canPage(user, "trendyol") || canPage(user, "orders") || canPage(user, "products") || canPage(user, "settings");
+  }
+  if (path.startsWith("/api/marketplaces")) {
+    return (
+      canPage(user, "ilan") ||
+      canPage(user, "trendyol") ||
+      canPage(user, "hepsiburada") ||
+      canPage(user, "products") ||
+      canPage(user, "orders") ||
+      canPage(user, "settings")
+    );
   }
   if (path.startsWith("/api/einvoice")) {
     return canPage(user, "einvoice") || canPage(user, "orders") || canPage(user, "payments") || canPage(user, "settings");
@@ -1941,6 +1952,18 @@ const server = http.createServer(async (req, res) => {
         return json(res, 200, await pushAllHb(ROOT));
       } catch (e) {
         return json(res, 400, { ok: false, error: e.message || "hb" });
+      }
+    }
+    if (req.method === "GET" && url.pathname === "/api/marketplaces") {
+      return json(res, 200, publicMarkets(ROOT));
+    }
+    if (req.method === "POST" && url.pathname === "/api/marketplaces/push") {
+      const body = JSON.parse((await readBody(req)).toString("utf8") || "{}");
+      try {
+        const out = await pushMarkets(ROOT, body);
+        return json(res, out.ok || out.results ? 200 : 400, out);
+      } catch (e) {
+        return json(res, 400, { ok: false, error: e.message || "ilan" });
       }
     }
 

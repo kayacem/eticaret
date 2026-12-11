@@ -77,6 +77,14 @@ function saveTy(root, cfg) {
   return cfg;
 }
 
+export function includeTyShare(root, slug) {
+  const cfg = loadTy(root);
+  if (!slug || !Array.isArray(cfg.shareSlugs)) return cfg;
+  if (cfg.shareSlugs.includes(slug)) return cfg;
+  cfg.shareSlugs = normalizeShareSlugs([...cfg.shareSlugs, slug]);
+  return saveTy(root, cfg);
+}
+
 function mask(s) {
   const v = String(s || "");
   if (v.length < 6) return v ? "••••" : "";

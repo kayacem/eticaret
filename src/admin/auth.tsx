@@ -11,6 +11,7 @@ export const PAGES = [
   { id: "shipping", label: "Kargo", to: "/ps-admin/kargo" },
   { id: "trendyol", label: "Trendyol", to: "/ps-admin/trendyol" },
   { id: "hepsiburada", label: "Hepsiburada", to: "/ps-admin/hepsiburada" },
+  { id: "ilan", label: "Tek tıkla ilan", to: "/ps-admin/ilan" },
   { id: "einvoice", label: "E-fatura", to: "/ps-admin/e-fatura" },
   { id: "content", label: "İçerik Yönetimi", to: "/ps-admin/icerik" },
   { id: "reviews", label: "Yorumlar", to: "/ps-admin/yorumlar" },
@@ -25,8 +26,8 @@ export type PageId = (typeof PAGES)[number]["id"];
 
 export const ROLES = [
   { id: "admin", label: "Süper Admin", hint: "Tüm panel", pages: PAGES.map((p) => p.id) },
-  { id: "products", label: "Ürün Yöneticisi", hint: "Ürün ve stok", pages: ["home", "products", "stock", "trendyol", "hepsiburada", "questions", "notify"] },
-  { id: "orders", label: "Sipariş Yöneticisi", hint: "Sipariş ve kargo", pages: ["home", "orders", "shipping", "customers", "trendyol", "hepsiburada", "questions", "notify"] },
+  { id: "products", label: "Ürün Yöneticisi", hint: "Ürün ve stok", pages: ["home", "products", "stock", "trendyol", "hepsiburada", "ilan", "questions", "notify"] },
+  { id: "orders", label: "Sipariş Yöneticisi", hint: "Sipariş ve kargo", pages: ["home", "orders", "shipping", "customers", "trendyol", "hepsiburada", "ilan", "questions", "notify"] },
   { id: "content", label: "İçerik Editörü", hint: "Sayfa ve blog", pages: ["home", "content", "seo", "campaigns", "reviews", "questions", "notify"] },
   { id: "finance", label: "Muhasebe", hint: "Ödeme ve raporlar", pages: ["home", "payments", "reports", "orders", "einvoice", "notify"] },
   { id: "staff", label: "Özel yetki", hint: "Sayfa bazlı erişim", pages: ["home", "orders", "notify"] },
@@ -79,6 +80,7 @@ export function pageOf(pathname: string): PageId {
   if (pathname.startsWith("/ps-admin/kargo") || pathname.startsWith("/ps-admin/gonderiler")) return "shipping";
   if (pathname.startsWith("/ps-admin/trendyol")) return "trendyol";
   if (pathname.startsWith("/ps-admin/hepsiburada")) return "hepsiburada";
+  if (pathname.startsWith("/ps-admin/ilan")) return "ilan";
   if (pathname.startsWith("/ps-admin/e-fatura")) return "einvoice";
   if (pathname.startsWith("/ps-admin/urunler") || pathname.startsWith("/ps-admin/kategoriler")) return "products";
   if (pathname.startsWith("/ps-admin/stok")) return "stock";
