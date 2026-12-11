@@ -158,9 +158,12 @@ html[data-ps="1"] body {
 .ps-nav-sub { display: grid; gap: 1px; padding: 0 0 4px 14px; }
 .ps-nav-sub .ps-nav-a { padding: 6px 10px; font-size: 12.5px; }
 .ps-nav-warn {
-  margin-left: auto; color: #e11d48; display: grid; flex-shrink: 0; line-height: 0;
+  margin-left: auto; width: 8px; height: 8px; border-radius: 99px; flex-shrink: 0;
+  background: #e11d48; box-shadow: 0 0 0 3px rgba(225, 29, 72, .16);
 }
-.ps-nav-a.is-on .ps-nav-warn { color: #fda4af; }
+.ps-nav-a.is-on .ps-nav-warn { background: #fda4af; box-shadow: none; }
+.ps-nav-a.ps-nav-g .ps-nav-warn { margin-left: auto; }
+.ps-nav-a.ps-nav-g .ps-nav-chev { margin-left: 6px; }
 .ps-nav-chev { margin-left: auto; flex-shrink: 0; transition: transform .15s; }
 .ps-nav-group.is-open .ps-nav-chev { transform: rotate(180deg); }
 button.ps-nav-a { width: 100%; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
@@ -517,6 +520,7 @@ button.ps-nav-a { width: 100%; border: 0; background: none; font: inherit; text-
 .ps-addr-card {
   border: 1px solid #eceff2; border-radius: 16px; padding: 12px; margin: 12px 0; background: #fafbfc;
 }
+button.ps-addr-card { font: inherit; cursor: pointer; width: 100%; color: inherit; }
 .ps-addr-card.is-off { opacity: .72; }
 .ps-addr-card.is-live { border-color: #d1d5db; background: #fff; }
 .ps-pay-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }

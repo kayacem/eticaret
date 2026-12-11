@@ -2,6 +2,8 @@ import { randomBytes } from "node:crypto";
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { applyLegalSamples, LEGAL_KEYS, shouldFillSample } from "./legal.mjs";
+import { loadShop } from "./system.mjs";
 
 const DIR = path.dirname(fileURLToPath(import.meta.url));
 
@@ -100,10 +102,14 @@ function normalize(raw = {}) {
   for (const k of Object.keys(d.about)) about[k] = str(about[k], k.includes("body") || k === "mission" || k === "vision" || k === "social" ? 4000 : 240);
   const contact = { ...d.contact, ...(raw.contact || {}) };
   for (const k of Object.keys(d.contact)) contact[k] = str(contact[k], k === "text" || k === "address" ? 800 : 160);
-  const page = (key) => ({
-    title: str((raw[key] || {}).title, 80) || d[key].title,
-    body: str((raw[key] || {}).body, 12000),
-  });
+  const page = (key) => {
+    const src = raw[key] || {};
+    return {
+      title: str(src.title, 80) || d[key].title,
+      body: str(src.body, 12000),
+      sample: !!src.sample,
+    };
+  };
   const sec = { ...d.sections, ...(raw.sections || {}) };
   return {
     hero,
@@ -154,11 +160,31 @@ function normalize(raw = {}) {
   };
 }
 
+function persist(root, cms) {
+  fs.mkdirSync(path.join(root, "data"), { recursive: true });
+  fs.writeFileSync(cmsPath(root), JSON.stringify(cms, null, 2) + "\n");
+  return cms;
+}
+
+function withSamples(root, cms) {
+  const origin = String(process.env.SHOP_ORIGIN || "").replace(/\/$/, "");
+  return applyLegalSamples(cms, loadShop(root), origin);
+}
+
 export function ensureCms(root) {
   const file = cmsPath(root);
+  fs.mkdirSync(path.join(root, "data"), { recursive: true });
   if (!fs.existsSync(file)) {
-    fs.mkdirSync(path.join(root, "data"), { recursive: true });
-    fs.writeFileSync(file, JSON.stringify(normalize(emptySeed() ? {} : seed()), null, 2) + "\n");
+    const seeded = normalize(emptySeed() ? {} : seed());
+    persist(root, withSamples(root, seeded).cms);
+    return file;
+  }
+  try {
+    const cur = normalize(JSON.parse(fs.readFileSync(file, "utf8")));
+    const out = withSamples(root, cur);
+    if (out.changed) persist(root, out.cms);
+  } catch {
+    persist(root, withSamples(root, normalize(seed())).cms);
   }
   return file;
 }
@@ -173,10 +199,24 @@ export function loadCms(root) {
 }
 
 export function saveCms(root, body) {
+  let prev = {};
+  try {
+    prev = normalize(JSON.parse(fs.readFileSync(cmsPath(root), "utf8")));
+  } catch {
+    prev = loadCms(root);
+  }
   const next = normalize(body || {});
-  fs.mkdirSync(path.join(root, "data"), { recursive: true });
-  fs.writeFileSync(cmsPath(root), JSON.stringify(next, null, 2) + "\n");
-  return next;
+  for (const k of LEGAL_KEYS) {
+    const incoming = (body || {})[k] || {};
+    if (incoming.sample != null) {
+      next[k].sample = !!incoming.sample;
+    } else if (String(next[k].body || "") !== String(prev[k]?.body || "")) {
+      next[k].sample = shouldFillSample(next[k]);
+    } else {
+      next[k].sample = !!prev[k]?.sample;
+    }
+  }
+  return persist(root, next);
 }
 
 export function publicCms(root) {

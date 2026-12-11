@@ -28,7 +28,6 @@ import {
   Shield,
   Settings,
   ChevronDown,
-  CircleAlert,
   Menu,
   X,
 } from "lucide-react";
@@ -230,6 +229,7 @@ export default function Shell({ onLogout, children }: { onLogout: () => void; ch
             if (!items.length) return null;
             const groupOpen = !!openGroups[g.id];
             const groupOn = items.some((n) => navActive(n, loc.pathname));
+            const groupWarn = items.find((n) => SETUP_NAV[n.to] && alerts[SETUP_NAV[n.to]]);
             return (
               <div key={g.id} className={"ps-nav-group" + (groupOpen ? " is-open" : "")}>
                 <button
@@ -238,6 +238,9 @@ export default function Shell({ onLogout, children }: { onLogout: () => void; ch
                   onClick={() => setOpenGroups((p) => ({ ...p, [g.id]: !p[g.id] }))}
                 >
                   {g.label}
+                  {groupWarn && !groupOpen ? (
+                    <span className="ps-nav-warn" title={alerts[SETUP_NAV[groupWarn.to]]} />
+                  ) : null}
                   <ChevronDown className="ps-nav-chev" size={14} strokeWidth={2} />
                 </button>
                 {groupOpen &&
@@ -273,9 +276,7 @@ export default function Shell({ onLogout, children }: { onLogout: () => void; ch
                         <n.icon size={16} strokeWidth={1.8} />
                         {n.label}
                         {SETUP_NAV[n.to] && alerts[SETUP_NAV[n.to]] ? (
-                          <span className="ps-nav-warn" title={alerts[SETUP_NAV[n.to]]} aria-label={alerts[SETUP_NAV[n.to]]}>
-                            <CircleAlert size={15} strokeWidth={2.4} />
-                          </span>
+                          <span className="ps-nav-warn" title={alerts[SETUP_NAV[n.to]]} aria-label={alerts[SETUP_NAV[n.to]]} />
                         ) : null}
                       </NavLink>
                     ),

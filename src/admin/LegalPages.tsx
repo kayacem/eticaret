@@ -178,20 +178,21 @@ export default function LegalPages() {
       contact: { ...cms.contact, address: firm.address, hours: firm.hours },
       footer: { ...cms.footer, links: ensureLegalFooter(cms.footer.links) },
     };
-    for (const k of Object.keys(bodies) as LegalKey[]) next[k] = bodies[k];
+    for (const k of Object.keys(bodies) as LegalKey[]) next[k] = { ...bodies[k], sample: true };
     setCms(next);
     void saveDocs(next, "Şablonlar dolduruldu ve kaydedildi");
   }
 
   const doc = LEGAL_DOCS.find((d) => d.key === tab) || LEGAL_DOCS[0];
   const page = cms[doc.key];
+  const posters: LegalKey[] = ["distance", "privacy", "returns"];
 
   return (
     <div className="ps-page">
       <div className="ps-head">
         <div>
           <h1>Yasal sayfalar</h1>
-          <p className="ps-sub">Firma bilgisi bir kez yazılır. Sözleşmeler buradan düzenlenir; her mağazada ayrı metin tutulur.</p>
+          <p className="ps-sub">Kurulumda örnek metinlerle gelir. Kendi unvanınızı yazıp metni düzenleyene kadar menüde kırmızı nokta kalır.</p>
         </div>
       </div>
       {msg && <p className="ps-sub" style={{ marginBottom: 12 }}>{msg}</p>}
@@ -240,10 +241,33 @@ export default function LegalPages() {
         </div>
       </article>
 
+      <div className="ps-pay-grid" style={{ marginBottom: 16, gridTemplateColumns: "repeat(3, 1fr)" }}>
+        {posters.map((key) => {
+          const d = LEGAL_DOCS.find((x) => x.key === key)!;
+          const sample = !!cms[key]?.sample;
+          return (
+            <button
+              key={key}
+              type="button"
+              className={"ps-addr-card" + (tab === key ? " is-live" : "")}
+              style={{ margin: 0, textAlign: "left" }}
+              onClick={() => setTab(key)}
+            >
+              <strong>{d.label.replace(" sözleşmesi", "").replace("İptal ve iade", "İade politikası")}</strong>
+              <span className={sample ? "ps-pill ps-pill-wait" : "ps-pill ps-pill-ok"} style={{ marginTop: 8 }}>
+                {sample ? "Örnek metin" : "Düzenlendi"}
+              </span>
+              <p className="ps-sub" style={{ marginTop: 8 }}>{d.path}</p>
+            </button>
+          );
+        })}
+      </div>
+
       <div className="ps-tabs">
         {LEGAL_DOCS.map((d) => (
           <button key={d.key} type="button" className={"ps-tab" + (tab === d.key ? " is-on" : "")} onClick={() => setTab(d.key)}>
             {d.label}
+            {cms[d.key]?.sample ? <i className="ps-nav-warn" style={{ marginLeft: 8, display: "inline-block", verticalAlign: "middle" }} /> : null}
           </button>
         ))}
       </div>
@@ -252,7 +276,10 @@ export default function LegalPages() {
         <div className="ps-head" style={{ marginBottom: 8 }}>
           <div>
             <h2>{doc.label}</h2>
-            <p className="ps-sub">{doc.hint} · {doc.path}</p>
+            <p className="ps-sub">
+              {doc.hint} · {doc.path}
+              {page.sample ? " · Bu örnek metin; kaydetmeden önce kendi işinize göre düzenleyin." : ""}
+            </p>
           </div>
           <a className="ps-btn" href={doc.path} target="_blank" rel="noreferrer">Sitede gör</a>
         </div>

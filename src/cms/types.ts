@@ -33,7 +33,7 @@ export type CmsPost = {
 
 export type CmsLink = { to: string; label: string; enabled?: boolean };
 export type CmsFaq = { q: string; a: string };
-export type CmsPage = { title: string; body: string };
+export type CmsPage = { title: string; body: string; sample?: boolean };
 
 export type Cms = {
   hero: {

@@ -362,7 +362,7 @@ export default function Cms() {
       {tab === "legal" && (
         <article className="ps-card">
           <h2>Yasal metinler</h2>
-          <p className="ps-sub">Mesafeli satış, teslimat, iade, gizlilik ve KVKK ayrı ekranda; firma bilgisiyle şablon doldurulur.</p>
+          <p className="ps-sub">Mesafeli satış, gizlilik ve iade örnek metinle gelir. Düzenleyene kadar menüde kırmızı nokta durur.</p>
           <div className="ps-head-actions" style={{ marginTop: 14 }}>
             <Link to="/ps-admin/yasal" className="ps-btn ps-btn-dark">Yasal sayfaları aç</Link>
           </div>
