@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Download } from "lucide-react";
+import { Banknote, CreditCard, Download, Landmark, Package } from "lucide-react";
 import { num, tl } from "./format";
 
 type Prod = {
@@ -16,6 +16,7 @@ type Prod = {
 };
 type Series = { key: string; label: string; revenue: number; orders: number; net: number };
 type Camp = { code: string; title: string; type: string; used: number; sales: number; active: boolean; limit: number };
+type PayRow = { id: string; label: string; count: number; volume: number; spark: number[] };
 type Rep = {
   from: string;
   to: string;
@@ -38,6 +39,7 @@ type Rep = {
   };
   delta: { ciro: number; net: number; orders: number; aov: number; returnRate: number };
   series: Series[];
+  payments: PayRow[];
   top: Prod[];
   bottom: Prod[];
   products: Prod[];
@@ -55,6 +57,7 @@ const empty: Rep = {
   },
   delta: { ciro: 0, net: 0, orders: 0, aov: 0, returnRate: 0 },
   series: [],
+  payments: [],
   top: [],
   bottom: [],
   products: [],
@@ -68,18 +71,34 @@ function ymd(d: Date) {
   return `${d.getFullYear()}-${m}-${day}`;
 }
 
+function weekStart(d: Date) {
+  const x = new Date(d);
+  const day = x.getDay();
+  x.setDate(x.getDate() + (day === 0 ? -6 : 1 - day));
+  x.setHours(0, 0, 0, 0);
+  return x;
+}
+
 function preset(id: string) {
   const now = new Date();
   now.setHours(0, 0, 0, 0);
   const to = ymd(now);
   if (id === "today") return { from: to, to, grain: "day" as const };
+  if (id === "week") {
+    return { from: ymd(weekStart(now)), to, grain: "day" as const };
+  }
   if (id === "7") {
     const f = new Date(now);
     f.setDate(f.getDate() - 6);
     return { from: ymd(f), to, grain: "day" as const };
   }
   if (id === "month") {
-    return { from: ymd(new Date(now.getFullYear(), now.getMonth(), 1)), to, grain: "day" as const };
+    return { from: ymd(new Date(now.getFullYear(), now.getMonth(), 1)), to, grain: "week" as const };
+  }
+  if (id === "lastmonth") {
+    const start = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+    const end = new Date(now.getFullYear(), now.getMonth(), 0);
+    return { from: ymd(start), to: ymd(end), grain: "week" as const };
   }
   if (id === "year") {
     return { from: ymd(new Date(now.getFullYear(), 0, 1)), to, grain: "month" as const };
@@ -133,6 +152,9 @@ export default function Reports() {
       `İade oranı;${t.returnRate.toFixed(1)}%`,
       `Yeni müşteri;${t.newCustomers}`,
       "",
+      "Ödeme;Sipariş;Ciro",
+      ...d.payments.map((p) => `${p.label};${p.count};${Math.round(p.volume)}`),
+      "",
       "Ürün;Adet;Ciro;Kâr;Marj",
       ...d.products.map((p) => `${p.name};${p.qty};${Math.round(p.revenue)};${Math.round(p.profit)};${p.margin}%`),
       "",
@@ -154,7 +176,7 @@ export default function Reports() {
       <div className="ps-head">
         <div>
           <h1>Raporlar</h1>
-          <p className="ps-sub">Satış, kâr, müşteri ve kampanya — seçilen aralık</p>
+          <p className="ps-sub">Haftalık / aylık ciro, tahsilat türü ve ürün kârı</p>
         </div>
         <button type="button" className="ps-btn ps-btn-dark" onClick={download}>
           <Download size={15} /> CSV
@@ -165,10 +187,11 @@ export default function Reports() {
         <div className="ps-tabs">
           {[
             { id: "today", label: "Bugün" },
+            { id: "week", label: "Bu hafta" },
             { id: "7", label: "7 gün" },
-            { id: "30", label: "30 gün" },
             { id: "month", label: "Bu ay" },
-            { id: "year", label: "Bu yıl" },
+            { id: "lastmonth", label: "Geçen ay" },
+            { id: "year", label: "Aylık (yıl)" },
           ].map((x) => (
             <button key={x.id} type="button" className={"ps-tab" + (pick === x.id ? " is-on" : "")} onClick={() => applyPreset(x.id)}>
               {x.label}
@@ -181,7 +204,7 @@ export default function Reports() {
           <input className="ps-input" type="date" value={to} onChange={(e) => { setTo(e.target.value); setPick("custom"); }} />
           <div className="ps-tabs" style={{ margin: 0 }}>
             {(["day", "week", "month"] as const).map((g) => (
-              <button key={g} type="button" className={"ps-tab" + (grain === g ? " is-on" : "")} onClick={() => { setGrain(g); setPick("custom"); }}>
+              <button key={g} type="button" className={"ps-tab" + (grain === g ? " is-on" : "")} onClick={() => { setGrain(g); setPick("custom"); load(from, to, g); }}>
                 {g === "day" ? "Günlük" : g === "week" ? "Haftalık" : "Aylık"}
               </button>
             ))}
@@ -198,6 +221,33 @@ export default function Reports() {
         <Kpi k="İade oranı" v={`%${t.returnRate.toFixed(1)}`} s={`${t.returns} iade · ${t.cancels} iptal`} d={d.delta.returnRate} warn={t.returnRate > 8} />
         <Kpi k="Yeni müşteri" v={num(t.newCustomers)} s={`${t.returningCustomers} geri gelen`} />
       </div>
+
+      <article className="ps-card">
+        <div className="ps-card-h">
+          <div>
+            <h2>Tahsilat türü</h2>
+            <p className="ps-sub">Nakit, kart, havale ve kapıda ödeme — seçilen aralıkta ayrı</p>
+          </div>
+        </div>
+        <ul className="ps-pay-rows">
+          {(d.payments.length ? d.payments : [
+            { id: "cash", label: "Nakit", count: 0, volume: 0, spark: [] },
+            { id: "card", label: "Kart", count: 0, volume: 0, spark: [] },
+            { id: "transfer", label: "Havale", count: 0, volume: 0, spark: [] },
+            { id: "cod", label: "Kapıda ödeme", count: 0, volume: 0, spark: [] },
+          ]).map((p) => (
+            <li key={p.id}>
+              <span className={"ps-pay-ico is-" + p.id}>{payIcon(p.id)}</span>
+              <div className="ps-pay-meta">
+                <strong>{p.label}</strong>
+                <em>{p.count} sipariş</em>
+              </div>
+              <Spark values={p.spark} />
+              <b>{tl(p.volume)}</b>
+            </li>
+          ))}
+        </ul>
+      </article>
 
       <article className="ps-card ps-rep-hero">
         <div className="ps-card-h">
@@ -298,6 +348,25 @@ export default function Reports() {
         </div>
       </div>
     </div>
+  );
+}
+
+function payIcon(id: string) {
+  if (id === "card") return <CreditCard size={16} />;
+  if (id === "transfer") return <Landmark size={16} />;
+  if (id === "cod") return <Package size={16} />;
+  return <Banknote size={16} />;
+}
+
+function Spark({ values }: { values: number[] }) {
+  const max = Math.max(1, ...values);
+  const bars = values.length ? values : [0, 0, 0, 0, 0, 0];
+  return (
+    <span className="ps-pay-spark" aria-hidden>
+      {bars.map((v, i) => (
+        <i key={i} style={{ height: `${Math.max(12, (v / max) * 100)}%` }} />
+      ))}
+    </span>
   );
 }
 

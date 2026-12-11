@@ -85,6 +85,22 @@ function bucketLabel(key, grain) {
   return `${d.getDate()} ${TR_MONTH[d.getMonth()]}`;
 }
 
+const PAY_ROWS = [
+  { id: "cash", label: "Nakit" },
+  { id: "card", label: "Kart" },
+  { id: "transfer", label: "Havale" },
+  { id: "cod", label: "Kapıda ödeme" },
+];
+
+export function payBucket(payment) {
+  const low = String(payment || "").toLocaleLowerCase("tr");
+  if (/nakit|cash/.test(low)) return "cash";
+  if (/havale|eft|transfer/.test(low)) return "transfer";
+  if (/kapı|kapi|cod/.test(low)) return "cod";
+  if (/kart|card|paytr|iyzico|stripe/.test(low)) return "card";
+  return "other";
+}
+
 function walkBuckets(from, to, grain) {
   const keys = [];
   let cur = grain === "month" ? monthStart(from) : grain === "week" ? weekStart(from) : startOfDay(from);
@@ -185,6 +201,30 @@ export function computeReports(root, { from, to, grain } = {}) {
   }
   const series = keys.map((k) => map[k]);
 
+  const paySpark = Object.fromEntries(PAY_ROWS.map((r) => [r.id, Object.fromEntries(keys.map((k) => [k, 0]))]));
+  const payTot = Object.fromEntries(PAY_ROWS.map((r) => [r.id, { id: r.id, label: r.label, count: 0, volume: 0 }]));
+  let otherPay = { id: "other", label: "Diğer", count: 0, volume: 0 };
+  for (const o of live) {
+    const bucket = payBucket(o.payment);
+    const rev = revenueOf(o);
+    const k = bucketKey(parseDate(o.createdAt), g);
+    if (payTot[bucket]) {
+      payTot[bucket].count += 1;
+      payTot[bucket].volume += rev;
+      if (paySpark[bucket] && paySpark[bucket][k] != null) paySpark[bucket][k] += rev;
+    } else {
+      otherPay.count += 1;
+      otherPay.volume += rev;
+    }
+  }
+  const payments = PAY_ROWS.map((r) => ({
+    ...payTot[r.id],
+    spark: keys.map((k) => paySpark[r.id][k] || 0),
+  }));
+  if (otherPay.count) {
+    payments.push({ ...otherPay, spark: keys.map(() => 0) });
+  }
+
   const campaignPerf = camps.map((c) => {
     const code = c.code;
     const hit = live.filter((o) => {
@@ -239,6 +279,7 @@ export function computeReports(root, { from, to, grain } = {}) {
       newCustomers: pct(newCust, 0),
     },
     series,
+    payments,
     top,
     bottom,
     products: byProfit,

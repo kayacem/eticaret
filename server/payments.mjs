@@ -90,6 +90,7 @@ function emptyMethods() {
 function parsePay(payment) {
   const s = str(payment, 40);
   const low = s.toLocaleLowerCase("tr");
+  if (low.includes("nakit") || low.includes("cash")) return { method: "cash", provider: "manual", label: "Nakit" };
   if (low.includes("havale") || low.includes("eft")) return { method: "transfer", provider: "manual", label: "Havale" };
   if (low.includes("kapı") || low.includes("kapi")) return { method: "cod", provider: "manual", label: "Kapıda" };
   if (low.includes("paytr")) return { method: "card", provider: "paytr", label: "PayTR" };
