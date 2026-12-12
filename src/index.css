@@ -144,15 +144,30 @@ html[data-ps="1"] body {
 .ps-nav-a {
   display: flex; align-items: center; gap: 9px;
   padding: 7px 10px; border-radius: 12px; font-size: 13px; color: #6b7280; text-decoration: none;
+  transition: background .15s ease, color .15s ease;
 }
+@media (hover: hover) {
+  .ps-nav-a:hover { background: rgba(17, 24, 39, .07); color: #111; }
+}
+.ps-nav-a:active { background: #111; color: #fff; }
 .ps-nav-a.is-on { color: #fff; font-weight: 600; background: #111; }
+.ps-nav-a.is-on:hover, .ps-nav-a.is-on:active { background: #111; color: #fff; }
 .ps-nav-a.is-open { color: #111; font-weight: 600; background: #f3f4f6; }
+.ps-nav-a.is-open:hover { background: #eceff2; color: #111; }
+.ps-nav-a.is-open:active { background: #111; color: #fff; }
 .ps-nav-a.ps-nav-g {
   font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; font-weight: 700;
   color: #7a1f2b; padding: 12px 10px 4px; background: none; border-radius: 8px;
 }
+.ps-nav-a.ps-nav-g:hover, .ps-nav-a.ps-nav-g:active {
+  color: #7a1f2b; background: rgba(122, 31, 43, .08);
+}
 .ps-nav-a.ps-nav-g.is-open { color: #7a1f2b; background: none; font-weight: 700; }
 .ps-nav-a.ps-nav-g.is-on-group { color: #7a1f2b; background: none; font-weight: 700; }
+.ps-nav-a.ps-nav-g.is-open:hover, .ps-nav-a.ps-nav-g.is-on-group:hover,
+.ps-nav-a.ps-nav-g.is-open:active, .ps-nav-a.ps-nav-g.is-on-group:active {
+  color: #7a1f2b; background: rgba(122, 31, 43, .08);
+}
 .ps-nav-lab { flex: 1; min-width: 0; }
 .ps-nav-count {
   margin-left: 6px; font-size: 11px; font-variant-numeric: tabular-nums;
