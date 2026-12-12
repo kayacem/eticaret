@@ -1,7 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link, useNavigate, useParams } from "react-router-dom";
-import { ExternalLink, ImagePlus, Plus, Printer, Trash2, Upload } from "lucide-react";
+import { Check, ExternalLink, ImagePlus, Plus, Printer, Trash2, Upload, X } from "lucide-react";
 import { emptyProduct, type CatalogProduct, type Cat } from "../catalog/types";
+import { pingSetup } from "./setup";
 import { uploadMedia } from "./upload";
 import ImportUrl from "./ImportUrl";
 import { ProductIlan } from "./Ilan";
@@ -15,6 +16,7 @@ export default function ProductEdit() {
   const [busy, setBusy] = useState(false);
   const [msg, setMsg] = useState("");
   const [oldSlug, setOldSlug] = useState("");
+  const [ok, setOk] = useState<{ name: string; slug: string; published: boolean; created: boolean } | null>(null);
 
   useEffect(() => {
     fetch("/api/catalog/admin", { credentials: "include" })
@@ -60,12 +62,14 @@ export default function ProductEdit() {
   async function save(status?: "published" | "draft") {
     setBusy(true);
     setMsg("");
+    setOk(null);
     const body = { ...p, status: status || p.status, kind: p.kind || p.categoryId };
     if (!body.name.trim()) {
       setBusy(false);
       setMsg("Ürün adı gerekli");
       return;
     }
+    const created = isNew;
     const q = oldSlug ? `?old=${encodeURIComponent(oldSlug)}` : "";
     const r = await fetch(`/api/catalog/product${q}`, {
       method: "PUT",
@@ -79,10 +83,18 @@ export default function ProductEdit() {
       setMsg("Kayıt başarısız");
       return;
     }
+    const published = d.product.status === "published";
+    setOk({ name: d.product.name, slug: d.product.slug, published, created });
+    pingSetup();
+    if (created) {
+      setP(emptyProduct());
+      setOldSlug("");
+      if (slug !== "yeni") nav("/ps-admin/urunler/yeni", { replace: true });
+      return;
+    }
     setP(d.product);
     setOldSlug(d.product.slug);
-    if (isNew || d.product.slug !== slug) nav(`/ps-admin/urunler/${d.product.slug}`, { replace: true });
-    setMsg("Kaydedildi");
+    if (d.product.slug !== slug) nav(`/ps-admin/urunler/${d.product.slug}`, { replace: true });
   }
 
   async function remove() {
@@ -135,7 +147,32 @@ export default function ProductEdit() {
           </button>
         </div>
       </div>
-      {msg && <p className="ps-sub" style={{ marginBottom: 14 }}>{msg}</p>}
+      {ok && (
+        <div className={"ps-save-ok" + (ok.published ? "" : " is-draft")} role="status">
+          <span className="ps-save-ok-ico"><Check size={16} strokeWidth={2.4} /></span>
+          <div>
+            <b>{ok.created ? (ok.published ? "Ürün eklendi ve yayınlandı" : "Ürün taslak olarak eklendi") : ok.published ? "Değişiklikler yayınlandı" : "Taslak kaydedildi"}</b>
+            <p>
+              <strong>{ok.name}</strong>
+              {ok.published ? " sitede yayında." : " taslak olarak duruyor."}
+              {ok.created ? " Form yeni ürün için temizlendi." : ""}
+            </p>
+          </div>
+          <div className="ps-save-ok-act">
+            {ok.published && (
+              <a href={`/urun/${ok.slug}`} target="_blank" rel="noopener noreferrer" className="ps-btn">
+                Sitede gör
+              </a>
+            )}
+            <Link to={`/ps-admin/urunler/${ok.slug}`} className="ps-btn">Düzenle</Link>
+            <Link to="/ps-admin/urunler" className="ps-btn">Liste</Link>
+            <button type="button" className="ps-icon-btn" aria-label="Kapat" onClick={() => setOk(null)}>
+              <X size={16} />
+            </button>
+          </div>
+        </div>
+      )}
+      {msg && <p className="ps-sub is-warn" style={{ marginBottom: 14 }}>{msg}</p>}
 
       {isNew && (
         <ImportUrl

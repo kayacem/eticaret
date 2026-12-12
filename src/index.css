@@ -229,6 +229,24 @@ button.ps-nav-a { width: 100%; border: 0; background: none; font: inherit; text-
 .ps-k { font-size: 12px; color: #8b9299; }
 .ps-sub { font-size: 12px; color: #8b9299; }
 .ps-sub.is-warn { color: #e11d48; }
+.ps-save-ok {
+  display: grid; grid-template-columns: 36px 1fr auto; gap: 12px; align-items: center;
+  background: #ecfdf3; border: 1px solid #bbf7d0; border-radius: 16px;
+  padding: 12px 14px; margin-bottom: 14px;
+}
+.ps-save-ok.is-draft { background: #fffbeb; border-color: #fde68a; }
+.ps-save-ok-ico {
+  width: 36px; height: 36px; border-radius: 10px; background: #fff; color: #15803d;
+  display: grid; place-items: center;
+}
+.ps-save-ok.is-draft .ps-save-ok-ico { color: #b45309; }
+.ps-save-ok b { display: block; font-size: 14px; }
+.ps-save-ok p { margin: 2px 0 0; font-size: 13px; color: #3f4a42; }
+.ps-save-ok-act { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+@media (max-width: 700px) {
+  .ps-save-ok { grid-template-columns: 36px 1fr; }
+  .ps-save-ok-act { grid-column: 1 / -1; }
+}
 .ps-card {
   background: #fff; border-radius: 24px; padding: 20px;
   box-shadow: 0 10px 32px rgba(17,24,39,.04);
